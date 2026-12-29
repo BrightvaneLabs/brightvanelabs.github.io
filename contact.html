@@ -14,7 +14,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/site.css?v=8">
+<link rel="stylesheet" href="assets/site.css?v=9">
 <script>document.documentElement.classList.add('js');</script>
 </head>
 <body data-page="contact">
@@ -214,8 +214,9 @@
           <textarea id="cf-message" name="message" placeholder="What are you working on, what's getting in the way, and which tools do you use today?"></textarea>
         </div>
         <label class="check"><input type="checkbox" name="nda" value="yes"> Send me your NDA first</label>
+        <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none">
         <button type="submit" class="btn btn-primary btn-lg" style="width:100%;margin-top:6px">Send to Brightvane <span class="arr">→</span></button>
-        <p class="form-note" style="text-align:center;text-wrap:balance">This opens your email app with everything filled in — nothing is stored on this site.</p>
+        <p class="form-note" style="text-align:center;text-wrap:balance" aria-live="polite">Goes straight to our inbox. We use your details only to reply — see our <a href="privacy.html" style="color:var(--text);text-decoration:underline;text-underline-offset:3px">privacy page</a>.</p>
       </form>
     </div>
   </div>
@@ -284,6 +285,6 @@
   </div>
 </footer>
 
-<script src="assets/site.js?v=8" defer></script>
+<script src="assets/site.js?v=9" defer></script>
 </body>
 </html>

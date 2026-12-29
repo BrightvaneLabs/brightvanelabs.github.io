@@ -5,6 +5,8 @@
   const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
   const finePointer = matchMedia('(hover: hover) and (pointer: fine)');
   const EMAIL = 'brightvanelabs@gmail.com';
+  // Web3Forms access key: public by design, it can only deliver form messages to EMAIL
+  const FORM_KEY = '5992aadc-8e21-47c0-945d-ecc83dc0ff86';
   const sleep = ms => new Promise(r => setTimeout(r, reduceMotion.matches ? 0 : ms));
 
   /* ---------- Header ---------- */
@@ -317,26 +319,55 @@
     }));
   });
 
-  /* ---------- Contact form → email ---------- */
+  /* ---------- Contact form → Web3Forms → brand inbox ---------- */
   $$('[data-contact-form]').forEach(form => {
-    const note = $('.form-note', form);
-    form.addEventListener('submit', e => {
+    const note = $('.form-note', form), btn = $('button[type="submit"]', form), btnHtml = btn.innerHTML;
+    const say = (nodes, isError) => { note.replaceChildren(...nodes); note.classList.toggle('error', !!isError); };
+    form.addEventListener('submit', async e => {
       e.preventDefault();
+      if (btn.disabled) return;
       const fd = new FormData(form);
-      const name = (fd.get('name') || '').trim(), email = form.elements.email;
-      if (!name || !email.value || !email.checkValidity()) {
-        note.textContent = 'Please add your name and a valid work email.'; note.classList.add('error');
-        (name ? email : form.elements.name).focus(); return;
-      }
-      const needs = fd.getAll('need').join(', ') || 'Not sure yet';
-      const lines = [
-        `Name: ${name}`, `Email: ${email.value}`, `Company: ${fd.get('company') || ''}`, `Role: ${fd.get('role') || ''}`,
-        `Help with: ${needs}`, `Timeline: ${fd.get('timeline') || ''}`, `Prefers: ${fd.get('path') || 'Call'}`,
-        fd.get('nda') ? 'Please send an NDA first.' : '', '', fd.get('message') || ''
-      ].filter((l, i) => l !== '' || i > 7);
-      location.href = `mailto:${EMAIL}?subject=${encodeURIComponent(`New project enquiry: ${needs}`)}&body=${encodeURIComponent(lines.join('\n'))}`;
-      note.classList.remove('error');
-      note.textContent = `Your email app should open with everything filled in. If it doesn't, email us at ${EMAIL}.`;
+      const name = (fd.get('name') || '').trim(), email = form.elements.email, company = (fd.get('company') || '').trim();
+      const missing = !name ? form.elements.name : (!email.value || !email.checkValidity()) ? email : !company ? form.elements.company : null;
+      if (missing) { say(['Please add your name, a valid work email and your company.'], true); missing.focus(); return; }
+
+      const needs = fd.getAll('need').join(', ') || 'Not sure yet', path = fd.get('path') || 'Book a call', nda = !!fd.get('nda');
+      const fields = {
+        Name: name, Email: email.value, Company: company, Role: fd.get('role') || '—', 'Help with': needs,
+        Timeline: fd.get('timeline') || '—', 'How to start': path, 'NDA first': nda ? 'Yes, send our NDA' : 'No',
+        Message: (fd.get('message') || '').trim() || '—'
+      };
+      const showDone = () => {
+        const done = document.createElement('div');
+        done.setAttribute('role', 'status'); done.tabIndex = -1;
+        const list = document.createElement('ul'); list.className = 'check-list';
+        const li = document.createElement('li'), b = document.createElement('strong');
+        b.textContent = `Thanks, ${name.split(' ')[0]}. It's with us.`;
+        li.append(b, ` An engineer will reply to ${email.value} within 1 business day${nda ? ', with our NDA attached' : ''}.`);
+        list.append(li); done.append(list); form.replaceChildren(done); done.focus();
+      };
+      if (fd.get('botcheck')) { showDone(); return; }   // honeypot ticked: a bot, so pretend and send nothing
+
+      btn.disabled = true; btn.textContent = 'Sending…'; say([]);
+      const stop = new AbortController(), timer = setTimeout(() => stop.abort(), 15000);
+      try {
+        const res = await fetch('https://api.web3forms.com/submit', {
+          method: 'POST', signal: stop.signal,
+          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+          body: JSON.stringify({ access_key: FORM_KEY, subject: `Website enquiry — ${company} (${path})`,
+            from_name: 'Brightvane website', replyto: email.value, botcheck: false, ...fields })
+        });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok || !data.success) throw new Error(data.message || `HTTP ${res.status}`);
+        showDone();
+      } catch (err) {
+        const body = Object.entries(fields).map(([k, v]) => `${k}: ${v}`).join('\n');
+        const a = document.createElement('a');
+        a.href = `mailto:${EMAIL}?subject=${encodeURIComponent(`Website enquiry — ${company}`)}&body=${encodeURIComponent(body)}`;
+        a.textContent = EMAIL;
+        say(["Sorry, that didn't send. Your message is still here. Try again, or email us at ", a, '.'], true);
+        btn.disabled = false; btn.innerHTML = btnHtml;
+      } finally { clearTimeout(timer); }
     });
   });
 
