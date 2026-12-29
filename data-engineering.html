@@ -1,0 +1,507 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Data Foundations — Brightvane</title>
+<meta name="description" content="Pipelines, change data capture, warehouses and dbt models that keep all your business data in one tested, documented and always-fresh place.">
+<meta property="og:title" content="Data Foundations — Brightvane">
+<meta property="og:description" content="Pipelines, change data capture, warehouses and dbt models that keep all your business data in one tested, documented and always-fresh place.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#050509">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='32' y2='32' gradientUnits='userSpaceOnUse'%3E%3Cstop stop-color='%23a78bfa'/%3E%3Cstop offset='1' stop-color='%2322d3ee'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='8' fill='%23050509'/%3E%3Cpath d='M16 5v22M6 12h15' stroke='url(%23g)' stroke-width='2.4' stroke-linecap='round'/%3E%3Cpath d='M20 8l7 4-7 4z' fill='url(%23g)'/%3E%3Cpath d='M4 8.5h3.5l2 3.5-2 3.5H4l1.5-3.5z' fill='url(%23g)'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css?v=8">
+<script>document.documentElement.classList.add('js');</script>
+</head>
+<body data-page="data-engineering">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header" id="siteHeader">
+  <div class="container nav">
+    <a class="brand" href="index.html" aria-label="Brightvane home">
+      <svg class="brand-mark" width="28" height="28" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+        <defs><linearGradient id="bvHead" x1="0" y1="0" x2="32" y2="32" gradientUnits="userSpaceOnUse"><stop stop-color="#a78bfa"/><stop offset="1" stop-color="#22d3ee"/></linearGradient></defs>
+        <path d="M16 4.5v23M6 12h15" stroke="url(#bvHead)" stroke-width="2.4" stroke-linecap="round"/>
+        <path d="M20 8l7.5 4-7.5 4z" fill="url(#bvHead)"/>
+        <path d="M3.5 8.5h3.8l2.2 3.5-2.2 3.5H3.5l1.6-3.5z" fill="url(#bvHead)"/>
+        <path d="M11 22h10" stroke="url(#bvHead)" stroke-width="1.8" stroke-linecap="round" opacity=".55"/>
+      </svg>
+      <span>Brightvane</span>
+    </a>
+
+    <nav class="nav-main" aria-label="Main">
+      <ul class="nav-list">
+        <li class="has-mega">
+          <button class="nav-link mega-trigger" type="button" aria-expanded="false" aria-controls="megaServices" data-nav="services" aria-current="page">
+            Services
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <div class="mega" id="megaServices">
+            <div class="mega-inner">
+              <div class="mega-grid">
+                <a class="mega-item" href="data-engineering.html">
+                  <span class="mega-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v6c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 11v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/></svg></span>
+                  <span class="mega-text"><span class="mega-title">Data Foundations</span><span class="mega-desc">One reliable home for all your data</span><span class="mega-chips">CDC · Warehouses · dbt · Data quality</span></span>
+                </a>
+                <a class="mega-item" href="migration.html">
+                  <span class="mega-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3L4 7l4 4"/><path d="M4 7h16"/><path d="M16 21l4-4-4-4"/><path d="M20 17H4"/></svg></span>
+                  <span class="mega-text"><span class="mega-title">Data Migration</span><span class="mega-desc">Move to a new platform, every table checked</span><span class="mega-chips">Databases · Warehouses · ETL · Cutover</span></span>
+                </a>
+                <a class="mega-item" href="analytics.html">
+                  <span class="mega-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span>
+                  <span class="mega-text"><span class="mega-title">Analytics &amp; BI</span><span class="mega-desc">Numbers everyone in the business agrees on</span><span class="mega-chips">Metrics layer · Dashboards · Self-serve</span></span>
+                </a>
+                <a class="mega-item" href="ai.html">
+                  <span class="mega-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.8 4.7 4.7 1.8-4.7 1.8L12 16l-1.8-4.7-4.7-1.8 4.7-1.8z"/><path d="M19 15l.8 2.2 2.2.8-2.2.8L19 21l-.8-2.2-2.2-.8 2.2-.8z"/></svg></span>
+                  <span class="mega-text"><span class="mega-title">Applied AI</span><span class="mega-desc">Assistants and agents that do real work</span><span class="mega-chips">RAG · Agents · Document AI · Forecasting</span></span>
+                </a>
+                <a class="mega-item" href="optimization.html">
+                  <span class="mega-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8"/><path d="M14 7h7v7"/></svg></span>
+                  <span class="mega-text"><span class="mega-title">Cost &amp; Performance</span><span class="mega-desc">Spend less on the stack you already have</span><span class="mega-chips">Snowflake · Redshift · dbt · AWS</span></span>
+                </a>
+                <a class="mega-item" href="services.html">
+                  <span class="mega-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></span>
+                  <span class="mega-text"><span class="mega-title">All services</span><span class="mega-desc">Compare them and pick a first step</span><span class="mega-chips">Fixed prices · Your cloud</span></span>
+                </a>
+              </div>
+              <a class="mega-feature" href="services.html#starting-point">
+                <span class="mono-label">Not sure where to start?</span>
+                <span class="mega-feature-title">Take the 2-minute readiness check</span>
+                <span class="mega-feature-desc">Six questions. An honest score and the first step we'd recommend.</span>
+                <span class="link-arrow">Start the check <span aria-hidden="true">→</span></span>
+              </a>
+            </div>
+          </div>
+        </li>
+        <li><a class="nav-link" href="solutions.html" data-nav="solutions">Solutions</a></li>
+        <li><a class="nav-link" href="how-we-work.html" data-nav="how">How we work</a></li>
+        <li><a class="nav-link" href="about.html" data-nav="about">About</a></li>
+      </ul>
+    </nav>
+
+    <div class="nav-cta">
+      <a class="btn btn-primary btn-sm" href="contact.html">Book a free call</a>
+      <button class="menu-toggle" id="menuToggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="drawer">
+        <span></span><span></span>
+      </button>
+    </div>
+  </div>
+
+  <div class="drawer" id="drawer">
+    <div class="container drawer-inner">
+      <p class="mono-label">Services</p>
+      <a href="data-engineering.html">Data Foundations</a>
+      <a href="migration.html">Data Migration</a>
+      <a href="analytics.html">Analytics &amp; BI</a>
+      <a href="ai.html">Applied AI</a>
+      <a href="optimization.html">Cost &amp; Performance</a>
+      <a href="services.html">All services</a>
+      <p class="mono-label">Company</p>
+      <a href="solutions.html">Example solutions</a>
+      <a href="how-we-work.html">How we work</a>
+      <a href="about.html">About</a>
+      <a class="btn btn-primary" href="contact.html">Book a free call</a>
+    </div>
+  </div>
+</header>
+<main id="main">
+
+<!-- ============ HERO ============ -->
+<section class="page-hero">
+  <div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
+  <div class="grid-bg" aria-hidden="true"></div>
+  <div class="container">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><span>/</span><a href="services.html">Services</a><span>/</span><span>Data Foundations</span></nav>
+    <p class="eyebrow">Data Foundations</p>
+    <h1>One reliable home for <em style="white-space:nowrap">all your data.</em></h1>
+    <p class="lead">Your apps, databases and files, brought together in one tested, documented and always-fresh data platform — built in your own cloud, so every report, dashboard and AI system can stand on it.</p>
+    <div class="btn-row">
+      <a class="btn btn-primary btn-lg" style="white-space:normal;text-align:center;height:auto;min-height:58px;padding-top:12px;padding-bottom:12px" href="contact.html">Get a Data Platform Health Check <span class="arr" aria-hidden="true">→</span></a>
+      <a class="btn btn-secondary btn-lg" href="#architecture">See the architecture</a>
+    </div>
+    <div class="hero-trust"><span>Fixed price before work starts</span><span>Built in your cloud accounts</span><span>You own all code and docs</span></div>
+  </div>
+</section>
+
+<!-- ============ SIGNS ============ -->
+<section class="section" id="signs">
+  <div class="container">
+    <div class="section-head center reveal">
+      <p class="eyebrow">Signs you need this</p>
+      <h2>Does this sound like <em>your week?</em></h2>
+      <p class="lead">The same problem looks different from the boardroom and from the engineering desk. If two or more of these sound familiar, your data needs a proper foundation.</p>
+    </div>
+    <div class="signs">
+      <div class="card reveal">
+        <span class="mono-label" style="display:block;margin-bottom:14px">For founders &amp; operators</span>
+        <h3><span class="card-icon" style="width:38px;height:38px;border-radius:11px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 13h18"/></svg></span>Business view</h3>
+        <ul class="check-list">
+          <li><strong>Monday's report is built by hand</strong> — and it's late more often than not.</li>
+          <li><strong>Finance and sales quote different numbers</strong> for the same month.</li>
+          <li><strong>Simple questions need an engineer</strong>, so they wait days for an answer.</li>
+          <li><strong>You want to use AI</strong>, but your data lives in a dozen different places.</li>
+          <li><strong>A key spreadsheet breaks</strong> whenever the one person who understands it is away.</li>
+        </ul>
+      </div>
+      <div class="card reveal">
+        <span class="mono-label" style="display:block;margin-bottom:14px">For CTOs &amp; data leads</span>
+        <h3><span class="card-icon cyan" style="width:38px;height:38px;border-radius:11px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 9l3 3-3 3M13 15h4"/></svg></span>Technical view</h3>
+        <ul class="check-list">
+          <li><strong>Analysts query the production database</strong> directly, and slow it down.</li>
+          <li><strong>Cron jobs and scripts</strong> with no orchestration, retries or alerts.</li>
+          <li><strong>No tests</strong>, so bad data is caught by stakeholders instead of checks.</li>
+          <li><strong>Business logic is copied</strong> across dashboards, notebooks and SQL files.</li>
+          <li><strong>No lineage or docs</strong> — nobody knows what breaks if a column changes.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ WHAT WE BUILD ============ -->
+<section class="section section-line" id="capabilities">
+  <div class="container">
+    <div class="section-head reveal">
+      <p class="eyebrow">What we build</p>
+      <h2>Everything between your apps <em>and your answers.</em></h2>
+      <p class="lead">Six building blocks that make up a modern data platform. Most projects start with two or three and add the rest when they're needed.</p>
+    </div>
+    <div class="grid-3">
+      <article class="card lift reveal">
+        <div style="display:flex;justify-content:space-between;align-items:center"><span class="card-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 0 1-15.5 6.2L3 16"/><path d="M3 12a9 9 0 0 1 15.5-6.2L21 8"/><path d="M21 3v5h-5M3 21v-5h5"/></svg></span><span class="card-num">01</span></div>
+        <h3>Ingestion &amp; change data capture</h3>
+        <p>Change data capture (CDC) copies every insert, update and delete from your app databases within minutes. Connectors bring in SaaS tools, files and event streams.</p>
+        <div class="chips"><span class="chip">AWS DMS</span><span class="chip">AWS Glue</span><span class="chip">Fivetran</span><span class="chip">Kinesis</span></div>
+      </article>
+      <article class="card lift reveal">
+        <div style="display:flex;justify-content:space-between;align-items:center"><span class="card-icon cyan"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v6c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 11v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/></svg></span><span class="card-num">02</span></div>
+        <h3>Warehouses &amp; lakehouses</h3>
+        <p>The right home for your data's size and budget: Snowflake, Amazon Redshift, or open Apache Iceberg tables on S3 that many tools can read — with no lock-in.</p>
+        <div class="chips"><span class="chip">Snowflake</span><span class="chip">Redshift</span><span class="chip">Apache Iceberg</span><span class="chip">Athena</span></div>
+      </article>
+      <article class="card lift reveal">
+        <div style="display:flex;justify-content:space-between;align-items:center"><span class="card-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l9 5-9 5-9-5 9-5z"/><path d="M3 13l9 5 9-5"/><path d="M3 17.5l9 5 9-5" opacity=".5"/></svg></span><span class="card-num">03</span></div>
+        <h3>Transformation with dbt</h3>
+        <p>Raw tables become clean, business-ready models in dbt — version-controlled, tested on every run and documented down to each column.</p>
+        <div class="chips"><span class="chip">dbt Core</span><span class="chip">SQL</span><span class="chip">Git</span><span class="chip">dbt docs</span></div>
+      </article>
+      <article class="card lift reveal">
+        <div style="display:flex;justify-content:space-between;align-items:center"><span class="card-icon cyan"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/><path d="M6.5 10v4a3 3 0 0 0 3 3H14"/><path d="M14 6.5h3.5a3 3 0 0 1 3 3V11" opacity=".5"/></svg></span><span class="card-num">04</span></div>
+        <h3>Orchestration &amp; monitoring</h3>
+        <p>Pipelines run on a schedule or on events, retry on their own, and alert the right person in Slack the moment they need help.</p>
+        <div class="chips"><span class="chip">Airflow / MWAA</span><span class="chip">Step Functions</span><span class="chip">EventBridge</span><span class="chip">Slack alerts</span></div>
+      </article>
+      <article class="card lift reveal">
+        <div style="display:flex;justify-content:space-between;align-items:center"><span class="card-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.8 2.8L16.5 9"/></svg></span><span class="card-num">05</span></div>
+        <h3>Data quality &amp; freshness</h3>
+        <p>Every pipeline has measured targets. Our standard: at least 95% of records complete within 24 hours (T+24h), under 2% missing values in required fields, and a freshness check on every source.</p>
+        <div class="chips"><span class="chip">≥95% by T+24h</span><span class="chip">&lt;2% nulls</span><span class="chip">freshness on every source</span></div>
+      </article>
+      <article class="card lift reveal">
+        <div style="display:flex;justify-content:space-between;align-items:center"><span class="card-icon cyan"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/><path d="M12 15v2"/></svg></span><span class="card-num">06</span></div>
+        <h3>Security &amp; privacy</h3>
+        <p>Customer identifiers are hashed with SHA-256 at the source, so no raw personal data (PII) reaches analytics. Access is least-privilege, scoped per role and reviewed.</p>
+        <div class="chips"><span class="chip">SHA-256 at source</span><span class="chip">least privilege</span><span class="chip">no raw PII</span></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ARCHITECTURE ============ -->
+<section class="section section-line" id="architecture">
+  <div class="aurora" aria-hidden="true"><i></i><i></i></div>
+  <div class="container">
+    <div class="section-head reveal">
+      <p class="eyebrow">Reference architecture</p>
+      <h2>A simple shape, built from <em>proven parts.</em></h2>
+      <p class="lead">Sources on the left, one tested core in the middle, everything that uses the data on the right. The tools change to fit you — the shape stays the same.</p>
+    </div>
+    <div class="reveal">
+      <div class="arch" role="img" aria-label="Reference architecture: app databases, SaaS APIs, files and event streams flow into a core platform for ingestion, storage, dbt modeling, orchestration and monitoring, which feeds dashboards, AI and ML, apps and data sharing">
+        <div class="arch-col">
+          <h4>Sources</h4>
+          <div class="arch-nodes">
+            <div class="arch-node"><i></i>App databases<small>CDC</small></div>
+            <div class="arch-node"><i></i>SaaS APIs<small>billing · CRM</small></div>
+            <div class="arch-node"><i></i>Files &amp; spreadsheets<small>CSV · Excel</small></div>
+            <div class="arch-node"><i></i>Event streams<small>Kinesis</small></div>
+          </div>
+        </div>
+        <div class="arch-link"></div>
+        <div class="arch-col">
+          <h4>Core platform · your cloud</h4>
+          <div class="arch-core">
+            <div class="arch-nodes">
+              <div class="arch-node"><i></i>Ingest<small>DMS · Glue · connectors</small></div>
+              <div class="arch-node"><i></i>Store<small>S3 + Iceberg or Snowflake</small></div>
+              <div class="arch-node"><i></i>Transform<small>dbt</small></div>
+              <div class="arch-node"><i></i>Orchestrate<small>Airflow</small></div>
+              <div class="arch-node"><i></i>Monitor<small>tests · freshness · Slack</small></div>
+            </div>
+          </div>
+        </div>
+        <div class="arch-link"></div>
+        <div class="arch-col out">
+          <h4>Outputs</h4>
+          <div class="arch-nodes">
+            <div class="arch-node"><i></i>Dashboards<small>BI tools</small></div>
+            <div class="arch-node"><i></i>AI &amp; ML<small>Bedrock</small></div>
+            <div class="arch-node"><i></i>Apps &amp; reverse ETL<small>CRM</small></div>
+            <div class="arch-node"><i></i>Data sharing<small>partners</small></div>
+          </div>
+        </div>
+      </div>
+      <p class="arch-caption">Typical architecture — tailored to each client.</p>
+    </div>
+    <div class="grid-3 reveal" style="margin-top:56px;gap:40px">
+      <div>
+        <p class="mono-label">Open formats</p>
+        <p class="muted" style="margin-top:12px;font-size:.98rem">Apache Iceberg keeps your data in your own S3 buckets, readable by Athena, Snowflake, Spark and more. Switching tools later doesn't mean moving data.</p>
+      </div>
+      <div>
+        <p class="mono-label">Built as code</p>
+        <p class="muted" style="margin-top:12px;font-size:.98rem">Every bucket, role, job and model is defined in code and reviewed like software. Your platform can be rebuilt from your repository.</p>
+      </div>
+      <div>
+        <p class="mono-label">Sized for now</p>
+        <p class="muted" style="margin-top:12px;font-size:.98rem">We design for the next few years of growth, not a hypothetical future. Managed services keep the running costs and the on-call load small.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PIPELINE MONITOR ============ -->
+<section class="section section-line" id="monitoring">
+  <div class="container split wide-right">
+    <div class="reveal">
+      <p class="eyebrow">Monitoring</p>
+      <h2>Problems found by checks, <em style="white-space:nowrap">not by customers.</em></h2>
+      <p class="lead">Every pipeline ships with a live view of what ran, what passed and what is late. When something needs attention, the right person hears about it first — with the reason and a link to the fix.</p>
+      <ul class="check-list" style="margin-top:32px">
+        <li><strong>Run graph</strong> — see every step from source to dashboard, and what depends on what.</li>
+        <li><strong>Tests on every run</strong> — keys, nulls, accepted values and row counts.</li>
+        <li><strong>Freshness per source</strong> — late data is flagged before anyone reads a stale report.</li>
+        <li><strong>Alerts in Slack</strong> (or Teams) — each one links to the runbook for that pipeline.</li>
+      </ul>
+    </div>
+    <div class="ui reveal" role="img" aria-label="Illustrative pipeline monitor: a run graph of ten steps from three sources to two outputs, with one step running, one with a warning, and panels showing test results and source freshness">
+      <div class="ui-bar" style="flex-wrap:wrap"><span class="ui-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="ui-title">pipelines / daily_refresh</span><span class="ui-pill run">running · 8/10</span><span class="badge-demo">Illustrative example</span></div>
+      <div class="ui-body">
+        <div class="ui-kpis">
+          <div class="ui-kpi"><span>Started</span><b>06:00</b><em class="subtle">11m 48s elapsed</em></div>
+          <div class="ui-kpi"><span>Tests</span><b>186 / 188</b><em class="up">2 warnings · 0 errors</em></div>
+          <div class="ui-kpi"><span>Complete · T+24h</span><b>98.6%</b><em class="up">target ≥ 95%</em></div>
+        </div>
+        <div class="ui-section-label" style="margin-top:20px">Run graph</div>
+        <div style="overflow-x:auto"><div class="dag compact" style="gap:24px 34px;grid-template-columns:repeat(4,1fr);min-width:500px" data-edges="s1>t1,s2>t2:flow,s3>t3:flow,t1>m1,t2>m1,t2>m2:flow,t3>m2:flow,m1>o1,m1>o2,m2>o2:flow">
+          <span class="dag-node" data-id="s1" style="grid-column:1;grid-row:1">users · cdc</span>
+          <span class="dag-node" data-id="s2" style="grid-column:1;grid-row:2">orders · cdc</span>
+          <span class="dag-node" data-id="s3" style="grid-column:1;grid-row:3">stripe · api</span>
+          <span class="dag-node" data-id="t1" style="grid-column:2;grid-row:1">stg_users</span>
+          <span class="dag-node" data-id="t2" style="grid-column:2;grid-row:2">stg_orders</span>
+          <span class="dag-node" data-id="t3" style="grid-column:2;grid-row:3">stg_payments</span>
+          <span class="dag-node warn" data-id="m1" style="grid-column:3;grid-row:1">dim_customer</span>
+          <span class="dag-node run" data-id="m2" style="grid-column:3;grid-row:3">fct_revenue</span>
+          <span class="dag-node" data-id="o1" style="grid-column:4;grid-row:1">crm_sync</span>
+          <span class="dag-node wait" data-id="o2" style="grid-column:4;grid-row:2">mart_kpis</span>
+        </div></div>
+        <div class="grid-2" style="gap:14px;margin-top:4px">
+          <div>
+            <div class="ui-section-label" style="margin-top:20px">Latest tests</div>
+            <div class="ui-rows">
+              <div class="ui-row"><b>unique · order_id</b><span></span><span class="ui-pill ok">pass</span></div>
+              <div class="ui-row"><b>not_null · user_hash</b><span></span><span class="ui-pill ok">pass</span></div>
+              <div class="ui-row"><b>nulls · region</b><span>1.7%</span><span class="ui-pill warn">warn</span></div>
+            </div>
+          </div>
+          <div>
+            <div class="ui-section-label" style="margin-top:20px">Source freshness</div>
+            <div class="ui-rows">
+              <div class="ui-row"><b>orders · cdc</b><span>4 min</span><span class="ui-pill ok">fresh</span></div>
+              <div class="ui-row"><b>users · cdc</b><span>6 min</span><span class="ui-pill ok">fresh</span></div>
+              <div class="ui-row"><b>stripe · api</b><span>52 min</span><span class="ui-pill ok">fresh</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ TRACK RECORD ============ -->
+<section class="section section-line" id="track-record">
+  <div class="container">
+    <div class="section-head center reveal">
+      <p class="eyebrow">Track record</p>
+      <h2>We've done this <em>at scale.</em></h2>
+      <p class="lead">Before Brightvane, our engineers designed and ran exactly this kind of platform. Two results that matter here:</p>
+    </div>
+    <div class="reveal" style="max-width:880px;margin-left:auto;margin-right:auto">
+      <div class="stats" style="grid-template-columns:repeat(2,1fr)">
+        <div class="stat"><div class="stat-value" data-count="1000" data-suffix="+">1,000+</div><p class="stat-label">source databases streamed into one data lake</p><p class="stat-how">change data capture on AWS → Apache Iceberg</p></div>
+        <div class="stat"><div class="stat-value" data-count="60" data-prefix="~" data-suffix="%">~60%</div><p class="stat-label">fewer pipeline job runs</p><p class="stat-how">replaced table-by-table jobs with event-driven ingestion</p></div>
+      </div>
+      <p class="attribution" style="justify-content:center"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16h.01"/></svg>Delivered by our engineers in previous roles, before Brightvane. Shared without client names.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ENGAGEMENT TIMELINE ============ -->
+<section class="section section-line" id="engagement">
+  <div class="container split" style="align-items:start">
+    <div class="reveal">
+      <p class="eyebrow">How an engagement runs</p>
+      <h2>Live data in weeks, <em style="white-space:nowrap">not quarters.</em></h2>
+      <p class="lead">A typical first platform, from kickoff to handover. Your exact plan is written into the scope before we start, with a demo every week so you see working data — not status reports.</p>
+      <div class="notice" style="margin-top:32px">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" style="flex:none;margin-top:3px;color:var(--amber)"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16h.01"/></svg>
+        <span><strong>Typical timings</strong> for three to six data sources. More sources, or messier ones, take longer — and we'll tell you that up front.</span>
+      </div>
+    </div>
+    <div class="timeline reveal">
+      <div class="tl-item"><span class="tl-dot">01</span><div class="tl-body"><h4>Discovery &amp; access <span>WEEK 1</span></h4><p>We meet the people who use the data, map every source, and agree what "done" looks like. You grant least-privilege access to your cloud accounts.</p></div></div>
+      <div class="tl-item"><span class="tl-dot">02</span><div class="tl-body"><h4>First pipelines live <span>WEEKS 2–3</span></h4><p>Your most important sources sync into the warehouse on a schedule, with alerts if anything fails. Real data usually lands by the end of week two.</p></div></div>
+      <div class="tl-item"><span class="tl-dot">03</span><div class="tl-body"><h4>Models, tests, documentation <span>WEEKS 4–6</span></h4><p>dbt models turn raw tables into clean, business-ready ones. Every primary key is tested and every column documented.</p></div></div>
+      <div class="tl-item"><span class="tl-dot">04</span><div class="tl-body"><h4>Monitoring &amp; handover <span>WEEK 6+</span></h4><p>Health dashboards, runbooks and a handover session with your team — or ongoing support on a monthly plan to run and improve it.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ STANDARDS ============ -->
+<section class="section section-line" id="standards">
+  <div class="container">
+    <div class="section-head reveal">
+      <p class="eyebrow">Our standards</p>
+      <h2>The unglamorous parts, <em style="white-space:nowrap">done every time.</em></h2>
+      <p class="lead">These aren't extras or upsells. They're part of every pipeline we ship, and they're written into the scope.</p>
+    </div>
+    <div class="split" style="align-items:start">
+      <div class="ui reveal" role="img" aria-label="Illustrative dbt configuration file with source freshness rules, model descriptions and unique and not-null tests, followed by a passing test run summary">
+        <div class="ui-bar" style="flex-wrap:wrap"><span class="ui-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="ui-title">models/marts/_marts.yml</span><span class="badge-demo">Illustrative example</span></div>
+        <div class="ui-body">
+          <div class="code" style="margin-top:0;font-size:.74rem;line-height:1.7"><span class="k">sources</span>:
+  - <span class="k">name</span>: app_db
+    <span class="k">loaded_at_field</span>: _cdc_loaded_at
+    <span class="k">freshness</span>:
+      <span class="k">warn_after</span>: {count: <span class="n">2</span>, period: hour}
+      <span class="k">error_after</span>: {count: <span class="n">6</span>, period: hour}
+
+<span class="k">models</span>:
+  - <span class="k">name</span>: fct_orders
+    <span class="k">description</span>: <span class="s">"One row per order, net of refunds."</span>
+    <span class="k">columns</span>:
+      - <span class="k">name</span>: order_id
+        <span class="k">description</span>: <span class="s">"Primary key."</span>
+        <span class="k">data_tests</span>: [unique, not_null]
+      - <span class="k">name</span>: customer_hash
+        <span class="k">description</span>: <span class="s">"SHA-256 of the customer ID."</span>
+        <span class="k">data_tests</span>: [not_null]</div>
+          <div class="ui-section-label" style="margin-top:18px">dbt build · last run</div>
+          <div class="ui-rows">
+            <div class="ui-row"><b>PASS=186 WARN=2 ERROR=0</b><span>14m 02s</span><span class="ui-pill ok">success</span></div>
+          </div>
+        </div>
+      </div>
+      <ul class="check-list reveal" style="gap:18px">
+        <li><strong>Primary keys tested</strong> — <code style="font-family:var(--mono);font-size:.86em;color:var(--text)">unique</code> and <code style="font-family:var(--mono);font-size:.86em;color:var(--text)">not_null</code> tests on every primary key.</li>
+        <li><strong>Source freshness checks</strong> — every source has an agreed freshness window, checked on every run.</li>
+        <li><strong>Everything documented</strong> — a plain-English description for every model and column, published as a searchable site.</li>
+        <li><strong>Infrastructure as code</strong> — buckets, roles and jobs defined in Terraform or AWS CDK, never clicked together by hand.</li>
+        <li><strong>CI/CD for data changes</strong> — every change is reviewed and tested automatically before it reaches production.</li>
+        <li><strong>Data-quality targets</strong> — at least 95% complete by T+24h and under 2% nulls in required fields, measured and reported.</li>
+        <li><strong>Runbooks for every pipeline</strong> — what it does, who owns it, and how to fix the common failures.</li>
+        <li><strong>Your repositories</strong> — code lives in your Git from day one, so you own all of it.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FAQ ============ -->
+<section class="section section-line" id="faq">
+  <div class="container">
+    <div class="section-head center reveal">
+      <p class="eyebrow">FAQ</p>
+      <h2>Data Foundations, <em>answered.</em></h2>
+    </div>
+    <div class="faq reveal">
+      <details><summary>Do we need Snowflake?</summary><p>No. Many teams are well served by Amazon Redshift, or by Apache Iceberg tables on S3 queried with Athena — often the cheapest option for smaller data. We recommend a warehouse based on your data size, team skills and budget, and we write down why.</p></details>
+      <details><summary>Can you work with our existing pipelines?</summary><p>Yes. We start by reviewing what you have, keep what works, and replace the fragile parts step by step — no big-bang rewrite. Existing Airflow, Glue, Fivetran or custom scripts can stay if they're doing the job.</p></details>
+      <details><summary>How do you handle personal data?</summary><p>Customer identifiers are hashed with SHA-256 as data is ingested, so raw personal data never reaches the analytics layer. Access is least-privilege, we don't take copies of production data, and our access is removed when the work ends. We're happy to sign your NDA before seeing anything.</p></details>
+      <details><summary>What happens after handover?</summary><p>You get the code in your own repositories, plus documentation, runbooks and a recorded walkthrough. Your team can run it from there — or we stay on a monthly plan to monitor, fix and extend it. Either way, nothing is locked to us.</p></details>
+      <details><summary>How long until we see real data?</summary><p>Typically within two to three weeks for your most important sources. A complete first platform usually takes around six weeks, depending on how many sources you have and how messy they are. The written scope sets out the plan before any work starts.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CTA ============ -->
+<section class="section-sm">
+  <div class="container">
+    <div class="cta-band reveal">
+      <div class="grid-bg" aria-hidden="true"></div>
+      <p class="eyebrow">Start here</p>
+      <h2>Find out how healthy your data <em>really is.</em></h2>
+      <p class="lead">A Data Platform Health Check is a short, fixed-price review of your sources, pipelines and warehouse. You get a written list of what to fix first — whether or not we do the work.</p>
+      <div class="btn-row">
+        <a class="btn btn-primary btn-lg" style="white-space:normal;text-align:center;height:auto;min-height:58px;padding-top:12px;padding-bottom:12px" href="contact.html">Get a Data Platform Health Check <span class="arr" aria-hidden="true">→</span></a>
+        <a class="btn btn-secondary btn-lg" href="contact.html">Book a free call</a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a class="brand" href="index.html" aria-label="Brightvane home">
+          <svg class="brand-mark" width="28" height="28" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+            <defs><linearGradient id="bvFoot" x1="0" y1="0" x2="32" y2="32" gradientUnits="userSpaceOnUse"><stop stop-color="#a78bfa"/><stop offset="1" stop-color="#22d3ee"/></linearGradient></defs>
+            <path d="M16 4.5v23M6 12h15" stroke="url(#bvFoot)" stroke-width="2.4" stroke-linecap="round"/>
+            <path d="M20 8l7.5 4-7.5 4z" fill="url(#bvFoot)"/>
+            <path d="M3.5 8.5h3.8l2.2 3.5-2.2 3.5H3.5l1.6-3.5z" fill="url(#bvFoot)"/>
+            <path d="M11 22h10" stroke="url(#bvFoot)" stroke-width="1.8" stroke-linecap="round" opacity=".55"/>
+          </svg>
+          <span>Brightvane</span>
+        </a>
+        <p>Data engineering and applied AI for startups and growing businesses. Data first, AI that works.</p>
+        <a class="footer-email" href="mailto:brightvanelabs@gmail.com">brightvanelabs@gmail.com</a>
+      </div>
+      <div class="footer-cols">
+        <div>
+          <p class="mono-label">Services</p>
+          <a href="data-engineering.html">Data Foundations</a>
+          <a href="migration.html">Data Migration</a>
+          <a href="analytics.html">Analytics &amp; BI</a>
+          <a href="ai.html">Applied AI</a>
+          <a href="optimization.html">Cost &amp; Performance</a>
+        </div>
+        <div>
+          <p class="mono-label">Company</p>
+          <a href="solutions.html">Example solutions</a>
+          <a href="how-we-work.html">How we work</a>
+          <a href="about.html">About</a>
+          <a href="contact.html">Contact</a>
+        </div>
+        <div>
+          <p class="mono-label">Start here</p>
+          <a href="contact.html">Book a free call</a>
+          <a href="services.html#starting-point">Readiness check</a>
+          <a href="how-we-work.html#security">Security &amp; confidentiality</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span data-year>2026</span> Brightvane</span>
+      <span class="footer-hours">Working hours overlap with US mornings and UK afternoons</span>
+      <a href="privacy.html">Privacy</a>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/site.js?v=8" defer></script>
+</body>
+</html>

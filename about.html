@@ -1,0 +1,405 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>About — Brightvane</title>
+<meta name="description" content="Why Brightvane exists, who we are, the principles we work by, and who we are — and aren't — the right fit for.">
+<meta property="og:title" content="About — Brightvane">
+<meta property="og:description" content="Why Brightvane exists, who we are, the principles we work by, and who we are — and aren't — the right fit for.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#050509">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='32' y2='32' gradientUnits='userSpaceOnUse'%3E%3Cstop stop-color='%23a78bfa'/%3E%3Cstop offset='1' stop-color='%2322d3ee'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='8' fill='%23050509'/%3E%3Cpath d='M16 5v22M6 12h15' stroke='url(%23g)' stroke-width='2.4' stroke-linecap='round'/%3E%3Cpath d='M20 8l7 4-7 4z' fill='url(%23g)'/%3E%3Cpath d='M4 8.5h3.5l2 3.5-2 3.5H4l1.5-3.5z' fill='url(%23g)'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css?v=8">
+<script>document.documentElement.classList.add('js');</script>
+</head>
+<body data-page="about">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header" id="siteHeader">
+  <div class="container nav">
+    <a class="brand" href="index.html" aria-label="Brightvane home">
+      <svg class="brand-mark" width="28" height="28" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+        <defs><linearGradient id="bvHead" x1="0" y1="0" x2="32" y2="32" gradientUnits="userSpaceOnUse"><stop stop-color="#a78bfa"/><stop offset="1" stop-color="#22d3ee"/></linearGradient></defs>
+        <path d="M16 4.5v23M6 12h15" stroke="url(#bvHead)" stroke-width="2.4" stroke-linecap="round"/>
+        <path d="M20 8l7.5 4-7.5 4z" fill="url(#bvHead)"/>
+        <path d="M3.5 8.5h3.8l2.2 3.5-2.2 3.5H3.5l1.6-3.5z" fill="url(#bvHead)"/>
+        <path d="M11 22h10" stroke="url(#bvHead)" stroke-width="1.8" stroke-linecap="round" opacity=".55"/>
+      </svg>
+      <span>Brightvane</span>
+    </a>
+
+    <nav class="nav-main" aria-label="Main">
+      <ul class="nav-list">
+        <li class="has-mega">
+          <button class="nav-link mega-trigger" type="button" aria-expanded="false" aria-controls="megaServices" data-nav="services">
+            Services
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <div class="mega" id="megaServices">
+            <div class="mega-inner">
+              <div class="mega-grid">
+                <a class="mega-item" href="data-engineering.html">
+                  <span class="mega-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v6c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 11v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/></svg></span>
+                  <span class="mega-text"><span class="mega-title">Data Foundations</span><span class="mega-desc">One reliable home for all your data</span><span class="mega-chips">CDC · Warehouses · dbt · Data quality</span></span>
+                </a>
+                <a class="mega-item" href="migration.html">
+                  <span class="mega-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3L4 7l4 4"/><path d="M4 7h16"/><path d="M16 21l4-4-4-4"/><path d="M20 17H4"/></svg></span>
+                  <span class="mega-text"><span class="mega-title">Data Migration</span><span class="mega-desc">Move to a new platform, every table checked</span><span class="mega-chips">Databases · Warehouses · ETL · Cutover</span></span>
+                </a>
+                <a class="mega-item" href="analytics.html">
+                  <span class="mega-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span>
+                  <span class="mega-text"><span class="mega-title">Analytics &amp; BI</span><span class="mega-desc">Numbers everyone in the business agrees on</span><span class="mega-chips">Metrics layer · Dashboards · Self-serve</span></span>
+                </a>
+                <a class="mega-item" href="ai.html">
+                  <span class="mega-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.8 4.7 4.7 1.8-4.7 1.8L12 16l-1.8-4.7-4.7-1.8 4.7-1.8z"/><path d="M19 15l.8 2.2 2.2.8-2.2.8L19 21l-.8-2.2-2.2-.8 2.2-.8z"/></svg></span>
+                  <span class="mega-text"><span class="mega-title">Applied AI</span><span class="mega-desc">Assistants and agents that do real work</span><span class="mega-chips">RAG · Agents · Document AI · Forecasting</span></span>
+                </a>
+                <a class="mega-item" href="optimization.html">
+                  <span class="mega-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8"/><path d="M14 7h7v7"/></svg></span>
+                  <span class="mega-text"><span class="mega-title">Cost &amp; Performance</span><span class="mega-desc">Spend less on the stack you already have</span><span class="mega-chips">Snowflake · Redshift · dbt · AWS</span></span>
+                </a>
+                <a class="mega-item" href="services.html">
+                  <span class="mega-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></span>
+                  <span class="mega-text"><span class="mega-title">All services</span><span class="mega-desc">Compare them and pick a first step</span><span class="mega-chips">Fixed prices · Your cloud</span></span>
+                </a>
+              </div>
+              <a class="mega-feature" href="services.html#starting-point">
+                <span class="mono-label">Not sure where to start?</span>
+                <span class="mega-feature-title">Take the 2-minute readiness check</span>
+                <span class="mega-feature-desc">Six questions. An honest score and the first step we'd recommend.</span>
+                <span class="link-arrow">Start the check <span aria-hidden="true">→</span></span>
+              </a>
+            </div>
+          </div>
+        </li>
+        <li><a class="nav-link" href="solutions.html" data-nav="solutions">Solutions</a></li>
+        <li><a class="nav-link" href="how-we-work.html" data-nav="how">How we work</a></li>
+        <li><a class="nav-link" href="about.html" data-nav="about" aria-current="page">About</a></li>
+      </ul>
+    </nav>
+
+    <div class="nav-cta">
+      <a class="btn btn-primary btn-sm" href="contact.html">Book a free call</a>
+      <button class="menu-toggle" id="menuToggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="drawer">
+        <span></span><span></span>
+      </button>
+    </div>
+  </div>
+
+  <div class="drawer" id="drawer">
+    <div class="container drawer-inner">
+      <p class="mono-label">Services</p>
+      <a href="data-engineering.html">Data Foundations</a>
+      <a href="migration.html">Data Migration</a>
+      <a href="analytics.html">Analytics &amp; BI</a>
+      <a href="ai.html">Applied AI</a>
+      <a href="optimization.html">Cost &amp; Performance</a>
+      <a href="services.html">All services</a>
+      <p class="mono-label">Company</p>
+      <a href="solutions.html">Example solutions</a>
+      <a href="how-we-work.html">How we work</a>
+      <a href="about.html">About</a>
+      <a class="btn btn-primary" href="contact.html">Book a free call</a>
+    </div>
+  </div>
+</header>
+<main id="main">
+
+<!-- ============ HERO ============ -->
+<section class="page-hero">
+  <div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
+  <div class="grid-bg" aria-hidden="true"></div>
+  <div class="container">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><span>/</span><span>About</span></nav>
+    <p class="eyebrow">About Brightvane</p>
+    <h1>Data and AI engineering, <em>without the overhead.</em></h1>
+    <p class="lead">Brightvane is a small team of experienced data and AI engineers. We bring the engineering behind large production platforms to startups and growing businesses — without the layers, the lock-in or the enterprise price tag.</p>
+    <div class="btn-row">
+      <a class="btn btn-primary btn-lg" href="contact.html">Book a free call <span class="arr" aria-hidden="true">→</span></a>
+      <a class="btn btn-secondary btn-lg" href="how-we-work.html">How we work</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ WHY WE EXIST ============ -->
+<section class="section" id="why">
+  <div class="container">
+    <div class="split" style="align-items:start">
+      <div class="reveal">
+        <p class="eyebrow">Why Brightvane exists</p>
+        <h2>Serious engineering, <em>right-sized.</em></h2>
+      </div>
+      <div class="reveal stack" style="font-size:1.12rem;color:var(--text-2);padding-top:8px">
+        <p>Our engineers spent years building production data platforms in demanding environments — streaming changes from more than a thousand databases into one lake, cutting warehouse bills, and keeping pipelines running when it mattered.</p>
+        <p>Along the way, we kept seeing the same gap. Growing businesses need that quality of engineering too, but the usual options are a large consultancy built around enterprise budgets and process, or a single freelancer stretched across everything.</p>
+        <p style="color:var(--text)">Brightvane exists to fill that gap: experienced engineers, small fixed-scope steps, and work you own outright.</p>
+      </div>
+    </div>
+
+    <div class="card split reveal" style="margin-top:88px;padding:clamp(26px,4vw,48px);gap:48px">
+      <svg viewBox="0 0 300 300" width="300" height="300" style="margin:0 auto" role="img" aria-label="A weather vane inside a compass ring: scattered dots drift in from the west, and an evenly spaced line of dots leaves the arrow towards the east">
+        <defs><linearGradient id="vaneAbout" x1="70" y1="70" x2="230" y2="230" gradientUnits="userSpaceOnUse"><stop stop-color="#a78bfa"/><stop offset="1" stop-color="#22d3ee"/></linearGradient><linearGradient id="vaneMark" x1="3" y1="0" x2="28" y2="0" gradientUnits="userSpaceOnUse"><stop stop-color="#a78bfa"/><stop offset=".55" stop-color="#8b5cf6"/><stop offset="1" stop-color="#22d3ee"/></linearGradient></defs>
+        <circle cx="150" cy="150" r="128" fill="none" stroke="rgba(255,255,255,.09)"/>
+        <circle cx="150" cy="150" r="96" fill="none" stroke="rgba(255,255,255,.07)" stroke-dasharray="2 7"/>
+        <g fill="#8a8aa0" font-size="11" text-anchor="middle" style="font-family:var(--mono);letter-spacing:.1em">
+          <text x="150" y="13">N</text><text x="293" y="154">E</text><text x="150" y="299">S</text><text x="7" y="154">W</text>
+        </g>
+        <g fill="#c4c4d4">
+          <circle cx="40" cy="96" r="2" opacity=".35"/><circle cx="58" cy="118" r="1.6" opacity=".5"/><circle cx="34" cy="138" r="2.4" opacity=".4"/><circle cx="62" cy="152" r="1.8" opacity=".6"/><circle cx="44" cy="172" r="1.5" opacity=".45"/><circle cx="70" cy="190" r="2.2" opacity=".5"/><circle cx="50" cy="206" r="1.6" opacity=".35"/><circle cx="78" cy="104" r="1.4" opacity=".4"/><circle cx="30" cy="190" r="1.4" opacity=".3"/><circle cx="64" cy="228" r="1.8" opacity=".3"/><circle cx="56" cy="82" r="1.3" opacity=".3"/>
+        </g>
+        <g fill="url(#vaneAbout)">
+          <circle cx="222" cy="130" r="2.6" opacity=".95"/><circle cx="238" cy="130" r="2.4" opacity=".75"/><circle cx="254" cy="130" r="2.2" opacity=".55"/><circle cx="270" cy="130" r="2" opacity=".35"/>
+        </g>
+        <g transform="translate(70 70) scale(5)">
+          <path d="M16 4.5v23M6 12h15" stroke="url(#vaneMark)" stroke-width="1.5" stroke-linecap="round" fill="none"/>
+          <path d="M20 8l7.5 4-7.5 4z" fill="url(#vaneMark)"/>
+          <path d="M3.5 8.5h3.8l2.2 3.5-2.2 3.5H3.5l1.6-3.5z" fill="url(#vaneMark)"/>
+          <path d="M11 22h10" stroke="url(#vaneMark)" stroke-width="1.1" stroke-linecap="round" opacity=".55"/>
+        </g>
+      </svg>
+      <div>
+        <div class="mono-label">The name</div>
+        <h3 style="font-size:clamp(1.7rem,3vw,2.4rem);letter-spacing:-0.03em;line-height:1.1;margin-top:16px">Scattered data in.<br> <em>Clear direction out.</em></h3>
+        <p style="font-size:1.05rem;margin-top:18px">A weather vane turns with the wind and shows you which way it's blowing. That's the job: take data scattered across apps, databases and spreadsheets, and turn it into a clear direction for the business.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ WHO WE ARE ============ -->
+<section class="section section-line" id="team">
+  <div class="container split" style="align-items:start">
+    <div class="reveal">
+      <p class="eyebrow">Who we are</p>
+      <h2>A small team of <em>builders.</em></h2>
+      <p class="lead">A team of 5–6 experienced data and AI engineers, led by an AWS- and Snowflake-certified data engineer. Between us we cover the whole path: getting data in, making it trustworthy, and putting it to work.</p>
+      <div class="creds" style="margin-top:32px">
+        <span class="cred"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l3 2 3.6-.2.9 3.5 2.9 2.2-1.4 3.3.4 3.6-3.4 1.2-2 3-3.5-1.1L9 20.6l-2-3-3.4-1.2.4-3.6L2.6 9.5l2.9-2.2.9-3.5L10 4z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg>AWS &amp; Snowflake certified team</span>
+      </div>
+      <p class="muted" style="margin-top:28px">No account managers between you and the people doing the work. The engineers who scope your project are the ones who build it.</p>
+      <div class="promise" style="display:inline-flex;margin-top:28px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>You'll meet the engineers on your first call.</div>
+    </div>
+    <div class="stack">
+      <article class="card reveal" style="display:grid;grid-template-columns:46px 1fr;gap:clamp(16px,2vw,22px);padding:clamp(24px,3vw,30px)">
+        <span class="card-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v6c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 11v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/></svg></span>
+        <div>
+          <h3 style="margin-top:8px">Data pipelines &amp; platforms</h3>
+          <p>Getting data in and keeping it flowing: change data capture (CDC), APIs, orchestration, warehouses and lakehouses.</p>
+          <div class="chips" style="margin-top:18px"><span class="chip">AWS Glue</span><span class="chip">Airflow</span><span class="chip">Apache Iceberg</span><span class="chip">Snowflake</span></div>
+        </div>
+      </article>
+      <article class="card reveal" style="display:grid;grid-template-columns:46px 1fr;gap:clamp(16px,2vw,22px);padding:clamp(24px,3vw,30px)">
+        <span class="card-icon cyan"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span>
+        <div>
+          <h3 style="margin-top:8px">Analytics engineering</h3>
+          <p>Turning raw data into numbers people trust: dbt models, tested metric definitions and dashboards that get opened.</p>
+          <div class="chips" style="margin-top:18px"><span class="chip">dbt</span><span class="chip">SQL</span><span class="chip">Looker</span><span class="chip">DuckDB</span></div>
+        </div>
+      </article>
+      <article class="card reveal" style="display:grid;grid-template-columns:46px 1fr;gap:clamp(16px,2vw,22px);padding:clamp(24px,3vw,30px)">
+        <span class="card-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.8 4.7 4.7 1.8-4.7 1.8L12 16l-1.8-4.7-4.7-1.8 4.7-1.8z"/><path d="M19 15l.8 2.2 2.2.8-2.2.8L19 21l-.8-2.2-2.2-.8 2.2-.8z"/></svg></span>
+        <div>
+          <h3 style="margin-top:8px">Machine learning &amp; applied AI</h3>
+          <p>Putting data to work: forecasting, document AI and assistants — evaluated before launch, monitored after.</p>
+          <div class="chips" style="margin-top:18px"><span class="chip">Python</span><span class="chip">Amazon Bedrock</span><span class="chip">MLflow</span><span class="chip">FastAPI</span></div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ TRACK RECORD ============ -->
+<section class="section section-line" id="track-record">
+  <div class="container">
+    <div class="section-head reveal">
+      <p class="eyebrow">What we've built before</p>
+      <h2>A new firm. <em>Not a new team.</em></h2>
+      <p class="lead">Brightvane's engineers have spent years building production data platforms. Here is some of what they delivered before Brightvane existed.</p>
+    </div>
+    <div class="stats reveal">
+      <div class="stat"><div class="stat-value" data-count="1000" data-suffix="+">1,000+</div><p class="stat-label">source databases streamed into one data lake</p><p class="stat-how">change data capture on AWS → Apache Iceberg</p></div>
+      <div class="stat"><div class="stat-value" data-count="30" data-prefix="~" data-suffix="%">~30%</div><p class="stat-label">lower warehouse storage costs</p><p class="stat-how">moved warehouse tables to Iceberg on S3</p></div>
+      <div class="stat"><div class="stat-value" data-count="40" data-prefix="~" data-suffix="%">~40%</div><p class="stat-label">less compute and run time for data models</p><p class="stat-how">rebuilt dbt models as incremental pipelines</p></div>
+      <div class="stat"><div class="stat-value" data-count="60" data-prefix="~" data-suffix="%">~60%</div><p class="stat-label">fewer pipeline job runs</p><p class="stat-how">replaced table-by-table jobs with event-driven ingestion</p></div>
+    </div>
+    <p class="attribution"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16h.01"/></svg>Delivered by our engineers in previous roles, before Brightvane. Shared without client names.</p>
+  </div>
+</section>
+
+<!-- ============ PRINCIPLES ============ -->
+<section class="section section-line" id="principles">
+  <div class="aurora" aria-hidden="true"><i></i><i></i></div>
+  <div class="container">
+    <div class="section-head center reveal">
+      <p class="eyebrow">Principles</p>
+      <h2>Four rules we <em>don't bend.</em></h2>
+      <p class="lead">They shape every proposal we write and every system we build.</p>
+    </div>
+    <div class="grid-2">
+      <article class="card lift reveal" style="padding:clamp(26px,3vw,36px)">
+        <div class="problem-top"><span class="card-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 2 10 5-10 5L2 7z"/><path d="m2 17 10 5 10-5M2 12l10 5 10-5"/></svg></span><span class="card-num">01</span></div>
+        <h3>Data first, AI second</h3>
+        <p>AI is only as good as the data under it. We do both, in the right order, so every step pays off on its own.</p>
+        <p class="subtle" style="margin-top:22px;padding-top:18px;border-top:1px solid var(--line);font-size:.9rem"><span class="mono-label" style="margin-right:10px">In practice</span>We check the data before we write a single prompt.</p>
+      </article>
+      <article class="card lift reveal" style="padding:clamp(26px,3vw,36px)">
+        <div class="problem-top"><span class="card-icon cyan"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="m7 15 4-4 3 3 5-6"/></svg></span><span class="card-num">02</span></div>
+        <h3>Measured, not magic</h3>
+        <p>Every AI build ships with a test set, plus accuracy and cost-per-task numbers. You see how well it works before it goes live.</p>
+        <p class="subtle" style="margin-top:22px;padding-top:18px;border-top:1px solid var(--line);font-size:.9rem"><span class="mono-label" style="margin-right:10px">In practice</span>No launch without an evaluation report.</p>
+      </article>
+      <article class="card lift reveal" style="padding:clamp(26px,3vw,36px)">
+        <div class="problem-top"><span class="card-icon cyan"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M9 15l2 2 4-4"/></svg></span><span class="card-num">03</span></div>
+        <h3>Fixed scope, your ownership</h3>
+        <p>A written scope and price before we start. Your accounts, your code, your data — and no lock-in.</p>
+        <p class="subtle" style="margin-top:22px;padding-top:18px;border-top:1px solid var(--line);font-size:.9rem"><span class="mono-label" style="margin-right:10px">In practice</span>Code lives in your repositories from the first commit.</p>
+      </article>
+      <article class="card lift reveal" style="padding:clamp(26px,3vw,36px)">
+        <div class="problem-top"><span class="card-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m16 18 6-6-6-6M8 6l-6 6 6 6"/></svg></span><span class="card-num">04</span></div>
+        <h3>Builders, not middlemen</h3>
+        <p>The engineers who scope your project are the ones who build it. No hand-offs, no layers in between.</p>
+        <p class="subtle" style="margin-top:22px;padding-top:18px;border-top:1px solid var(--line);font-size:.9rem"><span class="mono-label" style="margin-right:10px">In practice</span>You talk to an engineer from the very first call.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FIT ============ -->
+<section class="section section-line" id="fit">
+  <div class="container">
+    <div class="section-head reveal">
+      <p class="eyebrow">Fit</p>
+      <h2>Who we're for —<br> <em>and who we're not.</em></h2>
+      <p class="lead">Being clear about fit saves everyone time. If we're not right for you, we'll say so on the first call.</p>
+    </div>
+    <div class="signs">
+      <article class="card reveal" style="padding:clamp(26px,3vw,36px)">
+        <h3><span class="card-icon" style="width:36px;height:36px;border-radius:10px;color:var(--green)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></span>A great fit</h3>
+        <ul class="check-list">
+          <li><strong>Startups and growing businesses</strong> that have outgrown spreadsheets and one-off scripts.</li>
+          <li><strong>Teams without a data team</strong> — or with one person stretched far too thin.</li>
+          <li><strong>Companies with a stalled AI pilot</strong> that impressed in a demo but never reached production.</li>
+          <li><strong>Businesses with rising data bills</strong> and no clear view of where the money goes.</li>
+        </ul>
+      </article>
+      <article class="card reveal" style="padding:clamp(26px,3vw,36px)">
+        <h3><span class="card-icon" style="width:36px;height:36px;border-radius:10px;color:var(--rose)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M7 7l10 10M17 7 7 17"/></svg></span>Probably not a fit</h3>
+        <ul class="check-list x-list">
+          <li><strong>Large enterprise programmes</strong> with multi-year roadmaps and dozens of people.</li>
+          <li><strong>Staff augmentation by the hour</strong> — we deliver outcomes, not seats.</li>
+          <li><strong>"AI for the sake of AI"</strong> — projects without a clear business problem to solve.</li>
+        </ul>
+        <p style="margin-top:24px;padding-top:20px;border-top:1px solid var(--line);font-size:.95rem">If that's you, we're happy to point you to someone better suited.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ COMPARISON ============ -->
+<section class="section section-line" id="compare">
+  <div class="container">
+    <div class="section-head center reveal">
+      <p class="eyebrow">How we compare</p>
+      <h2>An honest <em>side-by-side.</em></h2>
+      <p class="lead">Each option has its place. Here's how a small engineering team like ours differs from the alternatives.</p>
+    </div>
+    <div class="table-wrap reveal">
+      <table class="compare-table">
+        <thead>
+          <tr><th scope="col"><span class="sr-only">Question</span></th><th scope="col" class="us">Brightvane</th><th scope="col">Large consultancy</th><th scope="col">Freelancer</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">Who does the work</th><td class="us">The experienced engineers who scoped it — you meet them on the first call</td><td>Often a different team from the one that pitched, with managers in between</td><td>One person, usually strong in one area</td></tr>
+          <tr><th scope="row">How you pay</th><td class="us">A fixed price per step, agreed in writing before work starts</td><td>Large retainers, or time and materials over months</td><td>Usually hourly or daily rates</td></tr>
+          <tr><th scope="row">Time to start</th><td class="us">A free call, then a 1–2 week assessment</td><td>Weeks of proposals and procurement</td><td>Fast, if they're available</td></tr>
+          <tr><th scope="row">What you own afterwards</th><td class="us">Everything — code, data, docs and runbooks, in your own accounts</td><td>Depends on the contract; sometimes tied to their own tools</td><td>The code; documentation varies</td></tr>
+          <tr><th scope="row">Breadth (data + AI)</th><td class="us">Pipelines, analytics and machine learning in one small team</td><td>Very broad, across many specialist teams</td><td>Usually one specialty</td></tr>
+          <tr><th scope="row">Support after launch</th><td class="us">Full handover and training, or a monthly plan to run and improve it</td><td>Available, often as a separate support contract</td><td>Depends on their availability</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="subtle center reveal" style="margin:24px auto 0;max-width:720px;font-size:.95rem">To be fair: for a multi-year enterprise programme, a large consultancy is often the better choice. For one well-defined task, a good freelancer can be great value. We're built for the space in between.</p>
+  </div>
+</section>
+
+<!-- ============ FOUNDING CLIENTS + CTA ============ -->
+<section class="section-sm section-line">
+  <div class="container">
+    <div class="card card-feature reveal" style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:28px 40px;padding:clamp(26px,4vw,44px);margin-bottom:24px">
+      <div style="flex:1 1 440px">
+        <div class="eyebrow" style="margin-bottom:14px">Founding clients</div>
+        <h3 style="font-size:clamp(1.6rem,3vw,2.2rem);margin:0;letter-spacing:-0.03em">We're taking on 2 founding clients.</h3>
+        <p style="font-size:1.05rem">A reduced rate on your first project, in exchange for honest feedback and permission to share the results once you're happy with them.</p>
+      </div>
+      <div class="btn-row"><a class="btn btn-primary" href="contact.html">Apply as a founding client <span class="arr">→</span></a></div>
+    </div>
+    <div class="cta-band reveal">
+      <div class="grid-bg" aria-hidden="true"></div>
+      <p class="eyebrow">Start here</p>
+      <h2>Meet the engineers <em>on a free call.</em></h2>
+      <p class="lead">30 minutes, no pitch. Tell us what you're working on and you'll leave with concrete next steps — whether or not you work with us.</p>
+      <div class="btn-row">
+        <a class="btn btn-primary btn-lg" href="contact.html">Book a free call <span class="arr">→</span></a>
+        <a class="btn btn-secondary btn-lg" href="how-we-work.html">See how we work</a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a class="brand" href="index.html" aria-label="Brightvane home">
+          <svg class="brand-mark" width="28" height="28" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+            <defs><linearGradient id="bvFoot" x1="0" y1="0" x2="32" y2="32" gradientUnits="userSpaceOnUse"><stop stop-color="#a78bfa"/><stop offset="1" stop-color="#22d3ee"/></linearGradient></defs>
+            <path d="M16 4.5v23M6 12h15" stroke="url(#bvFoot)" stroke-width="2.4" stroke-linecap="round"/>
+            <path d="M20 8l7.5 4-7.5 4z" fill="url(#bvFoot)"/>
+            <path d="M3.5 8.5h3.8l2.2 3.5-2.2 3.5H3.5l1.6-3.5z" fill="url(#bvFoot)"/>
+            <path d="M11 22h10" stroke="url(#bvFoot)" stroke-width="1.8" stroke-linecap="round" opacity=".55"/>
+          </svg>
+          <span>Brightvane</span>
+        </a>
+        <p>Data engineering and applied AI for startups and growing businesses. Data first, AI that works.</p>
+        <a class="footer-email" href="mailto:brightvanelabs@gmail.com">brightvanelabs@gmail.com</a>
+      </div>
+      <div class="footer-cols">
+        <div>
+          <p class="mono-label">Services</p>
+          <a href="data-engineering.html">Data Foundations</a>
+          <a href="migration.html">Data Migration</a>
+          <a href="analytics.html">Analytics &amp; BI</a>
+          <a href="ai.html">Applied AI</a>
+          <a href="optimization.html">Cost &amp; Performance</a>
+        </div>
+        <div>
+          <p class="mono-label">Company</p>
+          <a href="solutions.html">Example solutions</a>
+          <a href="how-we-work.html">How we work</a>
+          <a href="about.html">About</a>
+          <a href="contact.html">Contact</a>
+        </div>
+        <div>
+          <p class="mono-label">Start here</p>
+          <a href="contact.html">Book a free call</a>
+          <a href="services.html#starting-point">Readiness check</a>
+          <a href="how-we-work.html#security">Security &amp; confidentiality</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span data-year>2026</span> Brightvane</span>
+      <span class="footer-hours">Working hours overlap with US mornings and UK afternoons</span>
+      <a href="privacy.html">Privacy</a>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/site.js?v=8" defer></script>
+</body>
+</html>

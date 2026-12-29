@@ -1,0 +1,529 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cost & Performance — Brightvane</title>
+<meta name="description" content="Lower warehouse and pipeline costs on Snowflake, Redshift, dbt and AWS. We measure first, fix safely, and add guardrails so savings last.">
+<meta property="og:title" content="Cost & Performance — Brightvane">
+<meta property="og:description" content="Lower warehouse and pipeline costs on Snowflake, Redshift, dbt and AWS. We measure first, fix safely, and add guardrails so savings last.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#050509">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='32' y2='32' gradientUnits='userSpaceOnUse'%3E%3Cstop stop-color='%23a78bfa'/%3E%3Cstop offset='1' stop-color='%2322d3ee'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='8' fill='%23050509'/%3E%3Cpath d='M16 5v22M6 12h15' stroke='url(%23g)' stroke-width='2.4' stroke-linecap='round'/%3E%3Cpath d='M20 8l7 4-7 4z' fill='url(%23g)'/%3E%3Cpath d='M4 8.5h3.5l2 3.5-2 3.5H4l1.5-3.5z' fill='url(%23g)'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css?v=8">
+<script>document.documentElement.classList.add('js');</script>
+</head>
+<body data-page="optimization">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header" id="siteHeader">
+  <div class="container nav">
+    <a class="brand" href="index.html" aria-label="Brightvane home">
+      <svg class="brand-mark" width="28" height="28" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+        <defs><linearGradient id="bvHead" x1="0" y1="0" x2="32" y2="32" gradientUnits="userSpaceOnUse"><stop stop-color="#a78bfa"/><stop offset="1" stop-color="#22d3ee"/></linearGradient></defs>
+        <path d="M16 4.5v23M6 12h15" stroke="url(#bvHead)" stroke-width="2.4" stroke-linecap="round"/>
+        <path d="M20 8l7.5 4-7.5 4z" fill="url(#bvHead)"/>
+        <path d="M3.5 8.5h3.8l2.2 3.5-2.2 3.5H3.5l1.6-3.5z" fill="url(#bvHead)"/>
+        <path d="M11 22h10" stroke="url(#bvHead)" stroke-width="1.8" stroke-linecap="round" opacity=".55"/>
+      </svg>
+      <span>Brightvane</span>
+    </a>
+
+    <nav class="nav-main" aria-label="Main">
+      <ul class="nav-list">
+        <li class="has-mega">
+          <button class="nav-link mega-trigger" type="button" aria-expanded="false" aria-controls="megaServices" data-nav="services" aria-current="page">
+            Services
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <div class="mega" id="megaServices">
+            <div class="mega-inner">
+              <div class="mega-grid">
+                <a class="mega-item" href="data-engineering.html">
+                  <span class="mega-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v6c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 11v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/></svg></span>
+                  <span class="mega-text"><span class="mega-title">Data Foundations</span><span class="mega-desc">One reliable home for all your data</span><span class="mega-chips">CDC · Warehouses · dbt · Data quality</span></span>
+                </a>
+                <a class="mega-item" href="migration.html">
+                  <span class="mega-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3L4 7l4 4"/><path d="M4 7h16"/><path d="M16 21l4-4-4-4"/><path d="M20 17H4"/></svg></span>
+                  <span class="mega-text"><span class="mega-title">Data Migration</span><span class="mega-desc">Move to a new platform, every table checked</span><span class="mega-chips">Databases · Warehouses · ETL · Cutover</span></span>
+                </a>
+                <a class="mega-item" href="analytics.html">
+                  <span class="mega-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span>
+                  <span class="mega-text"><span class="mega-title">Analytics &amp; BI</span><span class="mega-desc">Numbers everyone in the business agrees on</span><span class="mega-chips">Metrics layer · Dashboards · Self-serve</span></span>
+                </a>
+                <a class="mega-item" href="ai.html">
+                  <span class="mega-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.8 4.7 4.7 1.8-4.7 1.8L12 16l-1.8-4.7-4.7-1.8 4.7-1.8z"/><path d="M19 15l.8 2.2 2.2.8-2.2.8L19 21l-.8-2.2-2.2-.8 2.2-.8z"/></svg></span>
+                  <span class="mega-text"><span class="mega-title">Applied AI</span><span class="mega-desc">Assistants and agents that do real work</span><span class="mega-chips">RAG · Agents · Document AI · Forecasting</span></span>
+                </a>
+                <a class="mega-item" href="optimization.html">
+                  <span class="mega-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8"/><path d="M14 7h7v7"/></svg></span>
+                  <span class="mega-text"><span class="mega-title">Cost &amp; Performance</span><span class="mega-desc">Spend less on the stack you already have</span><span class="mega-chips">Snowflake · Redshift · dbt · AWS</span></span>
+                </a>
+                <a class="mega-item" href="services.html">
+                  <span class="mega-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></span>
+                  <span class="mega-text"><span class="mega-title">All services</span><span class="mega-desc">Compare them and pick a first step</span><span class="mega-chips">Fixed prices · Your cloud</span></span>
+                </a>
+              </div>
+              <a class="mega-feature" href="services.html#starting-point">
+                <span class="mono-label">Not sure where to start?</span>
+                <span class="mega-feature-title">Take the 2-minute readiness check</span>
+                <span class="mega-feature-desc">Six questions. An honest score and the first step we'd recommend.</span>
+                <span class="link-arrow">Start the check <span aria-hidden="true">→</span></span>
+              </a>
+            </div>
+          </div>
+        </li>
+        <li><a class="nav-link" href="solutions.html" data-nav="solutions">Solutions</a></li>
+        <li><a class="nav-link" href="how-we-work.html" data-nav="how">How we work</a></li>
+        <li><a class="nav-link" href="about.html" data-nav="about">About</a></li>
+      </ul>
+    </nav>
+
+    <div class="nav-cta">
+      <a class="btn btn-primary btn-sm" href="contact.html">Book a free call</a>
+      <button class="menu-toggle" id="menuToggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="drawer">
+        <span></span><span></span>
+      </button>
+    </div>
+  </div>
+
+  <div class="drawer" id="drawer">
+    <div class="container drawer-inner">
+      <p class="mono-label">Services</p>
+      <a href="data-engineering.html">Data Foundations</a>
+      <a href="migration.html">Data Migration</a>
+      <a href="analytics.html">Analytics &amp; BI</a>
+      <a href="ai.html">Applied AI</a>
+      <a href="optimization.html">Cost &amp; Performance</a>
+      <a href="services.html">All services</a>
+      <p class="mono-label">Company</p>
+      <a href="solutions.html">Example solutions</a>
+      <a href="how-we-work.html">How we work</a>
+      <a href="about.html">About</a>
+      <a class="btn btn-primary" href="contact.html">Book a free call</a>
+    </div>
+  </div>
+</header>
+<main id="main">
+
+<!-- ============ HERO ============ -->
+<section class="page-hero">
+  <div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
+  <div class="grid-bg" aria-hidden="true"></div>
+  <div class="container">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><span>/</span><a href="services.html">Services</a><span>/</span><span>Cost &amp; Performance</span></nav>
+    <p class="eyebrow">Cost &amp; Performance</p>
+    <h1>Spend less on the data stack <em>you already have.</em></h1>
+    <p class="lead">Warehouse and pipeline bills tend to grow faster than the business. We find out exactly where the money goes, fix the biggest causes safely, and add guardrails so the savings last.</p>
+    <div class="btn-row">
+      <a class="btn btn-primary btn-lg" href="contact.html">Request a cost review <span class="arr" aria-hidden="true">→</span></a>
+      <a class="btn btn-secondary btn-lg" href="#method">See how we work on cost</a>
+    </div>
+    <div class="hero-trust"><span>Read-only access for the review</span><span>Estimates before any change</span><span>Snowflake · Redshift · dbt · AWS</span></div>
+  </div>
+</section>
+
+<!-- ============ SIGNS ============ -->
+<section class="section" id="signs">
+  <div class="container">
+    <div class="section-head center reveal">
+      <p class="eyebrow">Signs you need this</p>
+      <h2>When the bill outgrows <em>the business.</em></h2>
+      <p class="lead">Most data stacks get expensive the same way: sensible early choices that nobody revisits as the data and the team grow.</p>
+    </div>
+    <div class="signs">
+      <div class="card reveal">
+        <h3><span class="card-icon" style="width:40px;height:40px;border-radius:11px" aria-hidden="true"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 13h18"/></svg></span>Business view</h3>
+        <p class="small subtle" style="margin-top:12px">How it feels from the leadership table</p>
+        <ul class="check-list x-list">
+          <li>The warehouse invoice keeps climbing, and nobody can say why</li>
+          <li>Nobody owns data spend — it's one line on the cloud bill</li>
+          <li>Reports are slow, so people export to spreadsheets instead</li>
+          <li>Finance asks for a data budget and the answer is a guess</li>
+          <li>You're about to sign a bigger annual commitment without knowing what you actually use</li>
+        </ul>
+      </div>
+      <div class="card reveal">
+        <h3><span class="card-icon cyan" style="width:40px;height:40px;border-radius:11px" aria-hidden="true"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 17l6-5-6-5M12 19h8"/></svg></span>Technical view</h3>
+        <p class="small subtle" style="margin-top:12px">What we usually find under the hood</p>
+        <ul class="check-list x-list">
+          <li>dbt models rebuilt in full every hour, even when little has changed</li>
+          <li>Warehouses sized XL “just in case”, with long or no auto-suspend</li>
+          <li>No cost attribution per model, team or pipeline — query tags missing</li>
+          <li>Years of raw history in warehouse storage instead of cheap object storage (S3)</li>
+          <li>Dozens of scheduled jobs polling sources that rarely change</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ WHERE THE MONEY GOES ============ -->
+<section class="section section-line" id="spend">
+  <div class="aurora" aria-hidden="true"><i></i><i></i></div>
+  <div class="container">
+    <div class="section-head reveal" style="display:flex;justify-content:space-between;align-items:flex-end;gap:32px;max-width:none;flex-wrap:wrap">
+      <div style="max-width:720px">
+        <p class="eyebrow">Where the money goes</p>
+        <h2>Every dollar, <em>accounted for.</em></h2>
+        <p class="lead">This is the kind of view a cost review gives you: spend broken down by warehouse, team and data model, with the fixes ranked by what they would save.</p>
+      </div>
+      <span class="badge-demo" style="margin-bottom:10px">Illustrative example</span>
+    </div>
+
+    <div class="ui reveal" role="img" aria-label="Illustrative cost dashboard with sample data. Month-to-date spend of $4,119, forecast of $6,045 against a $5,500 budget, 34% idle warehouse time and $2,140 a month in identified savings. Panels show spend by warehouse and team, daily spend against budget, the most expensive dbt models, and five savings opportunities ranked by effort and estimated saving.">
+      <div class="ui-bar"><span class="ui-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="ui-title">cost monitor · halden-prod · November</span><span class="ui-pill warn">forecast over budget</span><span class="badge-demo">Sample data</span></div>
+      <div class="ui-body" style="padding:22px">
+
+        <div class="grid-4" style="gap:12px">
+          <div class="ui-kpi"><span>Month to date</span><b>$4,119</b><em class="subtle">day 21 of 30</em></div>
+          <div class="ui-kpi"><span>Forecast · month end</span><b>$6,045</b><em class="down">▲ 10% over $5,500 budget</em></div>
+          <div class="ui-kpi"><span>Idle warehouse time</span><b>34%</b><em class="down">billed while doing nothing</em></div>
+          <div class="ui-kpi"><span>Savings identified</span><b class="gradient-text" style="width:fit-content">$2,140</b><em class="up">per month · ≈ 35% of spend</em></div>
+        </div>
+
+        <div class="split wide-right" style="gap:14px;align-items:stretch;margin-top:14px">
+          <!-- Spend by warehouse + team -->
+          <div style="min-width:0;border:1px solid var(--line);border-radius:12px;padding:16px 18px;background:rgba(255,255,255,.015)">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px">
+              <span class="ui-section-label" style="margin:0;display:flex;align-items:center;gap:8px"><span class="step-num" style="width:18px;height:18px;font-size:.58rem">1</span>Spend by warehouse</span>
+              <span class="ui-section-label" style="margin:0">month to date</span>
+            </div>
+            <div class="ui-rows">
+              <div class="ui-row"><div><b>DBT_WH</b><div class="ui-meter" style="margin-top:8px"><i style="width:100%"></i></div></div><span>XL · 44%</span><span style="min-width:52px;text-align:right;color:var(--text)">$1,812</span></div>
+              <div class="ui-row"><div><b>BI_WH</b><div class="ui-meter" style="margin-top:8px"><i style="width:59%"></i></div></div><span>L · 26%</span><span style="min-width:52px;text-align:right;color:var(--text)">$1,071</span></div>
+              <div class="ui-row"><div><b>LOADING_WH</b><div class="ui-meter" style="margin-top:8px"><i style="width:39%"></i></div></div><span>M · 17%</span><span style="min-width:52px;text-align:right;color:var(--text)">$700</span></div>
+              <div class="ui-row"><div><b>ADHOC_WH</b><div class="ui-meter" style="margin-top:8px"><i style="width:30%"></i></div></div><span>S · 13%</span><span style="min-width:52px;text-align:right;color:var(--text)">$536</span></div>
+            </div>
+            <div class="ui-section-label" style="margin:20px 0 10px">Spend by team · from query tags</div>
+            <div style="display:flex;gap:3px;height:10px;border-radius:99px;overflow:hidden">
+              <i style="flex:38;background:#a78bfa"></i><i style="flex:31;background:#22d3ee"></i><i style="flex:19;background:#6366f1"></i><i style="flex:12;background:repeating-linear-gradient(45deg,rgba(251,191,36,.75) 0 4px,rgba(251,191,36,.25) 4px 8px)"></i>
+            </div>
+            <div style="display:flex;flex-wrap:wrap;gap:8px 16px;margin-top:12px;font-family:var(--mono);font-size:.68rem;color:var(--text-2)">
+              <span><i style="display:inline-block;width:8px;height:8px;border-radius:2px;background:#a78bfa;margin-right:7px"></i>Platform 38%</span>
+              <span><i style="display:inline-block;width:8px;height:8px;border-radius:2px;background:#22d3ee;margin-right:7px"></i>Analytics 31%</span>
+              <span><i style="display:inline-block;width:8px;height:8px;border-radius:2px;background:#6366f1;margin-right:7px"></i>Product 19%</span>
+              <span style="color:var(--amber)"><i style="display:inline-block;width:8px;height:8px;border-radius:2px;background:var(--amber);margin-right:7px"></i>Untagged 12%</span>
+            </div>
+            <div style="margin-top:16px;display:flex;gap:8px;align-items:center;padding:9px 12px;border-radius:9px;border:1px solid rgba(251,191,36,.25);background:rgba(251,191,36,.06);font-family:var(--mono);font-size:.68rem;color:var(--amber)">⚠ $494 of spend this month has no owner</div>
+          </div>
+
+          <!-- Daily spend chart -->
+          <div style="min-width:0;border:1px solid var(--line);border-radius:12px;padding:16px 18px;background:rgba(255,255,255,.015)">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:6px">
+              <span class="ui-section-label" style="margin:0">Daily spend</span>
+              <span style="display:flex;gap:14px;font-family:var(--mono);font-size:.64rem;color:var(--text-3)">
+                <span><i style="display:inline-block;width:8px;height:8px;border-radius:2px;background:#a78bfa;margin-right:6px"></i>actual</span>
+                <span><i style="display:inline-block;width:8px;height:8px;border-radius:2px;background:rgba(34,211,238,.5);margin-right:6px"></i>forecast</span>
+                <span><i style="display:inline-block;width:12px;border-top:1px dashed var(--amber);vertical-align:middle;margin-right:6px"></i>budget</span>
+              </span>
+            </div>
+            <div style="position:relative">
+              <div class="ui-bars" style="height:236px;gap:4px"><i style="height:49%"></i><i style="height:69%"></i><i style="height:75%"></i><i style="height:69%"></i><i style="height:75%"></i><i style="height:74%"></i><i style="height:48%"></i><i style="height:53%"></i><i style="height:72%"></i><i style="height:76%"></i><i style="height:74%"></i><i style="height:74%"></i><i style="height:78%"></i><i style="height:59%"></i><i style="height:52%"></i><i style="height:78%"></i><i style="height:82%"></i><i style="height:86%"></i><i style="height:83%"></i><i style="height:82%"></i><i style="height:63%"></i><i class="alt" style="height:61%;opacity:.45"></i><i class="alt" style="height:84%;opacity:.45"></i><i class="alt" style="height:84%;opacity:.45"></i><i class="alt" style="height:84%;opacity:.45"></i><i class="alt" style="height:84%;opacity:.45"></i><i class="alt" style="height:84%;opacity:.45"></i><i class="alt" style="height:61%;opacity:.45"></i><i class="alt" style="height:61%;opacity:.45"></i><i class="alt" style="height:84%;opacity:.45"></i></div>
+              <span style="position:absolute;left:0;right:0;top:88px;border-top:1px dashed rgba(251,191,36,.65)"></span>
+              <span style="position:absolute;left:0;top:70px;font-family:var(--mono);font-size:.62rem;color:var(--amber);background:#0e0e17;padding:0 6px 0 0">budget $183 / day</span>
+              <span style="position:absolute;left:70%;top:6px;bottom:0;border-left:1px solid var(--line-3)"></span>
+              <span style="position:absolute;left:calc(70% + 6px);top:4px;font-family:var(--mono);font-size:.62rem;color:var(--text-3)">today</span>
+            </div>
+            <div style="display:flex;justify-content:space-between;margin-top:8px;font-family:var(--mono);font-size:.62rem;color:var(--text-3)"><span>Nov 1</span><span>Nov 8</span><span>Nov 15</span><span>Nov 22</span><span>Nov 30</span></div>
+            <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:16px;padding-top:14px;border-top:1px solid var(--line);font-family:var(--mono)">
+              <div><div style="font-size:.62rem;color:var(--text-3);text-transform:uppercase;letter-spacing:.06em">Avg per day</div><div style="margin-top:4px;font-size:.95rem;color:var(--text)">$196</div></div>
+              <div><div style="font-size:.62rem;color:var(--text-3);text-transform:uppercase;letter-spacing:.06em">Peak day</div><div style="margin-top:4px;font-size:.95rem;color:var(--text)">$241</div></div>
+              <div><div style="font-size:.62rem;color:var(--text-3);text-transform:uppercase;letter-spacing:.06em">Weekend avg</div><div style="margin-top:4px;font-size:.95rem;color:var(--text)">$151</div></div>
+            </div>
+            <div style="margin-top:14px;display:flex;gap:8px;align-items:center;padding:9px 12px;border-radius:9px;border:1px solid rgba(251,191,36,.25);background:rgba(251,191,36,.06);font-family:var(--mono);font-size:.68rem;color:var(--amber)">⚠ Over the daily budget on every weekday since Nov 9</div>
+          </div>
+        </div>
+
+        <div class="split" style="gap:14px;align-items:stretch;margin-top:14px">
+          <!-- Top models -->
+          <div style="min-width:0;border:1px solid var(--line);border-radius:12px;padding:16px 18px;background:rgba(255,255,255,.015)">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px">
+              <span class="ui-section-label" style="margin:0;display:flex;align-items:center;gap:8px"><span class="step-num" style="width:18px;height:18px;font-size:.58rem">2</span>Most expensive dbt models</span>
+              <span class="ui-section-label" style="margin:0">30-day cost</span>
+            </div>
+            <div class="ui-rows">
+              <div class="ui-row"><div><b>fct_events</b><div style="margin-top:3px;color:var(--amber)">full refresh · 24 runs/day</div></div><span class="ui-meter" style="width:72px"><i style="width:100%"></i></span><span style="min-width:52px;text-align:right;color:var(--text)">$1,180</span></div>
+              <div class="ui-row"><div><b>mart_sales_daily</b><div style="margin-top:3px;color:var(--text-3)">table · 24 runs/day</div></div><span class="ui-meter" style="width:72px"><i style="width:54%"></i></span><span style="min-width:52px;text-align:right;color:var(--text)">$640</span></div>
+              <div class="ui-row"><div><b>int_sessions</b><div style="margin-top:3px;color:var(--text-3)">table · 12 runs/day</div></div><span class="ui-meter" style="width:72px"><i style="width:35%"></i></span><span style="min-width:52px;text-align:right;color:var(--text)">$410</span></div>
+              <div class="ui-row"><div><b>fct_orders</b><div style="margin-top:3px;color:var(--text-3)">incremental · 24 runs/day</div></div><span class="ui-meter" style="width:72px"><i style="width:12%"></i></span><span style="min-width:52px;text-align:right;color:var(--text)">$142</span></div>
+              <div class="ui-row"><div><b>dim_customers</b><div style="margin-top:3px;color:var(--text-3)">table · 4 runs/day</div></div><span class="ui-meter" style="width:72px"><i style="width:4%"></i></span><span style="min-width:52px;text-align:right;color:var(--text)">$38</span></div>
+            </div>
+            <div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-top:12px;padding:10px 12px 0;border-top:1px solid var(--line);font-family:var(--mono);font-size:.72rem;color:var(--text-2)"><span>Top 3 models · share of total spend</span><b style="font-weight:600;font-size:.9rem;color:var(--amber)">37%</b></div>
+          </div>
+
+          <!-- Savings opportunities -->
+          <div style="min-width:0;border:1px solid rgba(167,139,250,.28);border-radius:12px;padding:16px 18px;background:linear-gradient(180deg,rgba(139,92,246,.07),rgba(139,92,246,.01))">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px">
+              <span class="ui-section-label" style="margin:0;display:flex;align-items:center;gap:8px"><span class="step-num" style="width:18px;height:18px;font-size:.58rem">3</span>Savings opportunities</span>
+              <span class="ui-section-label" style="margin:0">est. per month</span>
+            </div>
+            <div class="ui-rows">
+              <div class="ui-row"><div style="display:flex;gap:10px"><span class="subtle">01</span><div><b>fct_events → incremental</b><div style="margin-top:3px;color:var(--text-3)">dbt · rebuild only new rows</div></div></div><span class="ui-pill ok" style="min-width:66px;text-align:center">low effort</span><span class="up" style="min-width:52px;text-align:right">−$720</span></div>
+              <div class="ui-row"><div style="display:flex;gap:10px"><span class="subtle">02</span><div><b>DBT_WH: XL → M</b><div style="margin-top:3px;color:var(--text-3)">auto-suspend 10 min → 60 s</div></div></div><span class="ui-pill ok" style="min-width:66px;text-align:center">low effort</span><span class="up" style="min-width:52px;text-align:right">−$610</span></div>
+              <div class="ui-row"><div style="display:flex;gap:10px"><span class="subtle">03</span><div><b>raw_logs history → Iceberg on S3</b><div style="margin-top:3px;color:var(--text-3)">storage · data older than 3 months</div></div></div><span class="ui-pill warn" style="min-width:66px;text-align:center">medium</span><span class="up" style="min-width:52px;text-align:right">−$340</span></div>
+              <div class="ui-row"><div style="display:flex;gap:10px"><span class="subtle">04</span><div><b>mart_sales_daily: hourly → 4× a day</b><div style="margin-top:3px;color:var(--text-3)">schedule · nobody reads it overnight</div></div></div><span class="ui-pill ok" style="min-width:66px;text-align:center">low effort</span><span class="up" style="min-width:52px;text-align:right">−$280</span></div>
+              <div class="ui-row"><div style="display:flex;gap:10px"><span class="subtle">05</span><div><b>Cluster fct_events by event_date</b><div style="margin-top:3px;color:var(--text-3)">query · scan a fraction of the table</div></div></div><span class="ui-pill warn" style="min-width:66px;text-align:center">medium</span><span class="up" style="min-width:52px;text-align:right">−$190</span></div>
+            </div>
+            <div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-top:12px;padding:10px 12px 0;border-top:1px solid var(--line);font-family:var(--mono);font-size:.72rem;color:var(--text-2)"><span>Total · estimates, confirmed before any change</span><b class="gradient-text" style="font-weight:600;font-size:.9rem">−$2,140 / mo</b></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid-3 reveal" style="margin-top:36px;gap:32px">
+      <div style="display:flex;gap:14px"><span class="step-num" style="flex:none;width:28px;height:28px;font-size:.72rem">1</span><div><h3 style="font-size:1.05rem">Where it goes</h3><p class="muted small" style="margin-top:6px">Spend split by warehouse and team, taken from your platform's own usage and billing data.</p></div></div>
+      <div style="display:flex;gap:14px"><span class="step-num" style="flex:none;width:28px;height:28px;font-size:.72rem">2</span><div><h3 style="font-size:1.05rem">What drives it</h3><p class="muted small" style="margin-top:6px">Usually a handful of models and schedules account for most of the bill. We name them.</p></div></div>
+      <div style="display:flex;gap:14px"><span class="step-num" style="flex:none;width:28px;height:28px;font-size:.72rem">3</span><div><h3 style="font-size:1.05rem">What to fix first</h3><p class="muted small" style="margin-top:6px">Each fix ranked by effort, with an estimated saving — before anything is changed.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ METHOD ============ -->
+<section class="section section-line" id="method">
+  <div class="container">
+    <div class="section-head reveal">
+      <p class="eyebrow">How we work on cost</p>
+      <h2>Measure. Fix. <em>Guard.</em></h2>
+      <p class="lead">No guesswork and no big-bang rewrites. We find the real cost drivers, change the few things that matter most, then make sure the savings stay saved.</p>
+    </div>
+    <div class="bento">
+      <!-- Measure -->
+      <article class="card reveal">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:12px">
+          <span class="card-icon" style="width:46px" aria-hidden="true"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3M8 11h6M11 8v6"/></svg></span>
+          <span class="card-num">01 · MEASURE</span>
+        </div>
+        <h3>Find where every dollar goes</h3>
+        <p>We read your platform's own query history and billing data — read-only — and tie every cost to a model, pipeline and team.</p>
+        <ul class="check-list" style="margin-top:22px;font-size:.93rem">
+          <li>Query history and credit attribution per model and team</li>
+          <li>Warehouse busy vs idle time, hour by hour</li>
+          <li>Storage by table, including data nobody queries</li>
+          <li>Every schedule: what runs, how often, and whether it needs to</li>
+        </ul>
+        <div class="visual">
+          <div class="ui">
+            <div class="ui-bar"><span class="ui-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="ui-title">cost_by_model.sql</span></div>
+            <div class="code" style="margin:0;border:0;border-radius:0;background:transparent;padding:14px 16px;min-height:192px"><span class="k">select</span> query_tag <span class="k">as</span> model,
+       <span class="k">sum</span>(credits_attributed_compute)
+         <span class="k">as</span> credits
+<span class="k">from</span> query_attribution_history
+<span class="k">where</span> start_time >= <span class="k">current_date</span> - <span class="n">30</span>
+<span class="k">group by</span> <span class="n">1</span>
+<span class="k">order by</span> <span class="n">2</span> <span class="k">desc</span>;</div>
+          </div>
+        </div>
+      </article>
+
+      <!-- Fix -->
+      <article class="card reveal">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:12px">
+          <span class="card-icon cyan" style="width:46px" aria-hidden="true"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.2L3 17.8V21h3.2l6.3-6.3a4 4 0 0 0 5.2-5.4l-2.6 2.6-2.4-.5-.5-2.4z"/></svg></span>
+          <span class="card-num">02 · FIX</span>
+        </div>
+        <h3>Change the few things that matter</h3>
+        <p>Biggest, lowest-risk savings first. Every change is tested against current results and rolled out in small, reversible steps.</p>
+        <ul class="check-list" style="margin-top:22px;font-size:.93rem">
+          <li>Incremental models instead of full rebuilds</li>
+          <li>Right-sized warehouses with auto-suspend</li>
+          <li>Partitioning and clustering on large tables</li>
+          <li>Open table formats for cold data (Apache Iceberg on S3)</li>
+          <li>Fewer, smarter scheduled runs — event-driven where it helps</li>
+        </ul>
+        <div class="visual">
+          <div class="ui">
+            <div class="ui-bar"><span class="ui-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="ui-title">fct_events.sql</span></div>
+            <div class="code" style="margin:0;border:0;border-radius:0;background:transparent;padding:14px 16px;min-height:192px">{{ <span class="k">config</span>(
+    materialized=<span class="s">'incremental'</span>,
+    unique_key=<span class="s">'event_id'</span>,
+    cluster_by=[<span class="s">'event_date'</span>]
+) }}
+
+<span class="k">alter warehouse</span> dbt_wh <span class="k">set</span>
+  warehouse_size = <span class="s">'MEDIUM'</span>
+  auto_suspend = <span class="n">60</span>;</div>
+          </div>
+        </div>
+      </article>
+
+      <!-- Guard -->
+      <article class="card reveal">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:12px">
+          <span class="card-icon" style="width:46px" aria-hidden="true"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg></span>
+          <span class="card-num">03 · GUARD</span>
+        </div>
+        <h3>Keep the savings from creeping back</h3>
+        <p>Costs drift as teams ship new work. Simple checks catch the next expensive change before it reaches the bill.</p>
+        <ul class="check-list" style="margin-top:22px;font-size:.93rem">
+          <li>Budgets and spend alerts in Slack or email</li>
+          <li>A cost-per-model dashboard your team can read</li>
+          <li>CI checks that flag expensive changes in pull requests</li>
+          <li>A short runbook so your team can keep it tidy</li>
+        </ul>
+        <div class="visual">
+          <div class="ui">
+            <div class="ui-bar"><span class="ui-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="ui-title">ci · PR #214 · cost check</span></div>
+            <div class="code" style="margin:0;border:0;border-radius:0;background:transparent;padding:14px 16px;min-height:192px"><span style="color:var(--text-3)">$</span> dbt build --select state:modified+
+<span class="n">✓</span> 14 models built · 52 tests passed
+
+<span style="color:var(--text-3)">cost check vs main</span>
+<span style="color:var(--amber)">⚠</span> fct_daily_sessions  <span style="color:var(--rose)">+$310 / mo</span>
+  table → full scan on every run
+  needs review before merge
+<span class="n">✓</span> mart_sales_daily     <span class="n">−$42 / mo</span></div>
+          </div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ TRACK RECORD ============ -->
+<section class="section section-line" id="track-record">
+  <div class="container">
+    <div class="section-head reveal">
+      <p class="eyebrow">Track record</p>
+      <h2>We've cut these bills <em>before.</em></h2>
+      <p class="lead">Brightvane is new, but its engineers have spent years running production data platforms. Here is some of the cost and performance work they delivered before Brightvane existed.</p>
+    </div>
+    <div class="stats reveal">
+      <div class="stat"><div class="stat-value" data-count="30" data-prefix="~" data-suffix="%">~30%</div><p class="stat-label">lower warehouse storage costs</p><p class="stat-how">moved warehouse tables to Iceberg on S3</p></div>
+      <div class="stat"><div class="stat-value" data-count="40" data-prefix="~" data-suffix="%">~40%</div><p class="stat-label">less compute and run time for data models</p><p class="stat-how">rebuilt dbt models as incremental pipelines</p></div>
+      <div class="stat"><div class="stat-value" data-count="60" data-prefix="~" data-suffix="%">~60%</div><p class="stat-label">fewer pipeline job runs</p><p class="stat-how">replaced table-by-table jobs with event-driven ingestion</p></div>
+      <div class="stat"><div class="stat-value" data-count="1000" data-suffix="+">1,000+</div><p class="stat-label">source databases streamed into one data lake</p><p class="stat-how">change data capture on AWS → Apache Iceberg</p></div>
+    </div>
+    <p class="attribution"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16h.01"/></svg>Delivered by our engineers in previous roles, before Brightvane. Shared without client names.</p>
+  </div>
+</section>
+
+<!-- ============ THE ENGAGEMENT ============ -->
+<section class="section section-line" id="engagement">
+  <div class="aurora" aria-hidden="true"><i></i><i></i></div>
+  <div class="container split" style="align-items:start">
+    <div>
+      <div class="reveal">
+        <p class="eyebrow">The engagement</p>
+        <h2>Two weeks to a<br> <em>clear plan.</em></h2>
+        <p class="lead">The Data Cost &amp; Health Review is a fixed-scope, read-only look at your warehouse, pipelines and dbt project. You finish with real numbers and a ranked plan — whether or not we do the work.</p>
+      </div>
+      <h3 class="mono-label reveal" style="margin:48px 0 18px">How the two weeks run</h3>
+      <div class="timeline reveal">
+        <div class="tl-item"><span class="tl-dot">W1</span><div class="tl-body"><h4>Week 1 — Measure <span>DAYS 1–5</span></h4><p>Kick-off call and read-only access. We pull one to three months of query history, billing and pipeline runs, and map every cost to a warehouse, model and team.</p></div></div>
+        <div class="tl-item"><span class="tl-dot">W2</span><div class="tl-body"><h4>Week 2 — Diagnose &amp; plan <span>DAYS 6–10</span></h4><p>We estimate the saving and effort for each fix, check reliability and test coverage, set up your spend dashboard, and walk you through the findings.</p></div></div>
+        <div class="tl-item"><span class="tl-dot">+</span><div class="tl-body"><h4>Optional — Implementation <span>SEPARATE FIXED PRICE</span></h4><p>We make the fixes with your team in small, reviewed changes and measure the real saving after each one. Or your team takes the plan and runs with it.</p></div></div>
+      </div>
+    </div>
+
+    <div class="card card-feature reveal" style="padding:38px;position:sticky;top:100px">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
+        <span class="mono-label">Data Cost &amp; Health Review</span>
+        <span class="chip"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>2 weeks</span>
+      </div>
+      <h3 style="font-size:1.6rem;margin-top:18px">What you get</h3>
+      <ul class="check-list" style="margin-top:24px">
+        <li><strong>Read-only access only</strong> — we don't change anything during the review</li>
+        <li><strong>A full cost breakdown</strong> — by warehouse, model, pipeline and team</li>
+        <li><strong>Top 10 fixes</strong> — ranked by effort and estimated saving</li>
+        <li><strong>Reliability and testing gaps</strong> — explained in plain English</li>
+        <li><strong>A spend dashboard you keep</strong> — built in your own account</li>
+      </ul>
+      <div style="margin-top:30px;padding-top:22px;border-top:1px solid var(--line);display:grid;gap:12px;font-size:.93rem">
+        <div style="display:flex;justify-content:space-between;gap:16px"><span class="subtle">Access</span><span>Read-only usage and billing views</span></div>
+        <div style="display:flex;justify-content:space-between;gap:16px"><span class="subtle">Changes to your systems</span><span>None during the review</span></div>
+        <div style="display:flex;justify-content:space-between;gap:16px"><span class="subtle">Price</span><span>Fixed, agreed before work starts</span></div>
+      </div>
+      <div class="btn-row" style="margin-top:30px"><a class="btn btn-primary" href="contact.html">Request a cost review <span class="arr" aria-hidden="true">→</span></a></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FAQ ============ -->
+<section class="section section-line" id="faq">
+  <div class="container">
+    <div class="section-head center reveal">
+      <p class="eyebrow">FAQ</p>
+      <h2>Fair questions <em>about cost work.</em></h2>
+    </div>
+    <div class="faq reveal" style="margin-top:56px">
+      <details><summary>Will changes break anything?</summary><p>Not if they're done carefully, and that's how we work. During the review we change nothing at all. When we implement fixes, each one is tested against current results first, rolled out one at a time, and easy to reverse.</p></details>
+      <details><summary>Do you need write access?</summary><p>Not for the review. We ask for read-only access to usage and billing views — for example Snowflake's ACCOUNT_USAGE schema or Redshift's system tables — plus your dbt project. Write access is only needed if you ask us to implement fixes; it's scoped to that work and removed at the end.</p></details>
+      <details><summary>How much can we save?</summary><p>Honestly, it depends on your setup — anyone who quotes a number before looking is guessing. We estimate the saving for each fix before changing anything, so you can decide what's worth doing. We can't promise a fixed figure. For context, our engineers have previously cut storage costs by about 30% and dbt compute by about 40% in earlier roles, but every stack is different.</p></details>
+      <details><summary>Which platforms do you work with?</summary><p>Snowflake, Amazon Redshift, dbt (Core or Cloud), and AWS services such as S3, Glue, Lambda and Step Functions. If you run something else, ask — we'll tell you honestly whether we're the right fit.</p></details>
+      <details><summary>Will you see our business data?</summary><p>The review works on metadata — query history, usage and costs — not the contents of your tables. We sign your NDA if you'd like one, use access you control, and remove it when we're done.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CTA ============ -->
+<section class="section-sm">
+  <div class="container">
+    <div class="cta-band reveal">
+      <div class="grid-bg" aria-hidden="true"></div>
+      <p class="eyebrow">Start here</p>
+      <h2>Find out where your data budget <em>really goes.</em></h2>
+      <p class="lead">A two-week, read-only review with a fixed price agreed before work starts. You keep the findings, the ranked fixes and the dashboard.</p>
+      <div class="btn-row">
+        <a class="btn btn-primary btn-lg" href="contact.html">Request a cost review <span class="arr" aria-hidden="true">→</span></a>
+        <a class="btn btn-secondary btn-lg" href="contact.html">Book a free call</a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a class="brand" href="index.html" aria-label="Brightvane home">
+          <svg class="brand-mark" width="28" height="28" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+            <defs><linearGradient id="bvFoot" x1="0" y1="0" x2="32" y2="32" gradientUnits="userSpaceOnUse"><stop stop-color="#a78bfa"/><stop offset="1" stop-color="#22d3ee"/></linearGradient></defs>
+            <path d="M16 4.5v23M6 12h15" stroke="url(#bvFoot)" stroke-width="2.4" stroke-linecap="round"/>
+            <path d="M20 8l7.5 4-7.5 4z" fill="url(#bvFoot)"/>
+            <path d="M3.5 8.5h3.8l2.2 3.5-2.2 3.5H3.5l1.6-3.5z" fill="url(#bvFoot)"/>
+            <path d="M11 22h10" stroke="url(#bvFoot)" stroke-width="1.8" stroke-linecap="round" opacity=".55"/>
+          </svg>
+          <span>Brightvane</span>
+        </a>
+        <p>Data engineering and applied AI for startups and growing businesses. Data first, AI that works.</p>
+        <a class="footer-email" href="mailto:brightvanelabs@gmail.com">brightvanelabs@gmail.com</a>
+      </div>
+      <div class="footer-cols">
+        <div>
+          <p class="mono-label">Services</p>
+          <a href="data-engineering.html">Data Foundations</a>
+          <a href="migration.html">Data Migration</a>
+          <a href="analytics.html">Analytics &amp; BI</a>
+          <a href="ai.html">Applied AI</a>
+          <a href="optimization.html">Cost &amp; Performance</a>
+        </div>
+        <div>
+          <p class="mono-label">Company</p>
+          <a href="solutions.html">Example solutions</a>
+          <a href="how-we-work.html">How we work</a>
+          <a href="about.html">About</a>
+          <a href="contact.html">Contact</a>
+        </div>
+        <div>
+          <p class="mono-label">Start here</p>
+          <a href="contact.html">Book a free call</a>
+          <a href="services.html#starting-point">Readiness check</a>
+          <a href="how-we-work.html#security">Security &amp; confidentiality</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span data-year>2026</span> Brightvane</span>
+      <span class="footer-hours">Working hours overlap with US mornings and UK afternoons</span>
+      <a href="privacy.html">Privacy</a>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/site.js?v=8" defer></script>
+</body>
+</html>

@@ -1,0 +1,374 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Data Migration — Brightvane</title>
+<meta name="description" content="Databases, warehouses and pipelines moved to the cloud platform that fits you, end to end: planned, checked table by table, with a rollback plan at every step.">
+<meta property="og:title" content="Data Migration — Brightvane">
+<meta property="og:description" content="Databases, warehouses and pipelines moved to the cloud platform that fits you, end to end: planned, checked table by table, with a rollback plan at every step.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#050509">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='32' y2='32' gradientUnits='userSpaceOnUse'%3E%3Cstop stop-color='%23a78bfa'/%3E%3Cstop offset='1' stop-color='%2322d3ee'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='8' fill='%23050509'/%3E%3Cpath d='M16 5v22M6 12h15' stroke='url(%23g)' stroke-width='2.4' stroke-linecap='round'/%3E%3Cpath d='M20 8l7 4-7 4z' fill='url(%23g)'/%3E%3Cpath d='M4 8.5h3.5l2 3.5-2 3.5H4l1.5-3.5z' fill='url(%23g)'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css?v=8">
+<script>document.documentElement.classList.add('js');</script>
+</head>
+<body data-page="migration">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header" id="siteHeader">
+  <div class="container nav">
+    <a class="brand" href="index.html" aria-label="Brightvane home">
+      <svg class="brand-mark" width="28" height="28" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+        <defs><linearGradient id="bvHead" x1="0" y1="0" x2="32" y2="32" gradientUnits="userSpaceOnUse"><stop stop-color="#a78bfa"/><stop offset="1" stop-color="#22d3ee"/></linearGradient></defs>
+        <path d="M16 4.5v23M6 12h15" stroke="url(#bvHead)" stroke-width="2.4" stroke-linecap="round"/>
+        <path d="M20 8l7.5 4-7.5 4z" fill="url(#bvHead)"/>
+        <path d="M3.5 8.5h3.8l2.2 3.5-2.2 3.5H3.5l1.6-3.5z" fill="url(#bvHead)"/>
+        <path d="M11 22h10" stroke="url(#bvHead)" stroke-width="1.8" stroke-linecap="round" opacity=".55"/>
+      </svg>
+      <span>Brightvane</span>
+    </a>
+
+    <nav class="nav-main" aria-label="Main">
+      <ul class="nav-list">
+        <li class="has-mega">
+          <button class="nav-link mega-trigger" type="button" aria-expanded="false" aria-controls="megaServices" data-nav="services" aria-current="page">
+            Services
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <div class="mega" id="megaServices">
+            <div class="mega-inner">
+              <div class="mega-grid">
+                <a class="mega-item" href="data-engineering.html">
+                  <span class="mega-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v6c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 11v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/></svg></span>
+                  <span class="mega-text"><span class="mega-title">Data Foundations</span><span class="mega-desc">One reliable home for all your data</span><span class="mega-chips">CDC · Warehouses · dbt · Data quality</span></span>
+                </a>
+                <a class="mega-item" href="migration.html">
+                  <span class="mega-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3L4 7l4 4"/><path d="M4 7h16"/><path d="M16 21l4-4-4-4"/><path d="M20 17H4"/></svg></span>
+                  <span class="mega-text"><span class="mega-title">Data Migration</span><span class="mega-desc">Move to a new platform, every table checked</span><span class="mega-chips">Databases · Warehouses · ETL · Cutover</span></span>
+                </a>
+                <a class="mega-item" href="analytics.html">
+                  <span class="mega-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span>
+                  <span class="mega-text"><span class="mega-title">Analytics &amp; BI</span><span class="mega-desc">Numbers everyone in the business agrees on</span><span class="mega-chips">Metrics layer · Dashboards · Self-serve</span></span>
+                </a>
+                <a class="mega-item" href="ai.html">
+                  <span class="mega-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.8 4.7 4.7 1.8-4.7 1.8L12 16l-1.8-4.7-4.7-1.8 4.7-1.8z"/><path d="M19 15l.8 2.2 2.2.8-2.2.8L19 21l-.8-2.2-2.2-.8 2.2-.8z"/></svg></span>
+                  <span class="mega-text"><span class="mega-title">Applied AI</span><span class="mega-desc">Assistants and agents that do real work</span><span class="mega-chips">RAG · Agents · Document AI · Forecasting</span></span>
+                </a>
+                <a class="mega-item" href="optimization.html">
+                  <span class="mega-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8"/><path d="M14 7h7v7"/></svg></span>
+                  <span class="mega-text"><span class="mega-title">Cost &amp; Performance</span><span class="mega-desc">Spend less on the stack you already have</span><span class="mega-chips">Snowflake · Redshift · dbt · AWS</span></span>
+                </a>
+                <a class="mega-item" href="services.html">
+                  <span class="mega-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></span>
+                  <span class="mega-text"><span class="mega-title">All services</span><span class="mega-desc">Compare them and pick a first step</span><span class="mega-chips">Fixed prices · Your cloud</span></span>
+                </a>
+              </div>
+              <a class="mega-feature" href="services.html#starting-point">
+                <span class="mono-label">Not sure where to start?</span>
+                <span class="mega-feature-title">Take the 2-minute readiness check</span>
+                <span class="mega-feature-desc">Six questions. An honest score and the first step we'd recommend.</span>
+                <span class="link-arrow">Start the check <span aria-hidden="true">→</span></span>
+              </a>
+            </div>
+          </div>
+        </li>
+        <li><a class="nav-link" href="solutions.html" data-nav="solutions">Solutions</a></li>
+        <li><a class="nav-link" href="how-we-work.html" data-nav="how">How we work</a></li>
+        <li><a class="nav-link" href="about.html" data-nav="about">About</a></li>
+      </ul>
+    </nav>
+
+    <div class="nav-cta">
+      <a class="btn btn-primary btn-sm" href="contact.html">Book a free call</a>
+      <button class="menu-toggle" id="menuToggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="drawer">
+        <span></span><span></span>
+      </button>
+    </div>
+  </div>
+
+  <div class="drawer" id="drawer">
+    <div class="container drawer-inner">
+      <p class="mono-label">Services</p>
+      <a href="data-engineering.html">Data Foundations</a>
+      <a href="migration.html">Data Migration</a>
+      <a href="analytics.html">Analytics &amp; BI</a>
+      <a href="ai.html">Applied AI</a>
+      <a href="optimization.html">Cost &amp; Performance</a>
+      <a href="services.html">All services</a>
+      <p class="mono-label">Company</p>
+      <a href="solutions.html">Example solutions</a>
+      <a href="how-we-work.html">How we work</a>
+      <a href="about.html">About</a>
+      <a class="btn btn-primary" href="contact.html">Book a free call</a>
+    </div>
+  </div>
+</header>
+<main id="main">
+
+<!-- ============ HERO ============ -->
+<section class="page-hero">
+  <div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
+  <div class="grid-bg" aria-hidden="true"></div>
+  <div class="container">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><span>/</span><a href="services.html">Services</a><span>/</span><span>Data Migration</span></nav>
+    <p class="eyebrow">Data Migration</p>
+    <h1>Move your data, and <em style="white-space:nowrap">prove nothing was lost.</em></h1>
+    <p class="lead">Old databases, warehouses, scripts and spreadsheets, moved to the cloud platform that fits you. End to end: from the first inventory to switching off the old system, with every table checked and a rollback plan at every step.</p>
+    <div class="btn-row">
+      <a class="btn btn-primary btn-lg" href="contact.html">Book a free call <span class="arr" aria-hidden="true">→</span></a>
+      <a class="btn btn-secondary btn-lg" href="#process">See how a migration runs</a>
+    </div>
+    <div class="hero-trust"><span>Fixed price before work starts</span><span>Every table reconciled</span><span>Rollback plan at every step</span></div>
+  </div>
+</section>
+
+<!-- ============ SIGNS ============ -->
+<section class="section" id="signs">
+  <div class="container">
+    <div class="section-head center reveal">
+      <p class="eyebrow">Signs it's time</p>
+      <h2>Stuck on a system <em>you've outgrown?</em></h2>
+      <p class="lead">Most moves start with one of these. If two or more sound familiar, a planned migration usually costs less than living with the old system.</p>
+    </div>
+    <div class="signs">
+      <div class="card reveal">
+        <span class="mono-label" style="display:block;margin-bottom:14px">For founders &amp; operators</span>
+        <h3><span class="card-icon" style="width:38px;height:38px;border-radius:11px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 13h18"/></svg></span>Business view</h3>
+        <ul class="check-list">
+          <li><strong>Everyone is afraid to touch the old system</strong>, so it slowly gets more expensive and less reliable.</li>
+          <li><strong>A licence or hosting renewal is coming up</strong>, and you want real options before you sign again.</li>
+          <li><strong>The business runs on spreadsheets</strong> that only one or two people understand.</li>
+          <li><strong>An earlier move stalled halfway</strong>, so you're paying for two systems.</li>
+          <li><strong>You can't afford days of downtime</strong>, or a single lost order or invoice.</li>
+        </ul>
+      </div>
+      <div class="card reveal">
+        <span class="mono-label" style="display:block;margin-bottom:14px">For CTOs &amp; data leads</span>
+        <h3><span class="card-icon cyan" style="width:38px;height:38px;border-radius:11px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 9l3 3-3 3M13 15h4"/></svg></span>Technical view</h3>
+        <ul class="check-list">
+          <li><strong>Self-managed SQL Server, MySQL or PostgreSQL</strong> that should be a managed cloud service.</li>
+          <li><strong>A warehouse that no longer fits</strong>: Redshift to Snowflake, Snowflake to Redshift, or tables to Apache Iceberg on S3.</li>
+          <li><strong>Business logic buried in stored procedures</strong>, cron jobs and scripts with no tests.</li>
+          <li><strong>No way to prove</strong> the new system matches the old one, table by table.</li>
+          <li><strong>A cutover plan that's really a hope</strong>: no rehearsal and no rollback.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ WHAT WE MOVE ============ -->
+<section class="section section-line" id="capabilities">
+  <div class="container">
+    <div class="section-head reveal">
+      <p class="eyebrow">What we move</p>
+      <h2>The whole move, <em>end to end.</em></h2>
+      <p class="lead">Four kinds of moves, and the two steps that make them safe. One team plans, builds, checks and switches over, so nothing falls between suppliers.</p>
+    </div>
+    <div class="grid-3">
+      <article class="card lift reveal">
+        <div style="display:flex;justify-content:space-between;align-items:center"><span class="card-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v6c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 11v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/></svg></span><span class="card-num">01</span></div>
+        <h3>Databases to the cloud</h3>
+        <p>Self-managed or on-premises SQL Server, MySQL and PostgreSQL moved to managed cloud databases, with the schema converted and every table copied and checked.</p>
+        <div class="chips"><span class="chip">AWS DMS</span><span class="chip">Amazon RDS</span><span class="chip">Aurora</span><span class="chip">Schema conversion</span></div>
+      </article>
+      <article class="card lift reveal">
+        <div style="display:flex;justify-content:space-between;align-items:center"><span class="card-icon cyan"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3L4 7l4 4"/><path d="M4 7h16"/><path d="M16 21l4-4-4-4"/><path d="M20 17H4"/></svg></span><span class="card-num">02</span></div>
+        <h3>Warehouse to warehouse</h3>
+        <p>Between Redshift and Snowflake, or out of a warehouse that's grown too expensive into open Apache Iceberg tables on S3 that many tools can read.</p>
+        <div class="chips"><span class="chip">Snowflake</span><span class="chip">Redshift</span><span class="chip">Apache Iceberg</span><span class="chip">Athena</span></div>
+      </article>
+      <article class="card lift reveal">
+        <div style="display:flex;justify-content:space-between;align-items:center"><span class="card-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l9 5-9 5-9-5 9-5z"/><path d="M3 13l9 5 9-5"/><path d="M3 17.5l9 5 9-5" opacity=".5"/></svg></span><span class="card-num">03</span></div>
+        <h3>Old ETL to tested pipelines</h3>
+        <p>Stored procedures, cron jobs and hand-run scripts rebuilt as dbt models and orchestrated pipelines: readable, version-controlled and tested on every run.</p>
+        <div class="chips"><span class="chip">dbt</span><span class="chip">Airflow / MWAA</span><span class="chip">AWS Glue</span><span class="chip">Step Functions</span></div>
+      </article>
+      <article class="card lift reveal">
+        <div style="display:flex;justify-content:space-between;align-items:center"><span class="card-icon cyan"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M9 3v18"/></svg></span><span class="card-num">04</span></div>
+        <h3>Spreadsheets into a real database</h3>
+        <p>The spreadsheets and file drops your business runs on, moved into a proper database or warehouse, with their formulas turned into tested, documented logic.</p>
+        <div class="chips"><span class="chip">Excel · CSV</span><span class="chip">PostgreSQL</span><span class="chip">S3</span><span class="chip">dbt</span></div>
+      </article>
+      <article class="card lift reveal">
+        <div style="display:flex;justify-content:space-between;align-items:center"><span class="card-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.8 2.8L16.5 9"/></svg></span><span class="card-num">05</span></div>
+        <h3>Validation &amp; reconciliation</h3>
+        <p>Row counts, checksums and key business totals compared between the old and new systems for every table, every day, until they match.</p>
+        <div class="chips"><span class="chip">row counts</span><span class="chip">checksums</span><span class="chip">business totals</span></div>
+      </article>
+      <article class="card lift reveal">
+        <div style="display:flex;justify-content:space-between;align-items:center"><span class="card-icon cyan"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 0 1-15.5 6.2L3 16"/><path d="M3 12a9 9 0 0 1 15.5-6.2L21 8"/><path d="M21 3v5h-5M3 21v-5h5"/></svg></span><span class="card-num">06</span></div>
+        <h3>Cutover &amp; switch-off</h3>
+        <p>Change data capture (CDC) keeps the old and new systems in sync until a planned switch, so the downtime window stays short. Then we retire the old system safely.</p>
+        <div class="chips"><span class="chip">CDC</span><span class="chip">rehearsed cutover</span><span class="chip">rollback plan</span></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PROCESS ============ -->
+<section class="section section-line" id="process">
+  <div class="container split" style="align-items:start">
+    <div class="reveal">
+      <p class="eyebrow">How a migration runs</p>
+      <h2>From first inventory <em style="white-space:nowrap">to switch-off.</em></h2>
+      <p class="lead">It starts with a fixed-price assessment that maps everything on the old system. You get a written plan and a fixed price for the move before anything is copied, and you can stop there and keep the plan.</p>
+      <div class="notice" style="margin-top:32px">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" style="flex:none;margin-top:3px;color:var(--amber)"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16h.01"/></svg>
+        <span><strong>Typical timings.</strong> The assessment takes 1–2 weeks. Most moves for startups and growing businesses then take 4–12 weeks, depending on the number of tables, jobs and reports. The plan says which, before we start.</span>
+      </div>
+    </div>
+    <div class="timeline reveal">
+      <div class="tl-item"><span class="tl-dot">01</span><div class="tl-body"><h4>Inventory &amp; assessment <span>WEEKS 1–2</span></h4><p>Every table, job, report and user of the old system, mapped. What's unused is marked for retirement, not moved. You get the risks, the order of moves and a fixed price.</p></div></div>
+      <div class="tl-item"><span class="tl-dot">02</span><div class="tl-body"><h4>Target design <span>WITH THE PLAN</span></h4><p>The new platform chosen for your size, skills and budget, with the reasons written down. Access, security and expected running costs agreed up front.</p></div></div>
+      <div class="tl-item"><span class="tl-dot">03</span><div class="tl-body"><h4>Build &amp; convert <span>BUILD</span></h4><p>Schemas converted, old logic rebuilt as tested code, and everything defined as infrastructure as code in your own accounts.</p></div></div>
+      <div class="tl-item"><span class="tl-dot">04</span><div class="tl-body"><h4>Move the data <span>BUILD</span></h4><p>History is copied in bulk, then change data capture keeps the new system up to date while the old one carries on as normal.</p></div></div>
+      <div class="tl-item"><span class="tl-dot">05</span><div class="tl-body"><h4>Reconcile &amp; run in parallel <span>CHECK</span></h4><p>Both systems run side by side. Every table is compared daily, and your team checks its own reports against the new system.</p></div></div>
+      <div class="tl-item"><span class="tl-dot">06</span><div class="tl-body"><h4>Cut over &amp; switch off <span>GO-LIVE</span></h4><p>A rehearsed switch at a quiet time, with a rollback plan ready. The old system stays untouched until you sign off, then it's retired, with runbooks and a handover.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ RECONCILIATION ============ -->
+<section class="section section-line" id="reconciliation">
+  <div class="container split wide-right">
+    <div class="reveal">
+      <p class="eyebrow">Checked, not assumed</p>
+      <h2>Every table matched <em style="white-space:nowrap">before you switch.</em></h2>
+      <p class="lead">A migration is only done when you can prove the new system matches the old one. So the checking is built in from the first day, not bolted on at the end.</p>
+      <ul class="check-list" style="margin-top:32px">
+        <li><strong>Every table, every day</strong>: row counts, key checks and checksums, compared automatically.</li>
+        <li><strong>Business totals</strong>: revenue, orders and balances, checked the way your finance team checks them.</li>
+        <li><strong>Every difference explained</strong>: traced to its cause, then fixed or signed off in writing.</li>
+        <li><strong>A go/no-go checklist</strong>: we switch only when every check passes and you've agreed.</li>
+      </ul>
+    </div>
+    <div class="ui reveal" role="img" aria-label="Illustrative reconciliation report for a database migration: 142 of 146 tables matched, with rows comparing source and target counts and totals; one table shows a small difference still syncing">
+      <div class="ui-bar" style="flex-wrap:wrap"><span class="ui-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="ui-title">reconciliation · day 12</span><span class="ui-pill run">parallel run</span><span class="badge-demo">Illustrative example</span></div>
+      <div class="ui-body">
+        <div class="ui-kpis">
+          <div class="ui-kpi"><span>Tables matched</span><b>142 / 146</b><em class="up">4 still syncing</em></div>
+          <div class="ui-kpi"><span>Rows compared</span><b>38.2M</b><em class="subtle">old vs new</em></div>
+          <div class="ui-kpi"><span>Cutover checklist</span><b>11 / 12</b><em class="subtle">sign-off pending</em></div>
+        </div>
+        <div class="ui-section-label" style="margin-top:20px">Latest comparison</div>
+        <div class="ui-rows">
+          <div class="ui-row"><b>orders · rows</b><span>4,812,330 = 4,812,330</span><span class="ui-pill ok">match</span></div>
+          <div class="ui-row"><b>customers · rows</b><span>912,044 = 912,044</span><span class="ui-pill ok">match</span></div>
+          <div class="ui-row"><b>invoices · total</b><span>$18.42M = $18.42M</span><span class="ui-pill ok">match</span></div>
+          <div class="ui-row"><b>order_lines · rows</b><span>−15 · CDC lag</span><span class="ui-pill warn">syncing</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ TRACK RECORD ============ -->
+<section class="section section-line" id="track-record">
+  <div class="container">
+    <div class="section-head center reveal">
+      <p class="eyebrow">Track record</p>
+      <h2>We've moved data <em>at scale.</em></h2>
+      <p class="lead">Before Brightvane, our engineers planned and ran large data moves. Two results that matter here:</p>
+    </div>
+    <div class="reveal" style="max-width:880px;margin-left:auto;margin-right:auto">
+      <div class="stats" style="grid-template-columns:repeat(2,1fr)">
+        <div class="stat"><div class="stat-value" data-count="1000" data-suffix="+">1,000+</div><p class="stat-label">source databases streamed into one data lake</p><p class="stat-how">change data capture on AWS → Apache Iceberg</p></div>
+        <div class="stat"><div class="stat-value" data-count="30" data-prefix="~" data-suffix="%">~30%</div><p class="stat-label">lower warehouse storage costs</p><p class="stat-how">moved warehouse tables to Iceberg on S3</p></div>
+      </div>
+      <p class="attribution" style="justify-content:center"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16h.01"/></svg>Delivered by our engineers in previous roles, before Brightvane. Shared without client names.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FAQ ============ -->
+<section class="section section-line" id="faq">
+  <div class="container">
+    <div class="section-head center reveal">
+      <p class="eyebrow">FAQ</p>
+      <h2>Data Migration, <em>answered.</em></h2>
+    </div>
+    <div class="faq reveal">
+      <details><summary>Will we have downtime?</summary><p>Usually only a short, planned window. Change data capture keeps the new system in sync while the old one runs as normal, so the switch itself is quick. We agree the time with you, often a weekend or a quiet evening, and rehearse it first.</p></details>
+      <details><summary>What if something goes wrong at cutover?</summary><p>Every cutover has a written rollback plan, rehearsed beforehand. The old system stays untouched until you sign off, so going back is a known, tested step, not a scramble.</p></details>
+      <details><summary>Do we have to change platforms at all?</summary><p>Not always. Sometimes the cheaper answer is to fix what you have, which is what our <a href="optimization.html">Cost &amp; Performance</a> service does. The assessment tells you honestly which is better, and you can stop there and keep the plan.</p></details>
+      <details><summary>Which systems do you move from and to?</summary><p>Most often: SQL Server, MySQL and PostgreSQL to managed AWS databases; Redshift and Snowflake to each other or to Apache Iceberg on S3; and scripts, stored procedures and spreadsheets to tested dbt pipelines. If your system is outside our experience, we'll tell you on the first call.</p></details>
+      <details><summary>How do you protect our data during the move?</summary><p>Everything happens inside your own cloud accounts, encrypted in transit and at rest. We don't copy production data to our laptops or systems, access is least-privilege, and it's removed when the work ends. We're happy to sign your NDA before seeing anything.</p></details>
+      <details><summary>How is it priced?</summary><p>In two fixed-price steps. First the assessment, which maps your system and ends with a written plan. Then the migration itself, priced from that plan. Both prices are agreed in writing before work starts.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CTA ============ -->
+<section class="section-sm">
+  <div class="container">
+    <div class="cta-band reveal">
+      <div class="grid-bg" aria-hidden="true"></div>
+      <p class="eyebrow">Start here</p>
+      <h2>Planning a move? <em>Start with a map.</em></h2>
+      <p class="lead">A migration assessment maps every table, job and report on your current system, and ends with a written plan and a fixed price, whether or not we do the move.</p>
+      <div class="btn-row">
+        <a class="btn btn-primary btn-lg" href="contact.html">Book a free call <span class="arr" aria-hidden="true">→</span></a>
+        <a class="btn btn-secondary btn-lg" href="how-we-work.html">See how we work</a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a class="brand" href="index.html" aria-label="Brightvane home">
+          <svg class="brand-mark" width="28" height="28" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+            <defs><linearGradient id="bvFoot" x1="0" y1="0" x2="32" y2="32" gradientUnits="userSpaceOnUse"><stop stop-color="#a78bfa"/><stop offset="1" stop-color="#22d3ee"/></linearGradient></defs>
+            <path d="M16 4.5v23M6 12h15" stroke="url(#bvFoot)" stroke-width="2.4" stroke-linecap="round"/>
+            <path d="M20 8l7.5 4-7.5 4z" fill="url(#bvFoot)"/>
+            <path d="M3.5 8.5h3.8l2.2 3.5-2.2 3.5H3.5l1.6-3.5z" fill="url(#bvFoot)"/>
+            <path d="M11 22h10" stroke="url(#bvFoot)" stroke-width="1.8" stroke-linecap="round" opacity=".55"/>
+          </svg>
+          <span>Brightvane</span>
+        </a>
+        <p>Data engineering and applied AI for startups and growing businesses. Data first, AI that works.</p>
+        <a class="footer-email" href="mailto:brightvanelabs@gmail.com">brightvanelabs@gmail.com</a>
+      </div>
+      <div class="footer-cols">
+        <div>
+          <p class="mono-label">Services</p>
+          <a href="data-engineering.html">Data Foundations</a>
+          <a href="migration.html">Data Migration</a>
+          <a href="analytics.html">Analytics &amp; BI</a>
+          <a href="ai.html">Applied AI</a>
+          <a href="optimization.html">Cost &amp; Performance</a>
+        </div>
+        <div>
+          <p class="mono-label">Company</p>
+          <a href="solutions.html">Example solutions</a>
+          <a href="how-we-work.html">How we work</a>
+          <a href="about.html">About</a>
+          <a href="contact.html">Contact</a>
+        </div>
+        <div>
+          <p class="mono-label">Start here</p>
+          <a href="contact.html">Book a free call</a>
+          <a href="services.html#starting-point">Readiness check</a>
+          <a href="how-we-work.html#security">Security &amp; confidentiality</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span data-year>2026</span> Brightvane</span>
+      <span class="footer-hours">Working hours overlap with US mornings and UK afternoons</span>
+      <a href="privacy.html">Privacy</a>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/site.js?v=8" defer></script>
+</body>
+</html>

@@ -1,0 +1,567 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Analytics &amp; BI — Brightvane</title>
+<meta name="description" content="Agreed metric definitions, a tested metrics layer and dashboards in the BI tool you already use — so the whole business works from the same numbers.">
+<meta property="og:title" content="Analytics &amp; BI — Brightvane">
+<meta property="og:description" content="Agreed metric definitions, a tested metrics layer and dashboards in the BI tool you already use — so the whole business works from the same numbers.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#050509">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='32' y2='32' gradientUnits='userSpaceOnUse'%3E%3Cstop stop-color='%23a78bfa'/%3E%3Cstop offset='1' stop-color='%2322d3ee'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='8' fill='%23050509'/%3E%3Cpath d='M16 5v22M6 12h15' stroke='url(%23g)' stroke-width='2.4' stroke-linecap='round'/%3E%3Cpath d='M20 8l7 4-7 4z' fill='url(%23g)'/%3E%3Cpath d='M4 8.5h3.5l2 3.5-2 3.5H4l1.5-3.5z' fill='url(%23g)'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css?v=8">
+<script>document.documentElement.classList.add('js');</script>
+</head>
+<body data-page="analytics">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header" id="siteHeader">
+  <div class="container nav">
+    <a class="brand" href="index.html" aria-label="Brightvane home">
+      <svg class="brand-mark" width="28" height="28" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+        <defs><linearGradient id="bvHead" x1="0" y1="0" x2="32" y2="32" gradientUnits="userSpaceOnUse"><stop stop-color="#a78bfa"/><stop offset="1" stop-color="#22d3ee"/></linearGradient></defs>
+        <path d="M16 4.5v23M6 12h15" stroke="url(#bvHead)" stroke-width="2.4" stroke-linecap="round"/>
+        <path d="M20 8l7.5 4-7.5 4z" fill="url(#bvHead)"/>
+        <path d="M3.5 8.5h3.8l2.2 3.5-2.2 3.5H3.5l1.6-3.5z" fill="url(#bvHead)"/>
+        <path d="M11 22h10" stroke="url(#bvHead)" stroke-width="1.8" stroke-linecap="round" opacity=".55"/>
+      </svg>
+      <span>Brightvane</span>
+    </a>
+
+    <nav class="nav-main" aria-label="Main">
+      <ul class="nav-list">
+        <li class="has-mega">
+          <button class="nav-link mega-trigger" type="button" aria-expanded="false" aria-controls="megaServices" data-nav="services" aria-current="page">
+            Services
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <div class="mega" id="megaServices">
+            <div class="mega-inner">
+              <div class="mega-grid">
+                <a class="mega-item" href="data-engineering.html">
+                  <span class="mega-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v6c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 11v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/></svg></span>
+                  <span class="mega-text"><span class="mega-title">Data Foundations</span><span class="mega-desc">One reliable home for all your data</span><span class="mega-chips">CDC · Warehouses · dbt · Data quality</span></span>
+                </a>
+                <a class="mega-item" href="migration.html">
+                  <span class="mega-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3L4 7l4 4"/><path d="M4 7h16"/><path d="M16 21l4-4-4-4"/><path d="M20 17H4"/></svg></span>
+                  <span class="mega-text"><span class="mega-title">Data Migration</span><span class="mega-desc">Move to a new platform, every table checked</span><span class="mega-chips">Databases · Warehouses · ETL · Cutover</span></span>
+                </a>
+                <a class="mega-item" href="analytics.html">
+                  <span class="mega-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span>
+                  <span class="mega-text"><span class="mega-title">Analytics &amp; BI</span><span class="mega-desc">Numbers everyone in the business agrees on</span><span class="mega-chips">Metrics layer · Dashboards · Self-serve</span></span>
+                </a>
+                <a class="mega-item" href="ai.html">
+                  <span class="mega-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.8 4.7 4.7 1.8-4.7 1.8L12 16l-1.8-4.7-4.7-1.8 4.7-1.8z"/><path d="M19 15l.8 2.2 2.2.8-2.2.8L19 21l-.8-2.2-2.2-.8 2.2-.8z"/></svg></span>
+                  <span class="mega-text"><span class="mega-title">Applied AI</span><span class="mega-desc">Assistants and agents that do real work</span><span class="mega-chips">RAG · Agents · Document AI · Forecasting</span></span>
+                </a>
+                <a class="mega-item" href="optimization.html">
+                  <span class="mega-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8"/><path d="M14 7h7v7"/></svg></span>
+                  <span class="mega-text"><span class="mega-title">Cost &amp; Performance</span><span class="mega-desc">Spend less on the stack you already have</span><span class="mega-chips">Snowflake · Redshift · dbt · AWS</span></span>
+                </a>
+                <a class="mega-item" href="services.html">
+                  <span class="mega-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></span>
+                  <span class="mega-text"><span class="mega-title">All services</span><span class="mega-desc">Compare them and pick a first step</span><span class="mega-chips">Fixed prices · Your cloud</span></span>
+                </a>
+              </div>
+              <a class="mega-feature" href="services.html#starting-point">
+                <span class="mono-label">Not sure where to start?</span>
+                <span class="mega-feature-title">Take the 2-minute readiness check</span>
+                <span class="mega-feature-desc">Six questions. An honest score and the first step we'd recommend.</span>
+                <span class="link-arrow">Start the check <span aria-hidden="true">→</span></span>
+              </a>
+            </div>
+          </div>
+        </li>
+        <li><a class="nav-link" href="solutions.html" data-nav="solutions">Solutions</a></li>
+        <li><a class="nav-link" href="how-we-work.html" data-nav="how">How we work</a></li>
+        <li><a class="nav-link" href="about.html" data-nav="about">About</a></li>
+      </ul>
+    </nav>
+
+    <div class="nav-cta">
+      <a class="btn btn-primary btn-sm" href="contact.html">Book a free call</a>
+      <button class="menu-toggle" id="menuToggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="drawer">
+        <span></span><span></span>
+      </button>
+    </div>
+  </div>
+
+  <div class="drawer" id="drawer">
+    <div class="container drawer-inner">
+      <p class="mono-label">Services</p>
+      <a href="data-engineering.html">Data Foundations</a>
+      <a href="migration.html">Data Migration</a>
+      <a href="analytics.html">Analytics &amp; BI</a>
+      <a href="ai.html">Applied AI</a>
+      <a href="optimization.html">Cost &amp; Performance</a>
+      <a href="services.html">All services</a>
+      <p class="mono-label">Company</p>
+      <a href="solutions.html">Example solutions</a>
+      <a href="how-we-work.html">How we work</a>
+      <a href="about.html">About</a>
+      <a class="btn btn-primary" href="contact.html">Book a free call</a>
+    </div>
+  </div>
+</header>
+<main id="main">
+
+<!-- ============ HERO ============ -->
+<section class="page-hero">
+  <div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
+  <div class="grid-bg" aria-hidden="true"></div>
+  <div class="container">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><span>/</span><a href="services.html">Services</a><span>/</span><span>Analytics &amp; BI</span></nav>
+    <p class="eyebrow">Analytics &amp; BI</p>
+    <h1>Numbers everyone in the business <em style="white-space:nowrap">agrees on.</em></h1>
+    <p class="lead">Clear, agreed definitions first — then dashboards people actually open. One set of numbers for the whole business, tested every morning, in the BI tool you already use.</p>
+    <div class="btn-row">
+      <a class="btn btn-primary btn-lg" href="contact.html">Start a KPI Blueprint <span class="arr" aria-hidden="true">→</span></a>
+      <a class="btn btn-secondary btn-lg" href="#examples">See example dashboards</a>
+    </div>
+    <div class="hero-trust"><span>Fixed price before work starts</span><span>Works with your BI tool</span><span>Weekly demos</span></div>
+  </div>
+</section>
+
+<!-- ============ SIGNS ============ -->
+<section class="section" id="signs">
+  <div class="container">
+    <div class="section-head center reveal">
+      <p class="eyebrow">Signs you need this</p>
+      <h2>When the numbers start <em>arguments.</em></h2>
+      <p class="lead">If meetings begin with whose figure is right, the problem isn't the dashboard — it's the definitions underneath. Two or more of these? Start here.</p>
+    </div>
+    <div class="signs">
+      <div class="card reveal">
+        <span class="mono-label" style="display:block;margin-bottom:14px">For founders &amp; operators</span>
+        <h3><span class="card-icon" style="width:38px;height:38px;border-radius:11px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 13h18"/></svg></span>Business view</h3>
+        <ul class="check-list">
+          <li><strong>Meetings start with an argument</strong> about whose number is right.</li>
+          <li><strong>Month-end takes days</strong> of spreadsheet work after the month has closed.</li>
+          <li><strong>You have dozens of dashboards</strong> — and nobody opens most of them.</li>
+          <li><strong>Simple questions wait</strong> in an analyst's queue for days.</li>
+          <li><strong>You can't say what a customer costs</strong> to win, or what they're worth over time.</li>
+        </ul>
+      </div>
+      <div class="card reveal">
+        <span class="mono-label" style="display:block;margin-bottom:14px">For CTOs &amp; data leads</span>
+        <h3><span class="card-icon cyan" style="width:38px;height:38px;border-radius:11px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 9l3 3-3 3M13 15h4"/></svg></span>Technical view</h3>
+        <ul class="check-list">
+          <li><strong>"Revenue" is defined five ways</strong> across dashboards, sheets and SQL files.</li>
+          <li><strong>Metric logic lives in BI calculated fields</strong>, outside version control.</li>
+          <li><strong>Dashboards query raw tables</strong> directly, and time out under load.</li>
+          <li><strong>No tests</strong> on the numbers the leadership team sees every week.</li>
+          <li><strong>No owner or documentation</strong> for the metrics that matter most.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ DEFINITIONS FIRST ============ -->
+<section class="section section-line" id="definitions">
+  <div class="aurora" aria-hidden="true"><i></i><i></i></div>
+  <div class="container split wide-right">
+    <div class="reveal">
+      <p class="eyebrow">Definitions before charts</p>
+      <h2>Meaning first. <em style="white-space:nowrap">Charts second.</em></h2>
+      <p class="lead">Most dashboard projects stall because nobody agreed what the numbers mean. So we start there: every important metric gets a plain-English definition, an owner, tested code and a freshness promise — before anyone draws a chart.</p>
+      <ul class="check-list" style="margin-top:32px">
+        <li><strong>One definition, used everywhere</strong> — dashboards, spreadsheet exports and AI assistants all read the same metric.</li>
+        <li><strong>Changes are reviewed like code</strong>, with a history of who changed what, and why.</li>
+        <li><strong>Tested every morning</strong> — if a number drifts from the finance ledger, you hear about it before the meeting.</li>
+      </ul>
+    </div>
+    <div class="ui reveal" role="img" aria-label="Illustrative metric definition card for net revenue, showing a plain-English definition, owner, grain, freshness, the SQL behind it, passing tests and the dashboards that use it">
+      <div class="ui-bar" style="flex-wrap:wrap"><span class="ui-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="ui-title">metrics / net_revenue</span><span class="ui-pill ok">certified</span><span class="badge-demo">Illustrative example</span></div>
+      <div class="ui-body">
+        <div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap">
+          <b style="font-size:1.4rem;font-weight:600;letter-spacing:-0.025em">Net revenue</b>
+          <span class="ui-section-label" style="margin:0">v3 · updated 14 Oct</span>
+        </div>
+        <p style="margin-top:8px;color:var(--text-2);font-size:.9rem;line-height:1.55">Money we keep from sales in the period: order value minus refunds, discounts and sales tax. Excludes shipping fees and gift-card sales.</p>
+        <div class="ui-kpis" style="margin-top:16px">
+          <div class="ui-kpi"><span>Owner</span><b style="font-size:.98rem">Head of Finance</b></div>
+          <div class="ui-kpi"><span>Grain</span><b style="font-size:.98rem">Daily · per order</b></div>
+          <div class="ui-kpi"><span>Freshness</span><b style="font-size:.98rem">By 07:00 daily</b></div>
+        </div>
+        <div class="ui-section-label">Definition in SQL</div>
+        <div class="code" style="margin-top:0"><span class="k">select</span>
+  order_date,
+  <span class="k">sum</span>(gross_amount)
+    - <span class="k">sum</span>(refund_amount)
+    - <span class="k">sum</span>(discount_amount)
+    - <span class="k">sum</span>(sales_tax)        <span class="k">as</span> net_revenue
+<span class="k">from</span> {{ ref(<span class="s">'fct_orders'</span>) }}
+<span class="k">where not</span> is_test_order
+  <span class="k">and</span> product_type &lt;&gt; <span class="s">'gift_card'</span>
+<span class="k">group by</span> order_date</div>
+        <div class="grid-2" style="gap:14px;margin-top:18px">
+          <div>
+            <div class="ui-section-label">Tests · this morning</div>
+            <div class="ui-rows">
+              <div class="ui-row"><b>not_null</b><span></span><span class="ui-pill ok">pass</span></div>
+              <div class="ui-row"><b>≥ 0 per day</b><span></span><span class="ui-pill ok">pass</span></div>
+              <div class="ui-row"><b>ties to ledger</b><span>±0.5%</span><span class="ui-pill ok">pass</span></div>
+            </div>
+          </div>
+          <div>
+            <div class="ui-section-label">Used in</div>
+            <div class="chips" style="gap:6px">
+              <span class="chip">Founder KPIs</span><span class="chip">Board pack</span><span class="chip">Finance close</span><span class="chip">Daily Slack summary</span><span class="chip">AI assistant</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ WHAT WE BUILD ============ -->
+<section class="section section-line" id="capabilities">
+  <div class="container">
+    <div class="section-head reveal">
+      <p class="eyebrow">What we build</p>
+      <h2>From the first workshop to <em style="white-space:nowrap">the daily habit.</em></h2>
+      <p class="lead">Everything it takes for numbers to be trusted and used — not just a set of dashboards handed over at the end.</p>
+    </div>
+    <div class="bento">
+      <article class="card lift span-3 reveal">
+        <span class="card-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 14.5a6.5 6.5 0 0 1 3.5 5.5"/></svg></span>
+        <h3>KPI design workshops</h3>
+        <p>Short, focused sessions with leadership and the people who build reports today. We agree which numbers run the business, how they connect, and who owns each one.</p>
+        <div class="chips"><span class="chip">metric tree</span><span class="chip">owners</span><span class="chip">targets</span><span class="chip">definitions</span></div>
+      </article>
+      <article class="card lift span-3 reveal">
+        <span class="card-icon cyan"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 5h6a4 4 0 0 1 4 4v11a3 3 0 0 0-3-3H2z"/><path d="M22 5h-6a4 4 0 0 0-4 4v11a3 3 0 0 1 3-3h7z"/></svg></span>
+        <h3>A shared metrics layer</h3>
+        <p>Each metric is defined once in dbt, tested and documented, then reused by every dashboard, export and AI tool — so "revenue" means one thing everywhere.</p>
+        <div class="chips"><span class="chip">dbt</span><span class="chip">MetricFlow</span><span class="chip">Git</span><span class="chip">semantic layer</span></div>
+      </article>
+      <article class="card lift reveal">
+        <span class="card-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg></span>
+        <h3>Dashboards in your BI tool</h3>
+        <p>Built in the tool you already pay for — Looker, Looker Studio, Amazon QuickSight and others. Fewer, clearer pages, each with a purpose.</p>
+        <div class="chips"><span class="chip">Looker</span><span class="chip">Looker Studio</span><span class="chip">QuickSight</span></div>
+        <div class="visual" style="padding-top:22px">
+          <div class="ui" role="img" aria-label="Illustrative dashboard tile with a weekly chart">
+            <div class="ui-bar" style="padding:9px 14px"><span class="ui-title">leadership · weekly</span></div>
+            <div class="ui-body" style="padding:14px"><div class="ui-bars" aria-hidden="true" style="height:58px;padding-top:0"><i style="height:42%"></i><i style="height:48%"></i><i style="height:45%"></i><i style="height:57%"></i><i style="height:61%"></i><i style="height:58%"></i><i style="height:70%"></i><i style="height:76%"></i><i class="alt" style="height:84%"></i><i class="alt" style="height:92%"></i></div></div>
+          </div>
+        </div>
+      </article>
+      <article class="card lift reveal">
+        <span class="card-icon cyan"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></span>
+        <h3>Self-serve &amp; training</h3>
+        <p>Curated, documented datasets your team can explore on their own — plus hands-on training, so the next question doesn't wait for an analyst.</p>
+        <div class="chips"><span class="chip">curated datasets</span><span class="chip">training</span></div>
+        <div class="visual" style="padding-top:22px">
+          <div class="ui" role="img" aria-label="Illustrative self-serve view listing documented datasets ready to explore">
+            <div class="ui-bar" style="padding:9px 14px"><span class="ui-title">explore · datasets</span></div>
+            <div class="ui-body" style="padding:14px">
+              <div class="ui-rows">
+                <div class="ui-row"><b>orders</b><span>by region</span><span class="ui-pill ok">documented</span></div>
+                <div class="ui-row"><b>customers</b><span>by plan</span><span class="ui-pill ok">documented</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+      <article class="card lift reveal">
+        <span class="card-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12.5h5"/></svg></span>
+        <h3>Daily summaries</h3>
+        <p>The numbers that matter, posted to Slack or email every morning — with anything unusual called out.</p>
+        <div class="visual" style="padding-top:20px">
+          <div class="ui" role="img" aria-label="Illustrative daily summary message posted to Slack">
+            <div class="ui-bar" style="padding:9px 14px"><span class="ui-title"># leadership · 08:00</span></div>
+            <div class="ui-body chat" style="padding:14px">
+              <div class="msg bot" style="max-width:100%;font-size:.8rem"><b>Daily summary · Tue</b><br>Net revenue $28.4k <span class="up">▲ 6%</span> vs last Tue. 3 new enterprise trials. Refunds normal.
+                <div class="srcs"><span class="src">↳ net_revenue v3</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+      <article class="card span-6 reveal">
+        <div class="split" style="gap:56px;align-items:start">
+          <div>
+            <span class="card-icon cyan"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12A9 9 0 1 1 12 3v9z"/><path d="M15 3.5A9 9 0 0 1 20.5 9H15z"/></svg></span>
+            <h3>Product, finance &amp; marketing analytics</h3>
+            <p>The analyses that answer "where should we spend the next dollar?" — built on the same tested metrics, so every team's view adds up to the same total.</p>
+          </div>
+          <div class="grid-3" style="gap:24px">
+            <div>
+              <span class="mono-label" style="display:block">Product</span>
+              <div class="chips" style="margin-top:14px;flex-direction:column;align-items:flex-start"><span class="chip">cohorts</span><span class="chip">retention</span><span class="chip">activation</span><span class="chip">feature usage</span></div>
+            </div>
+            <div>
+              <span class="mono-label" style="display:block">Finance</span>
+              <div class="chips" style="margin-top:14px;flex-direction:column;align-items:flex-start"><span class="chip">unit economics</span><span class="chip">MRR movements</span><span class="chip">margin by product</span><span class="chip">forecast vs actual</span></div>
+            </div>
+            <div>
+              <span class="mono-label" style="display:block">Marketing</span>
+              <div class="chips" style="margin-top:14px;flex-direction:column;align-items:flex-start"><span class="chip">attribution</span><span class="chip">CAC by channel</span><span class="chip">LTV</span><span class="chip">payback</span></div>
+            </div>
+          </div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ EXAMPLE DASHBOARDS ============ -->
+<section class="section section-line" id="examples">
+  <div class="container">
+    <div class="section-head reveal">
+      <p class="eyebrow">Example dashboards</p>
+      <h2>Fewer pages. <em>Clearer decisions.</em></h2>
+      <p class="lead">Three examples of what a finished dashboard can look like, for very different businesses. Each one starts from agreed definitions, not from a chart gallery.</p>
+    </div>
+    <div class="bento">
+      <!-- Founder KPIs (SaaS) -->
+      <article class="card span-4 reveal">
+        <span class="badge-demo">Illustrative example</span>
+        <h3>Founder KPIs for a SaaS business</h3>
+        <p>Billing, CRM and product data in one weekly view — the handful of numbers the leadership team runs the company on.</p>
+        <div class="visual">
+          <div class="ui" role="img" aria-label="Illustrative SaaS founder dashboard: monthly recurring revenue, net revenue retention and logo churn, a twelve-month revenue chart and a breakdown of revenue movement">
+            <div class="ui-bar"><span class="ui-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="ui-title">kpis / founder-weekly</span><span class="ui-pill ok">fresh · 06:10</span></div>
+            <div class="ui-body">
+              <div class="ui-kpis">
+                <div class="ui-kpi"><span>MRR</span><b>$214.6k</b><em class="up">▲ 4.8% MoM</em></div>
+                <div class="ui-kpi"><span>Net retention</span><b>108%</b><em class="up">▲ 2pt</em></div>
+                <div class="ui-kpi"><span>Logo churn</span><b>1.9%</b><em class="up">▼ 0.3pt</em></div>
+              </div>
+              <div class="grid-2" style="gap:24px;margin-top:4px;align-items:end">
+                <div>
+                  <div class="ui-section-label">MRR · last 12 months</div>
+                  <div class="ui-bars" aria-hidden="true" style="height:132px"><i style="height:58%"></i><i style="height:61%"></i><i style="height:63%"></i><i style="height:66%"></i><i style="height:70%"></i><i style="height:72%"></i><i style="height:75%"></i><i style="height:79%"></i><i style="height:83%"></i><i style="height:88%"></i><i style="height:95%"></i><i class="alt" style="height:100%"></i></div>
+                </div>
+                <div>
+                  <div class="ui-section-label">MRR movement · November</div>
+                  <div class="mini-bars">
+                    <div class="mini-bar"><span>New</span><span class="ui-meter"><i style="width:84%"></i></span><b>+$8.4k</b></div>
+                    <div class="mini-bar"><span>Expansion</span><span class="ui-meter"><i style="width:59%"></i></span><b>+$5.9k</b></div>
+                    <div class="mini-bar"><span>Downgrade</span><span class="ui-meter"><i style="width:16%;background:var(--rose)"></i></span><b>−$1.6k</b></div>
+                    <div class="mini-bar"><span>Churn</span><span class="ui-meter"><i style="width:29%;background:var(--rose)"></i></span><b>−$2.9k</b></div>
+                  </div>
+                  <div class="ui-rows" style="margin-top:12px"><div class="ui-row"><b>Net new MRR</b><span></span><span class="up">+$9.8k</span></div></div>
+                </div>
+              </div>
+              <div class="ui-section-label">Accounts to watch</div>
+              <div class="ui-rows">
+                <div class="ui-row"><b>acct_1042</b><span>Enterprise · usage −34%</span><span class="ui-pill warn">at risk</span></div>
+                <div class="ui-row"><b>acct_0877</b><span>Growth · +12 seats</span><span class="ui-pill ok">expanding</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- Operations (logistics) -->
+      <article class="card span-2 reveal">
+        <span class="badge-demo">Illustrative example</span>
+        <h3>Logistics operations</h3>
+        <p>Deliveries, depots and exceptions for the ops team, refreshed every 15 minutes.</p>
+        <div class="visual">
+          <div class="ui" role="img" aria-label="Illustrative logistics operations dashboard: on-time delivery rate, late deliveries by depot and open exceptions">
+            <div class="ui-bar"><span class="ui-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="ui-title">ops / today</span><span class="ui-pill run">live</span></div>
+            <div class="ui-body">
+              <div class="ui-kpi"><span>On-time deliveries</span><b>96.2%</b><em class="up">▲ 1.4pt vs last week</em><div class="ui-meter" style="margin-top:10px"><i style="width:96.2%"></i></div></div>
+              <div class="ui-section-label">Late deliveries by depot</div>
+              <div class="mini-bars">
+                <div class="mini-bar"><span>Coastal</span><span class="ui-meter"><i style="width:100%;background:var(--amber)"></i></span><b>44</b></div>
+                <div class="mini-bar"><span>South</span><span class="ui-meter"><i style="width:70%"></i></span><b>31</b></div>
+                <div class="mini-bar"><span>Central</span><span class="ui-meter"><i style="width:43%"></i></span><b>19</b></div>
+                <div class="mini-bar"><span>North</span><span class="ui-meter"><i style="width:27%"></i></span><b>12</b></div>
+              </div>
+              <div class="ui-section-label">Open exceptions</div>
+              <div class="ui-rows">
+                <div class="ui-row"><b>Weather delay</b><span>11</span><span class="ui-pill warn">open</span></div>
+                <div class="ui-row"><b>Failed delivery</b><span>7</span><span class="ui-pill bad">urgent</span></div>
+                <div class="ui-row"><b>Address issue</b><span>5</span><span class="ui-pill">assigned</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- Marketing performance -->
+      <article class="card span-6 reveal">
+        <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap">
+          <div style="max-width:640px">
+            <span class="badge-demo">Illustrative example</span>
+            <h3>Marketing performance for a subscription business</h3>
+            <p>Spend, customer acquisition cost (CAC) and conversion by channel — the view that decides where next month's budget goes.</p>
+          </div>
+          <div class="chips"><span class="chip">last 30 days</span><span class="chip">position-based attribution</span></div>
+        </div>
+        <div class="visual">
+          <div class="ui" role="img" aria-label="Illustrative marketing dashboard: blended customer acquisition cost, lifetime value to CAC ratio and new customers, a channel table with spend, CAC and trend, funnel conversion rates and share of new customers by channel">
+            <div class="ui-bar"><span class="ui-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="ui-title">marketing / performance</span><span class="ui-pill ok">synced 07:00</span></div>
+            <div class="ui-body">
+              <div class="ui-kpis">
+                <div class="ui-kpi"><span>Blended CAC</span><b>$186</b><em class="up">▼ 8% vs prior 30d</em></div>
+                <div class="ui-kpi"><span>LTV : CAC</span><b>3.4×</b><em class="up">▲ 0.3</em></div>
+                <div class="ui-kpi"><span>New customers</span><b>240</b><em class="up">▲ 11%</em></div>
+              </div>
+              <div class="grid-2" style="gap:32px;margin-top:4px">
+                <div style="min-width:0">
+                  <div class="ui-section-label">Channels</div>
+                  <div style="overflow-x:auto"><div class="ui-rows" style="min-width:420px">
+                    <div class="ui-row" style="grid-template-columns:1.5fr .8fr .8fr 80px;background:none;border-color:transparent;padding-top:0;padding-bottom:0;color:var(--text-3)"><span>channel</span><span>spend</span><span>CAC</span><span>8-wk trend</span></div>
+                    <div class="ui-row" style="grid-template-columns:1.5fr .8fr .8fr 80px"><b>Paid search</b><span>$18.2k</span><span>$165</span><span class="ui-bars" aria-hidden="true" style="height:20px;padding-top:0;gap:2px"><i style="height:45%"></i><i style="height:50%"></i><i style="height:48%"></i><i style="height:58%"></i><i style="height:62%"></i><i style="height:66%"></i><i style="height:72%"></i><i class="alt" style="height:80%"></i></span></div>
+                    <div class="ui-row" style="grid-template-columns:1.5fr .8fr .8fr 80px"><b>Paid social</b><span>$12.6k</span><span style="color:var(--amber)">$263</span><span class="ui-bars" aria-hidden="true" style="height:20px;padding-top:0;gap:2px"><i style="height:80%"></i><i style="height:74%"></i><i style="height:70%"></i><i style="height:62%"></i><i style="height:60%"></i><i style="height:52%"></i><i style="height:48%"></i><i class="alt" style="height:44%"></i></span></div>
+                    <div class="ui-row" style="grid-template-columns:1.5fr .8fr .8fr 80px"><b>Events</b><span>$6.4k</span><span style="color:var(--amber)">$533</span><span class="ui-bars" aria-hidden="true" style="height:20px;padding-top:0;gap:2px"><i style="height:30%"></i><i style="height:28%"></i><i style="height:70%"></i><i style="height:32%"></i><i style="height:26%"></i><i style="height:30%"></i><i style="height:64%"></i><i class="alt" style="height:28%"></i></span></div>
+                    <div class="ui-row" style="grid-template-columns:1.5fr .8fr .8fr 80px"><b>Partnerships</b><span>$4.1k</span><span>$137</span><span class="ui-bars" aria-hidden="true" style="height:20px;padding-top:0;gap:2px"><i style="height:30%"></i><i style="height:34%"></i><i style="height:40%"></i><i style="height:38%"></i><i style="height:46%"></i><i style="height:52%"></i><i style="height:55%"></i><i class="alt" style="height:62%"></i></span></div>
+                    <div class="ui-row" style="grid-template-columns:1.5fr .8fr .8fr 80px"><b>Content &amp; SEO</b><span>$3.3k</span><span class="up">$83</span><span class="ui-bars" aria-hidden="true" style="height:20px;padding-top:0;gap:2px"><i style="height:40%"></i><i style="height:44%"></i><i style="height:50%"></i><i style="height:56%"></i><i style="height:64%"></i><i style="height:70%"></i><i style="height:78%"></i><i class="alt" style="height:88%"></i></span></div>
+                  </div></div>
+                </div>
+                <div>
+                  <div class="ui-section-label">Conversion from previous step</div>
+                  <div class="mini-bars">
+                    <div class="mini-bar"><span>Sign-up</span><span class="ui-meter"><i style="width:4.4%"></i></span><b>4.4%</b></div>
+                    <div class="mini-bar"><span>Activated</span><span class="ui-meter"><i style="width:52%"></i></span><b>52%</b></div>
+                    <div class="mini-bar"><span>Paid</span><span class="ui-meter"><i style="width:21.6%"></i></span><b>21.6%</b></div>
+                  </div>
+                  <div class="ui-section-label">Share of new customers</div>
+                  <div class="mini-bars">
+                    <div class="mini-bar"><span>Search</span><span class="ui-meter"><i style="width:46%"></i></span><b>46%</b></div>
+                    <div class="mini-bar"><span>Social</span><span class="ui-meter"><i style="width:20%"></i></span><b>20%</b></div>
+                    <div class="mini-bar"><span>SEO</span><span class="ui-meter"><i style="width:17%"></i></span><b>17%</b></div>
+                    <div class="mini-bar"><span>Partners</span><span class="ui-meter"><i style="width:12%"></i></span><b>12%</b></div>
+                    <div class="mini-bar"><span>Events</span><span class="ui-meter"><i style="width:5%"></i></span><b>5%</b></div>
+                  </div>
+                </div>
+              </div>
+              <div class="ui-rows" style="margin-top:16px"><div class="ui-row"><b>Paid social CAC up 18% over 4 weeks</b><span>flagged in today's summary</span><span class="ui-pill warn">review</span></div></div>
+            </div>
+          </div>
+        </div>
+      </article>
+    </div>
+    <p class="attribution"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16h.01"/></svg>All dashboards use sample data for fictional companies. Yours are built in your own BI tool, on your own data.</p>
+  </div>
+</section>
+
+<!-- ============ KPI BLUEPRINT ============ -->
+<section class="section section-line" id="blueprint">
+  <div class="container">
+    <div class="section-head reveal">
+      <p class="eyebrow">KPI Blueprint</p>
+      <h2>The first step: <em>a KPI Blueprint.</em></h2>
+      <p class="lead">A fixed-scope engagement of two to three weeks. It ends with agreed definitions, a tested metrics layer for your core KPIs, and a first dashboard your leadership team will actually open.</p>
+    </div>
+    <div class="split" style="align-items:start">
+      <div class="timeline reveal">
+        <div class="tl-item"><span class="tl-dot">01</span><div class="tl-body"><h4>Discovery interviews <span>DAYS 1–3</span></h4><p>We talk to leadership and the people who build reports today, list every metric in use, and find where definitions conflict.</p></div></div>
+        <div class="tl-item"><span class="tl-dot">02</span><div class="tl-body"><h4>Metric tree &amp; definitions <span>WEEK 1</span></h4><p>We agree your core KPIs — typically 10 to 15 — how they connect, a plain-English definition and an owner for each.</p></div></div>
+        <div class="tl-item"><span class="tl-dot">03</span><div class="tl-body"><h4>Tested metrics layer <span>WEEKS 1–2</span></h4><p>Each KPI is built once in dbt on top of your warehouse, with tests and documentation, and checked against finance figures.</p></div></div>
+        <div class="tl-item"><span class="tl-dot">04</span><div class="tl-body"><h4>First dashboard &amp; sign-off <span>WEEKS 2–3</span></h4><p>A leadership dashboard in your BI tool, reviewed line by line with the metric owners — then a clear plan for what comes next.</p></div></div>
+      </div>
+      <div class="card card-feature reveal" style="padding:40px">
+        <span class="mono-label" style="display:block">What you get</span>
+        <h3 style="margin-top:14px;font-size:1.5rem;letter-spacing:-0.025em">Yours to keep, whatever you decide next.</h3>
+        <ul class="check-list" style="margin-top:24px">
+          <li><strong>KPI catalog</strong> — definition, owner, formula and source for every metric.</li>
+          <li><strong>Metric tree</strong> — how your KPIs connect, from daily inputs to the number the board sees.</li>
+          <li><strong>Tested metrics layer</strong> — each KPI built once in dbt, with tests and docs.</li>
+          <li><strong>Leadership dashboard</strong> — in your BI tool, signed off by the metric owners.</li>
+          <li><strong>Data-gap report</strong> — what's missing or unreliable, prioritized by impact.</li>
+          <li><strong>A fixed-price plan</strong> for the next step — only if you want one.</li>
+        </ul>
+        <div class="btn-row" style="margin-top:32px"><a class="btn btn-primary" href="contact.html">Start a KPI Blueprint <span class="arr" aria-hidden="true">→</span></a></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FAQ ============ -->
+<section class="section section-line" id="faq">
+  <div class="container">
+    <div class="section-head center reveal">
+      <p class="eyebrow">FAQ</p>
+      <h2>Analytics &amp; BI, <em>answered.</em></h2>
+    </div>
+    <div class="faq reveal">
+      <details><summary>Do we need a data warehouse first?</summary><p>Not always. If your data is small and tidy, we can start with what you have. If a warehouse would help, the Blueprint will say so — and our <a href="data-engineering.html" style="text-decoration:underline">Data Foundations</a> work can set one up.</p></details>
+      <details><summary>Will you make us switch BI tools?</summary><p>No. We build in the tool you already use — Looker, Looker Studio, Amazon QuickSight and other common tools. If you don't have one yet, we'll recommend one that fits your size and budget, and explain why.</p></details>
+      <details><summary>How do you stop numbers drifting over time?</summary><p>Definitions live in code, not in dashboard settings. Every change is reviewed, key metrics are tested every morning, and a changed definition gets a new version number and a note — so nobody is surprised in a meeting.</p></details>
+      <details><summary>Can our team build their own reports afterwards?</summary><p>Yes — that's the point. We set up curated, documented datasets for self-serve exploration and train your team to use them, so the next question doesn't need us.</p></details>
+      <details><summary>How is this different from hiring a BI analyst?</summary><p>An analyst answers questions on top of your data. We build the tested layer underneath, so every analyst — in-house or not — starts from the same reliable numbers. Many teams end up doing both.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CTA ============ -->
+<section class="section-sm">
+  <div class="container">
+    <div class="cta-band reveal">
+      <div class="grid-bg" aria-hidden="true"></div>
+      <p class="eyebrow">Start here</p>
+      <h2>Get everyone on the <em>same numbers.</em></h2>
+      <p class="lead">Start with a KPI Blueprint: two to three weeks, a fixed price agreed before work starts, and definitions your whole leadership team signs off.</p>
+      <div class="btn-row">
+        <a class="btn btn-primary btn-lg" href="contact.html">Start a KPI Blueprint <span class="arr" aria-hidden="true">→</span></a>
+        <a class="btn btn-secondary btn-lg" href="contact.html">Book a free call</a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a class="brand" href="index.html" aria-label="Brightvane home">
+          <svg class="brand-mark" width="28" height="28" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+            <defs><linearGradient id="bvFoot" x1="0" y1="0" x2="32" y2="32" gradientUnits="userSpaceOnUse"><stop stop-color="#a78bfa"/><stop offset="1" stop-color="#22d3ee"/></linearGradient></defs>
+            <path d="M16 4.5v23M6 12h15" stroke="url(#bvFoot)" stroke-width="2.4" stroke-linecap="round"/>
+            <path d="M20 8l7.5 4-7.5 4z" fill="url(#bvFoot)"/>
+            <path d="M3.5 8.5h3.8l2.2 3.5-2.2 3.5H3.5l1.6-3.5z" fill="url(#bvFoot)"/>
+            <path d="M11 22h10" stroke="url(#bvFoot)" stroke-width="1.8" stroke-linecap="round" opacity=".55"/>
+          </svg>
+          <span>Brightvane</span>
+        </a>
+        <p>Data engineering and applied AI for startups and growing businesses. Data first, AI that works.</p>
+        <a class="footer-email" href="mailto:brightvanelabs@gmail.com">brightvanelabs@gmail.com</a>
+      </div>
+      <div class="footer-cols">
+        <div>
+          <p class="mono-label">Services</p>
+          <a href="data-engineering.html">Data Foundations</a>
+          <a href="migration.html">Data Migration</a>
+          <a href="analytics.html">Analytics &amp; BI</a>
+          <a href="ai.html">Applied AI</a>
+          <a href="optimization.html">Cost &amp; Performance</a>
+        </div>
+        <div>
+          <p class="mono-label">Company</p>
+          <a href="solutions.html">Example solutions</a>
+          <a href="how-we-work.html">How we work</a>
+          <a href="about.html">About</a>
+          <a href="contact.html">Contact</a>
+        </div>
+        <div>
+          <p class="mono-label">Start here</p>
+          <a href="contact.html">Book a free call</a>
+          <a href="services.html#starting-point">Readiness check</a>
+          <a href="how-we-work.html#security">Security &amp; confidentiality</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span data-year>2026</span> Brightvane</span>
+      <span class="footer-hours">Working hours overlap with US mornings and UK afternoons</span>
+      <a href="privacy.html">Privacy</a>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/site.js?v=8" defer></script>
+</body>
+</html>

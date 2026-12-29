@@ -1,0 +1,593 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Brightvane — AI that works, on data you can trust</title>
+<meta name="description" content="Brightvane is a team of experienced data and AI engineers for startups and growing businesses. We build the pipelines, platforms and AI systems that turn messy data into decisions.">
+<meta property="og:title" content="Brightvane — AI that works, on data you can trust">
+<meta property="og:description" content="Brightvane is a team of experienced data and AI engineers for startups and growing businesses. We build the pipelines, platforms and AI systems that turn messy data into decisions.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#050509">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='32' y2='32' gradientUnits='userSpaceOnUse'%3E%3Cstop stop-color='%23a78bfa'/%3E%3Cstop offset='1' stop-color='%2322d3ee'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='8' fill='%23050509'/%3E%3Cpath d='M16 5v22M6 12h15' stroke='url(%23g)' stroke-width='2.4' stroke-linecap='round'/%3E%3Cpath d='M20 8l7 4-7 4z' fill='url(%23g)'/%3E%3Cpath d='M4 8.5h3.5l2 3.5-2 3.5H4l1.5-3.5z' fill='url(%23g)'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css?v=8">
+<script>document.documentElement.classList.add('js');</script>
+</head>
+<body data-page="index">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header" id="siteHeader">
+  <div class="container nav">
+    <a class="brand" href="index.html" aria-label="Brightvane home">
+      <svg class="brand-mark" width="28" height="28" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+        <defs><linearGradient id="bvHead" x1="0" y1="0" x2="32" y2="32" gradientUnits="userSpaceOnUse"><stop stop-color="#a78bfa"/><stop offset="1" stop-color="#22d3ee"/></linearGradient></defs>
+        <path d="M16 4.5v23M6 12h15" stroke="url(#bvHead)" stroke-width="2.4" stroke-linecap="round"/>
+        <path d="M20 8l7.5 4-7.5 4z" fill="url(#bvHead)"/>
+        <path d="M3.5 8.5h3.8l2.2 3.5-2.2 3.5H3.5l1.6-3.5z" fill="url(#bvHead)"/>
+        <path d="M11 22h10" stroke="url(#bvHead)" stroke-width="1.8" stroke-linecap="round" opacity=".55"/>
+      </svg>
+      <span>Brightvane</span>
+    </a>
+
+    <nav class="nav-main" aria-label="Main">
+      <ul class="nav-list">
+        <li class="has-mega">
+          <button class="nav-link mega-trigger" type="button" aria-expanded="false" aria-controls="megaServices" data-nav="services">
+            Services
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <div class="mega" id="megaServices">
+            <div class="mega-inner">
+              <div class="mega-grid">
+                <a class="mega-item" href="data-engineering.html">
+                  <span class="mega-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v6c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 11v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/></svg></span>
+                  <span class="mega-text"><span class="mega-title">Data Foundations</span><span class="mega-desc">One reliable home for all your data</span><span class="mega-chips">CDC · Warehouses · dbt · Data quality</span></span>
+                </a>
+                <a class="mega-item" href="migration.html">
+                  <span class="mega-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3L4 7l4 4"/><path d="M4 7h16"/><path d="M16 21l4-4-4-4"/><path d="M20 17H4"/></svg></span>
+                  <span class="mega-text"><span class="mega-title">Data Migration</span><span class="mega-desc">Move to a new platform, every table checked</span><span class="mega-chips">Databases · Warehouses · ETL · Cutover</span></span>
+                </a>
+                <a class="mega-item" href="analytics.html">
+                  <span class="mega-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span>
+                  <span class="mega-text"><span class="mega-title">Analytics &amp; BI</span><span class="mega-desc">Numbers everyone in the business agrees on</span><span class="mega-chips">Metrics layer · Dashboards · Self-serve</span></span>
+                </a>
+                <a class="mega-item" href="ai.html">
+                  <span class="mega-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.8 4.7 4.7 1.8-4.7 1.8L12 16l-1.8-4.7-4.7-1.8 4.7-1.8z"/><path d="M19 15l.8 2.2 2.2.8-2.2.8L19 21l-.8-2.2-2.2-.8 2.2-.8z"/></svg></span>
+                  <span class="mega-text"><span class="mega-title">Applied AI</span><span class="mega-desc">Assistants and agents that do real work</span><span class="mega-chips">RAG · Agents · Document AI · Forecasting</span></span>
+                </a>
+                <a class="mega-item" href="optimization.html">
+                  <span class="mega-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8"/><path d="M14 7h7v7"/></svg></span>
+                  <span class="mega-text"><span class="mega-title">Cost &amp; Performance</span><span class="mega-desc">Spend less on the stack you already have</span><span class="mega-chips">Snowflake · Redshift · dbt · AWS</span></span>
+                </a>
+                <a class="mega-item" href="services.html">
+                  <span class="mega-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></span>
+                  <span class="mega-text"><span class="mega-title">All services</span><span class="mega-desc">Compare them and pick a first step</span><span class="mega-chips">Fixed prices · Your cloud</span></span>
+                </a>
+              </div>
+              <a class="mega-feature" href="services.html#starting-point">
+                <span class="mono-label">Not sure where to start?</span>
+                <span class="mega-feature-title">Take the 2-minute readiness check</span>
+                <span class="mega-feature-desc">Six questions. An honest score and the first step we'd recommend.</span>
+                <span class="link-arrow">Start the check <span aria-hidden="true">→</span></span>
+              </a>
+            </div>
+          </div>
+        </li>
+        <li><a class="nav-link" href="solutions.html" data-nav="solutions">Solutions</a></li>
+        <li><a class="nav-link" href="how-we-work.html" data-nav="how">How we work</a></li>
+        <li><a class="nav-link" href="about.html" data-nav="about">About</a></li>
+      </ul>
+    </nav>
+
+    <div class="nav-cta">
+      <a class="btn btn-primary btn-sm" href="contact.html">Book a free call</a>
+      <button class="menu-toggle" id="menuToggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="drawer">
+        <span></span><span></span>
+      </button>
+    </div>
+  </div>
+
+  <div class="drawer" id="drawer">
+    <div class="container drawer-inner">
+      <p class="mono-label">Services</p>
+      <a href="data-engineering.html">Data Foundations</a>
+      <a href="migration.html">Data Migration</a>
+      <a href="analytics.html">Analytics &amp; BI</a>
+      <a href="ai.html">Applied AI</a>
+      <a href="optimization.html">Cost &amp; Performance</a>
+      <a href="services.html">All services</a>
+      <p class="mono-label">Company</p>
+      <a href="solutions.html">Example solutions</a>
+      <a href="how-we-work.html">How we work</a>
+      <a href="about.html">About</a>
+      <a class="btn btn-primary" href="contact.html">Book a free call</a>
+    </div>
+  </div>
+</header>
+<main id="main">
+
+<!-- ============ HERO ============ -->
+<section class="hero">
+  <canvas id="vane" class="hero-canvas" aria-hidden="true"></canvas>
+  <div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
+  <div class="container">
+    <div class="hero-copy">
+      <p class="eyebrow">Data engineering · Applied AI</p>
+      <h1>AI that works, on data you can <em>trust.</em></h1>
+      <p class="lead">Brightvane is a team of experienced data and AI engineers for startups and growing businesses. We build the pipelines, platforms and AI systems that turn messy data into decisions — in fixed-scope steps, inside your own cloud.</p>
+      <div class="btn-row">
+        <a class="btn btn-primary btn-lg" href="contact.html">Book a free call <span class="arr" aria-hidden="true">→</span></a>
+        <a class="btn btn-secondary btn-lg" href="solutions.html">See example solutions</a>
+      </div>
+      <div class="hero-trust"><span>Free 30-minute call</span><span>NDA on request</span><span>Reply within 1 business day</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CREDENTIALS + STACK ============ -->
+<div class="strip">
+  <div class="container strip-inner">
+    <div class="creds">
+      <span class="cred"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l3 2 3.6-.2.9 3.5 2.9 2.2-1.4 3.3.4 3.6-3.4 1.2-2 3-3.5-1.1L9 20.6l-2-3-3.4-1.2.4-3.6L2.6 9.5l2.9-2.2.9-3.5L10 4z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg>AWS &amp; Snowflake certified team</span>
+    </div>
+    <div class="marquee" aria-label="What we work on: AWS, Snowflake, Apache Iceberg, Data migration, ETL / ELT, Orchestration, Performance tuning, BI tools, AI / ML">
+      <div class="marquee-track">
+        <span>AWS</span><span>Snowflake</span><span>Apache Iceberg</span><span>Data migration</span><span>ETL / ELT</span><span>Orchestration</span><span>Performance tuning</span><span>BI tools</span><span>AI / ML</span>
+        <span aria-hidden="true">AWS</span><span aria-hidden="true">Snowflake</span><span aria-hidden="true">Apache Iceberg</span><span aria-hidden="true">Data migration</span><span aria-hidden="true">ETL / ELT</span><span aria-hidden="true">Orchestration</span><span aria-hidden="true">Performance tuning</span><span aria-hidden="true">BI tools</span><span aria-hidden="true">AI / ML</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ PROBLEMS ============ -->
+<section class="section" id="problems" data-mode="biz">
+  <div class="container">
+    <div class="section-head center reveal">
+      <p class="eyebrow">Sound familiar?</p>
+      <h2>Most data problems look the same. <em>We speak both languages.</em></h2>
+      <p class="lead">Switch views to see the same four problems the way a founder describes them — and the way an engineer does.</p>
+      <div style="margin-top:32px">
+        <div class="seg" data-seg="problems" role="group" aria-label="Choose how problems are described">
+          <span class="seg-thumb" aria-hidden="true"></span>
+          <button type="button" data-mode="biz" aria-pressed="true">Business view</button>
+          <button type="button" data-mode="tech" aria-pressed="false">Technical view</button>
+        </div>
+      </div>
+    </div>
+    <div class="problem-grid">
+      <article class="card problem reveal">
+        <div class="problem-top"><span class="card-num">01 · METRICS</span><a class="link-arrow small" href="analytics.html">Analytics &amp; BI <span>→</span></a></div>
+        <div class="view view-biz"><p class="q">“Every team has a different number for the same thing.”</p><p class="a">Finance, sales and marketing each export their own spreadsheet, and meetings start with arguing about whose figure is right.</p></div>
+        <div class="view view-tech"><p class="q">No shared metric definitions; logic copied across dashboards and sheets.</p><p class="a">Revenue is calculated five different ways. Nothing is tested, so nobody trusts any of them.</p></div>
+      </article>
+      <article class="card problem reveal">
+        <div class="problem-top"><span class="card-num">02 · PIPELINES</span><a class="link-arrow small" href="data-engineering.html">Data Foundations <span>→</span></a></div>
+        <div class="view view-biz"><p class="q">“Reports arrive late — and someone builds them by hand.”</p><p class="a">Hours every week go into copy-paste, and one wrong cell means a wrong decision.</p></div>
+        <div class="view view-tech"><p class="q">Manual exports and fragile scripts — no orchestration, tests or alerts.</p><p class="a">When a job fails at 3 AM, you find out from an unhappy stakeholder at 10.</p></div>
+      </article>
+      <article class="card problem reveal">
+        <div class="problem-top"><span class="card-num">03 · AI</span><a class="link-arrow small" href="ai.html">Applied AI <span>→</span></a></div>
+        <div class="view view-biz"><p class="q">“We tried AI. Great demo — then it gave wrong answers.”</p><p class="a">The pilot impressed everyone, but nobody would trust it in front of real customers.</p></div>
+        <div class="view view-tech"><p class="q">RAG on messy, unversioned data — no eval set, guardrails or monitoring.</p><p class="a">Quality is judged by feel, and every prompt change is a gamble.</p></div>
+      </article>
+      <article class="card problem reveal">
+        <div class="problem-top"><span class="card-num">04 · COST</span><a class="link-arrow small" href="optimization.html">Cost &amp; Performance <span>→</span></a></div>
+        <div class="view view-biz"><p class="q">“Our data bills keep climbing and nobody can explain why.”</p><p class="a">The warehouse invoice doubles while the business barely grows.</p></div>
+        <div class="view view-tech"><p class="q">Full-refresh models, oversized warehouses, no cost per model or team.</p><p class="a">Spend is one number at the end of the month, with no owner.</p></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SERVICES ============ -->
+<section class="section section-line" id="services">
+  <div class="container">
+    <div class="section-head reveal">
+      <p class="eyebrow">What we do</p>
+      <h2>Data first. <em>Then AI that works.</em></h2>
+      <p class="lead">AI is only as good as the data underneath it. We build both — in the right order — so every step pays off on its own.</p>
+    </div>
+    <div class="bento">
+      <a class="card span-3 reveal" href="data-engineering.html">
+        <span class="card-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v6c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 11v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/></svg></span>
+        <h3>Data Foundations</h3>
+        <p>One reliable, always-fresh home for your business data — synced from your apps and databases, tested and documented.</p>
+        <div class="visual">
+          <div class="ui" role="img" aria-label="Illustration of a data pipeline: three sources flowing through staging models into a revenue table">
+            <div class="ui-body">
+              <div class="dag compact" data-edges="s1>m1:flow,s2>m1,s2>m2,s3>m2,m1>f1:flow,m2>f1,f1>o1:flow">
+                <span class="dag-node" data-id="s1" style="grid-column:1;grid-row:1">app_db</span>
+                <span class="dag-node" data-id="s2" style="grid-column:1;grid-row:2">stripe</span>
+                <span class="dag-node" data-id="s3" style="grid-column:1;grid-row:3">crm</span>
+                <span class="dag-node" data-id="m1" style="grid-column:2;grid-row:1">stg_orders</span>
+                <span class="dag-node run" data-id="m2" style="grid-column:2;grid-row:3">stg_users</span>
+                <span class="dag-node" data-id="f1" style="grid-column:3;grid-row:2">fct_revenue</span>
+                <span class="dag-node wait" data-id="o1" style="grid-column:4;grid-row:2">dashboard</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <span class="link-arrow">Explore Data Foundations <span>→</span></span>
+      </a>
+
+      <a class="card span-3 reveal" href="ai.html">
+        <span class="card-icon cyan"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.8 4.7 4.7 1.8-4.7 1.8L12 16l-1.8-4.7-4.7-1.8 4.7-1.8z"/><path d="M19 15l.8 2.2 2.2.8-2.2.8L19 21l-.8-2.2-2.2-.8 2.2-.8z"/></svg></span>
+        <h3>Applied AI</h3>
+        <p>Assistants, agents and document AI that do real work — grounded in your data, tested before launch, monitored after.</p>
+        <div class="visual">
+          <div class="ui" role="img" aria-label="Illustration of an AI assistant answering a question with cited sources">
+            <div class="ui-body chat">
+              <div class="msg user">How many enterprise renewals are due in Q1?</div>
+              <div class="msg bot"><b>14 renewals</b> worth $1.2M are due in Q1 — 3 are flagged at risk because usage dropped over 30%.
+                <div class="srcs"><span class="src">↳ crm.renewals</span><span class="src">↳ product_usage</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <span class="link-arrow">Explore Applied AI <span>→</span></span>
+      </a>
+
+      <a class="card span-3 reveal" href="analytics.html">
+        <span class="card-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span>
+        <h3>Analytics &amp; BI</h3>
+        <p>One set of numbers everyone agrees on — clear definitions first, then dashboards people actually open.</p>
+        <div class="visual">
+          <div class="ui" role="img" aria-label="Illustration of a KPI dashboard">
+            <div class="ui-body">
+              <div class="ui-kpis">
+                <div class="ui-kpi"><span>Revenue</span><b>$842k</b><em class="up">▲ 12.4%</em></div>
+                <div class="ui-kpi"><span>Gross margin</span><b>61.8%</b><em class="up">▲ 2.1pt</em></div>
+                <div class="ui-kpi"><span>Churn</span><b>2.3%</b><em class="down">▼ 0.4pt</em></div>
+              </div>
+              <div class="ui-bars" aria-hidden="true"><i style="height:38%"></i><i style="height:46%"></i><i style="height:42%"></i><i style="height:55%"></i><i style="height:51%"></i><i style="height:63%"></i><i style="height:60%"></i><i style="height:72%"></i><i style="height:68%"></i><i style="height:81%"></i><i class="alt" style="height:88%"></i><i class="alt" style="height:94%"></i></div>
+            </div>
+          </div>
+        </div>
+        <span class="link-arrow">Explore Analytics &amp; BI <span>→</span></span>
+      </a>
+
+      <a class="card span-3 reveal" href="optimization.html">
+        <span class="card-icon cyan"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8"/><path d="M14 7h7v7"/></svg></span>
+        <h3>Cost &amp; Performance</h3>
+        <p>Spend less on the data stack you already have — and make it faster. We find where the money goes and fix it safely.</p>
+        <div class="visual">
+          <div class="ui" role="img" aria-label="Illustration of a cost review listing savings per data model">
+            <div class="ui-body">
+              <div class="ui-kpis" style="margin-bottom:12px">
+                <div class="ui-kpi"><span>Before</span><b>$5,140</b><em class="subtle">per month</em></div>
+                <div class="ui-kpi"><span>After</span><b>$3,184</b><em class="subtle">per month</em></div>
+                <div class="ui-kpi"><span>Saved</span><b class="gradient-text">38%</b><em class="up">▼ $1,956</em></div>
+              </div>
+              <div class="ui-rows">
+                <div class="ui-row"><b>fct_events</b><span>full → incremental</span><span class="up">−62%</span></div>
+                <div class="ui-row"><b>wh_transform</b><span>XL → M + auto-suspend</span><span class="up">−41%</span></div>
+                <div class="ui-row"><b>raw_logs</b><span>tables → Iceberg on S3</span><span class="up">−30%</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <span class="link-arrow">Explore Cost &amp; Performance <span>→</span></span>
+      </a>
+
+      <a class="card span-6 reveal" href="migration.html">
+        <div class="split" style="gap:48px;align-items:center">
+          <div>
+            <span class="card-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3L4 7l4 4"/><path d="M4 7h16"/><path d="M16 21l4-4-4-4"/><path d="M20 17H4"/></svg></span>
+            <h3>Data Migration</h3>
+            <p>Old databases, warehouses, scripts and spreadsheets moved to the platform that fits you — end to end, with every table checked against the old system before you switch.</p>
+            <span class="link-arrow">Explore Data Migration <span>→</span></span>
+          </div>
+          <div class="ui" role="img" aria-label="Illustration of a migration check: tables in the old and new systems compared, most matching and one still syncing">
+            <div class="ui-body">
+              <div class="ui-kpis" style="margin-bottom:12px">
+                <div class="ui-kpi"><span>Tables matched</span><b>142 / 146</b><em class="up">4 syncing</em></div>
+                <div class="ui-kpi"><span>Rows compared</span><b>38.2M</b><em class="subtle">old vs new</em></div>
+                <div class="ui-kpi"><span>Cutover checklist</span><b>11 / 12</b><em class="subtle">sign-off pending</em></div>
+              </div>
+              <div class="ui-rows">
+                <div class="ui-row"><b>orders</b><span>4.81M = 4.81M</span><span class="ui-pill ok">match</span></div>
+                <div class="ui-row"><b>invoice total</b><span>$18.4M = $18.4M</span><span class="ui-pill ok">match</span></div>
+                <div class="ui-row"><b>order_lines</b><span>−15 · CDC lag</span><span class="ui-pill warn">syncing</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ LIVE DEMO ============ -->
+<section class="section section-line" id="demo">
+  <div class="aurora" aria-hidden="true"><i></i><i></i></div>
+  <div class="container split wide-right">
+    <div class="reveal">
+      <p class="eyebrow">See it work</p>
+      <h2>Ask a question. <em>Check the answer.</em></h2>
+      <p class="lead">This demo assistant works on a fictional company's data. Every answer shows how it was found — the tables it queried or the documents it read — so you can verify it. That's how we build AI for clients.</p>
+      <ul class="check-list" style="margin-top:32px">
+        <li><strong>Grounded</strong> — answers come from your data and documents, not the model's memory.</li>
+        <li><strong>Transparent</strong> — every answer cites its sources.</li>
+        <li><strong>Measured</strong> — tested against real questions before launch, monitored after.</li>
+      </ul>
+      <p class="muted" style="margin-top:32px">Want to see a full system running? Our public demo builds the pipeline, data tests, dashboard and AI assistant end to end for Halden &amp; Co., a fictional homeware shop.</p>
+      <div class="btn-row" style="margin-top:20px;align-items:center;column-gap:24px">
+        <a class="btn btn-secondary" href="demo/">Open the working demo <span class="arr" aria-hidden="true">→</span></a>
+        <a class="link-arrow" href="https://github.com/BrightvaneLabs/demo" style="margin-top:0">Code on GitHub <span>→</span></a>
+      </div>
+    </div>
+    <div class="ui demo reveal" data-demo>
+      <div class="ui-bar"><span class="ui-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="ui-title">brightvane · demo assistant</span><span class="badge-demo">Sample data</span></div>
+      <div class="ui-body chat demo-log" aria-live="polite">
+        <p class="demo-intro">Pick a question below. These are example answers on sample data for a fictional company.</p>
+      </div>
+      <div class="demo-prompts" aria-label="Example questions"></div>
+      <script type="application/json" class="demo-data">
+      {"prompts":[
+        {"q":"Which region grew fastest last quarter?",
+         "steps":["Understanding the question","Finding the right tables: fct_orders, dim_region","Running a tested query"],
+         "sql":"<span class=\"k\">select</span> region,\n  <span class=\"k\">sum</span>(revenue) <span class=\"k\">filter</span> (<span class=\"k\">where</span> quarter = <span class=\"s\">'Q3'</span>) / \n  <span class=\"k\">sum</span>(revenue) <span class=\"k\">filter</span> (<span class=\"k\">where</span> quarter = <span class=\"s\">'Q2'</span>) - <span class=\"n\">1</span> <span class=\"k\">as</span> growth\n<span class=\"k\">from</span> fct_orders <span class=\"k\">join</span> dim_region <span class=\"k\">using</span> (region_id)\n<span class=\"k\">group by</span> region <span class=\"k\">order by</span> growth <span class=\"k\">desc</span>;",
+         "answer":"<b>West</b> grew fastest — revenue up <b>18.4%</b> on the previous quarter, mostly from repeat customers. South was flat at +0.6%.",
+         "bars":[{"label":"West","value":18.4,"display":"+18.4%"},{"label":"North","value":9.7,"display":"+9.7%"},{"label":"East","value":6.1,"display":"+6.1%"},{"label":"South","value":0.6,"display":"+0.6%"}],
+         "sources":["fct_orders · refreshed 06:00","dim_region","metric: revenue v2"]},
+        {"q":"Why did support tickets spike in March?",
+         "steps":["Searching 2,184 support tickets","Reading release notes and the status page","Grouping tickets by root cause"],
+         "answer":"<b>62%</b> of March tickets mention the <b>new billing page</b> released on 4 March — mostly invoices showing tax twice. The fix shipped on 19 March, and ticket volume was back to normal within 6 days.",
+         "bars":[{"label":"Billing","value":62,"display":"62%"},{"label":"Login","value":14,"display":"14%"},{"label":"Shipping","value":11,"display":"11%"},{"label":"Other","value":13,"display":"13%"}],
+         "sources":["support_tickets · March","release-notes.pdf · p.4","status page · incident 212"]},
+        {"q":"What's our refund policy for annual plans?",
+         "steps":["Searching company documents","Checking for the latest version"],
+         "answer":"Annual plans can be refunded <b>in full within 30 days</b>. After that, customers get a pro-rated refund for unused months, minus a 10% admin fee. This comes from the current policy, version 4, updated in January.",
+         "sources":["Refund Policy v4 · §2.1","Pricing FAQ · updated Jan"]},
+        {"q":"Forecast next month's orders",
+         "steps":["Loading 24 months of daily orders","Running the demand forecast","Checking accuracy on the last 3 months"],
+         "answer":"Expect about <b>12,400 orders</b> next month (likely range 11,600–13,100), up 7% — the usual pre-holiday lift. Over the last 3 months the model was within <b>4.2%</b> of actual orders.",
+         "bars":[{"label":"Sep","value":10.9,"display":"10.9k"},{"label":"Oct","value":11.6,"display":"11.6k"},{"label":"Nov (fcst)","value":12.4,"display":"12.4k"}],
+         "sources":["fct_daily_orders","model: demand_v3 · error 4.2%"]}
+      ]}
+      </script>
+    </div>
+  </div>
+</section>
+
+<!-- ============ TRACK RECORD ============ -->
+<section class="section section-line" id="track-record">
+  <div class="container">
+    <div class="section-head reveal">
+      <p class="eyebrow">Track record</p>
+      <h2>A new firm. <em>Not a new team.</em></h2>
+      <p class="lead">Brightvane's engineers have spent years building production data platforms. Here is some of what they delivered before Brightvane existed.</p>
+    </div>
+    <div class="stats reveal">
+      <div class="stat"><div class="stat-value" data-count="1000" data-suffix="+">1,000+</div><p class="stat-label">source databases streamed into one data lake</p><p class="stat-how">change data capture on AWS → Apache Iceberg</p></div>
+      <div class="stat"><div class="stat-value" data-count="30" data-prefix="~" data-suffix="%">~30%</div><p class="stat-label">lower warehouse storage costs</p><p class="stat-how">moved warehouse tables to Iceberg on S3</p></div>
+      <div class="stat"><div class="stat-value" data-count="40" data-prefix="~" data-suffix="%">~40%</div><p class="stat-label">less compute and run time for data models</p><p class="stat-how">rebuilt dbt models as incremental pipelines</p></div>
+      <div class="stat"><div class="stat-value" data-count="60" data-prefix="~" data-suffix="%">~60%</div><p class="stat-label">fewer pipeline job runs</p><p class="stat-how">replaced table-by-table jobs with event-driven ingestion</p></div>
+    </div>
+    <p class="attribution"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16h.01"/></svg>Delivered by our engineers in previous roles, before Brightvane. Shared without client names.</p>
+  </div>
+</section>
+
+<!-- ============ EXAMPLE SOLUTIONS ============ -->
+<section class="section section-line" id="examples">
+  <div class="container">
+    <div class="section-head reveal" style="display:flex;justify-content:space-between;align-items:flex-end;gap:32px;max-width:none;flex-wrap:wrap">
+      <div style="max-width:700px">
+        <p class="eyebrow">What we build</p>
+        <h2>Real systems, <em>not slideware.</em></h2>
+        <p class="lead">Examples of the kind of systems we build. Each one is a fixed-scope project with a clear outcome.</p>
+      </div>
+      <a class="btn btn-secondary" href="solutions.html">All example solutions <span class="arr">→</span></a>
+    </div>
+    <div class="bento">
+      <a class="card span-4 reveal" href="solutions.html#pipeline-monitor">
+        <span class="badge-demo">Illustrative example</span>
+        <h3>Production database → warehouse, in near real time</h3>
+        <p>Changes in your app database land in the warehouse within minutes — tested, monitored, with alerts before anyone notices a problem.</p>
+        <div class="visual">
+          <div class="ui" role="img" aria-label="Illustration of a pipeline monitor with run states">
+            <div class="ui-bar"><span class="ui-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="ui-title">pipelines / production</span><span class="ui-pill ok">healthy</span></div>
+            <div class="ui-body">
+              <div class="dag" data-edges="a>d:flow,b>d,b>e,c>e:flow,d>f:flow,e>f,e>g,f>h:flow,g>h">
+                <span class="dag-node" data-id="a" style="grid-column:1;grid-row:1">orders · cdc</span>
+                <span class="dag-node" data-id="b" style="grid-column:1;grid-row:2">customers · cdc</span>
+                <span class="dag-node" data-id="c" style="grid-column:1;grid-row:3">payments · api</span>
+                <span class="dag-node" data-id="d" style="grid-column:2;grid-row:1">stg_orders</span>
+                <span class="dag-node run" data-id="e" style="grid-column:2;grid-row:3">stg_customers</span>
+                <span class="dag-node" data-id="f" style="grid-column:3;grid-row:1">fct_orders</span>
+                <span class="dag-node warn" data-id="g" style="grid-column:3;grid-row:3">dim_customer</span>
+                <span class="dag-node wait" data-id="h" style="grid-column:4;grid-row:2">mart_revenue</span>
+              </div>
+              <div class="ui-section-label" style="margin-top:20px">Latest checks</div>
+              <div class="ui-rows">
+                <div class="ui-row"><b>unique(order_id)</b><span>fct_orders</span><span class="ui-pill ok">pass</span></div>
+                <div class="ui-row"><b>freshness &lt; 15 min</b><span>stg_orders</span><span class="ui-pill ok">pass</span></div>
+                <div class="ui-row"><b>null rate &lt; 2%</b><span>dim_customer</span><span class="ui-pill warn">1.8%</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </a>
+
+      <a class="card span-2 reveal" href="solutions.html#cost-monitor">
+        <span class="badge-demo">Illustrative example</span>
+        <h3>Warehouse cost monitor</h3>
+        <p>See spend per model and team, with alerts before the bill surprises you.</p>
+        <div class="visual">
+          <div class="ui" role="img" aria-label="Illustration of a warehouse cost monitor">
+            <div class="ui-body">
+              <div class="ui-kpi"><span>This month</span><b>$3,184</b><em class="up">▼ 38% vs last</em></div>
+              <div class="ui-bars" aria-hidden="true" style="height:84px"><i style="height:92%"></i><i style="height:88%"></i><i style="height:95%"></i><i style="height:90%"></i><i class="alt" style="height:64%"></i><i class="alt" style="height:58%"></i><i class="alt" style="height:56%"></i></div>
+              <div class="ui-section-label">Top models</div>
+              <div class="ui-rows">
+                <div class="ui-row"><b>fct_events</b><span></span><span>$412</span></div>
+                <div class="ui-row"><b>mart_sales</b><span></span><span>$268</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </a>
+
+      <a class="card span-3 reveal" href="solutions.html#kpi-dashboard">
+        <span class="badge-demo">Illustrative example</span>
+        <h3>Founder KPI dashboard</h3>
+        <p>Billing, CRM and product data in one view — refreshed every morning, with definitions everyone agreed on.</p>
+        <div class="visual">
+          <div class="ui" role="img" aria-label="Illustration of a founder KPI dashboard">
+            <div class="ui-body">
+              <div class="ui-kpis">
+                <div class="ui-kpi"><span>MRR</span><b>$128.4k</b><em class="up">▲ 6.2%</em></div>
+                <div class="ui-kpi"><span>Net retention</span><b>112%</b><em class="up">▲ 3pt</em></div>
+                <div class="ui-kpi"><span>CAC payback</span><b>7.1 mo</b><em class="up">▼ 0.8</em></div>
+              </div>
+              <div class="ui-bars" aria-hidden="true" style="height:80px"><i style="height:40%"></i><i style="height:44%"></i><i style="height:49%"></i><i style="height:52%"></i><i style="height:58%"></i><i style="height:61%"></i><i style="height:67%"></i><i style="height:70%"></i><i style="height:76%"></i><i class="alt" style="height:83%"></i></div>
+            </div>
+          </div>
+        </div>
+      </a>
+
+      <a class="card span-3 reveal" href="solutions.html#document-ai">
+        <span class="badge-demo">Illustrative example</span>
+        <h3>Invoices and forms, read automatically</h3>
+        <p>Documents in, clean structured data out — with a confidence score, and a person reviewing anything uncertain.</p>
+        <div class="visual">
+          <div class="ui" role="img" aria-label="Illustration of document extraction with confidence scores">
+            <div class="ui-bar"><span class="ui-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="ui-title">invoice_4471.pdf → structured</span></div>
+            <div class="ui-body">
+              <div class="ui-rows">
+                <div class="ui-row"><b>supplier</b><span>Ridgeway Metals Ltd</span><span class="ui-pill ok">99%</span></div>
+                <div class="ui-row"><b>total</b><span>$18,240.00</span><span class="ui-pill ok">98%</span></div>
+                <div class="ui-row"><b>due_date</b><span>2027-01-15</span><span class="ui-pill ok">97%</span></div>
+                <div class="ui-row"><b>po_number</b><span>PO-88?1</span><span class="ui-pill warn">review</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ HOW WE WORK ============ -->
+<section class="section section-line" id="how">
+  <div class="container">
+    <div class="section-head center reveal">
+      <p class="eyebrow">How we work</p>
+      <h2>Small steps. <em>Clear outcomes.</em> No surprises.</h2>
+      <p class="lead">Every engagement is broken into fixed-scope steps with a decision point at the end of each. You never commit to more than you can see.</p>
+    </div>
+    <div class="steps">
+      <div class="step reveal"><span class="step-num">01</span><h3>Free call</h3><p>30 minutes on your goals and your data. Honest advice, even if it's "you don't need us yet".</p><span class="when">DAY 1</span></div>
+      <div class="step reveal"><span class="step-num">02</span><h3>Fixed-scope assessment</h3><p>We map your data and pick the highest-value first project. Written plan, fixed price.</p><span class="when">1–2 WEEKS</span></div>
+      <div class="step reveal"><span class="step-num">03</span><h3>Build in short sprints</h3><p>Weekly demos you can test. Every pipeline ships with tests and documentation.</p><span class="when">2–8 WEEKS</span></div>
+      <div class="step reveal"><span class="step-num">04</span><h3>Hand over — or we run it</h3><p>Full handover and training, or a monthly plan to run and improve what we built.</p><span class="when">ONGOING</span></div>
+    </div>
+    <div class="promises reveal">
+      <div class="promise"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>Fixed price before we start</div>
+      <div class="promise"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>Your cloud, your code</div>
+      <div class="promise"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>Weekly demos</div>
+      <div class="promise"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>NDA on request</div>
+    </div>
+    <div class="center" style="margin-top:40px"><a class="link-arrow" href="how-we-work.html">See exactly how an engagement runs <span>→</span></a></div>
+  </div>
+</section>
+
+<!-- ============ FOUNDING CLIENTS + FAQ ============ -->
+<section class="section section-line" id="faq">
+  <div class="container">
+    <div class="card card-feature reveal" style="display:grid;grid-template-columns:1.4fr 1fr;gap:40px;align-items:center;padding:44px;margin-bottom:80px">
+      <div>
+        <p class="eyebrow" style="margin-bottom:14px">Founding clients</p>
+        <h3 style="font-size:clamp(1.6rem,3vw,2.2rem);margin:0;letter-spacing:-0.03em">We're taking on 2 founding clients.</h3>
+        <p style="font-size:1.05rem">A reduced rate on your first project, in exchange for honest feedback and permission to share the results once you're happy with them.</p>
+      </div>
+      <div class="btn-row" style="justify-content:flex-end"><a class="btn btn-primary" href="contact.html">Apply as a founding client <span class="arr">→</span></a></div>
+    </div>
+
+    <div class="section-head center reveal">
+      <p class="eyebrow">FAQ</p>
+      <h2>Questions people <em>ask us.</em></h2>
+    </div>
+    <div class="faq reveal">
+      <details><summary>Do we need our own data team to work with you?</summary><p>No — many of the businesses we work with have none. We build, document and explain everything in plain language, then hand it over or keep it running for you.</p></details>
+      <details><summary>Is our data safe with you?</summary><p>We sign your NDA, work inside your own cloud accounts with access you control, avoid copying production data, and remove our access at the end. Details are on our <a href="how-we-work.html#security" style="text-decoration:underline">security page</a>.</p></details>
+      <details><summary>What does a project cost?</summary><p>Every engagement has a written scope and a fixed price agreed before any work starts. The first call is free, and most clients begin with a short assessment so the price of the main project is based on facts, not guesses.</p></details>
+      <details><summary>Can AI really help a business our size?</summary><p>Often, yes — usually in unglamorous places like answering internal questions, reading documents or forecasting demand. Sometimes the honest answer is "fix the data first", and we'll tell you that.</p></details>
+      <details><summary>Why are there no case studies yet?</summary><p>Brightvane is a new firm — not a new team. Our engineers have years of production data work behind them (see the track record above). We're taking on a small number of founding clients at a reduced rate in exchange for permission to share the results.</p></details>
+      <details><summary>Which tools do you work with?</summary><p>Mostly AWS, Snowflake, dbt, Python, Airflow and Amazon Bedrock. If you run something else, ask — we'll tell you honestly whether we're the right fit.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CTA ============ -->
+<section class="section-sm">
+  <div class="container">
+    <div class="cta-band reveal">
+      <div class="grid-bg" aria-hidden="true"></div>
+      <p class="eyebrow">Start here</p>
+      <h2>Tell us what's slowing you <em>down.</em></h2>
+      <p class="lead">30 minutes, no pitch. You'll leave with three concrete next steps — whether or not you work with us.</p>
+      <div class="btn-row">
+        <a class="btn btn-primary btn-lg" href="contact.html">Book a free call <span class="arr">→</span></a>
+        <a class="btn btn-secondary btn-lg" href="services.html#starting-point">Take the readiness check</a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a class="brand" href="index.html" aria-label="Brightvane home">
+          <svg class="brand-mark" width="28" height="28" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+            <defs><linearGradient id="bvFoot" x1="0" y1="0" x2="32" y2="32" gradientUnits="userSpaceOnUse"><stop stop-color="#a78bfa"/><stop offset="1" stop-color="#22d3ee"/></linearGradient></defs>
+            <path d="M16 4.5v23M6 12h15" stroke="url(#bvFoot)" stroke-width="2.4" stroke-linecap="round"/>
+            <path d="M20 8l7.5 4-7.5 4z" fill="url(#bvFoot)"/>
+            <path d="M3.5 8.5h3.8l2.2 3.5-2.2 3.5H3.5l1.6-3.5z" fill="url(#bvFoot)"/>
+            <path d="M11 22h10" stroke="url(#bvFoot)" stroke-width="1.8" stroke-linecap="round" opacity=".55"/>
+          </svg>
+          <span>Brightvane</span>
+        </a>
+        <p>Data engineering and applied AI for startups and growing businesses. Data first, AI that works.</p>
+        <a class="footer-email" href="mailto:brightvanelabs@gmail.com">brightvanelabs@gmail.com</a>
+      </div>
+      <div class="footer-cols">
+        <div>
+          <p class="mono-label">Services</p>
+          <a href="data-engineering.html">Data Foundations</a>
+          <a href="migration.html">Data Migration</a>
+          <a href="analytics.html">Analytics &amp; BI</a>
+          <a href="ai.html">Applied AI</a>
+          <a href="optimization.html">Cost &amp; Performance</a>
+        </div>
+        <div>
+          <p class="mono-label">Company</p>
+          <a href="solutions.html">Example solutions</a>
+          <a href="how-we-work.html">How we work</a>
+          <a href="about.html">About</a>
+          <a href="contact.html">Contact</a>
+        </div>
+        <div>
+          <p class="mono-label">Start here</p>
+          <a href="contact.html">Book a free call</a>
+          <a href="services.html#starting-point">Readiness check</a>
+          <a href="how-we-work.html#security">Security &amp; confidentiality</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span data-year>2026</span> Brightvane</span>
+      <span class="footer-hours">Working hours overlap with US mornings and UK afternoons</span>
+      <a href="privacy.html">Privacy</a>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/site.js?v=8" defer></script>
+</body>
+</html>

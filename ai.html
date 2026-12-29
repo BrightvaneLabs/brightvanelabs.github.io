@@ -1,0 +1,690 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Applied AI — Brightvane</title>
+<meta name="description" content="Assistants, agents and document AI grounded in your data — tested before launch, monitored after, and built inside your own cloud account.">
+<meta property="og:title" content="Applied AI — Brightvane">
+<meta property="og:description" content="Assistants, agents and document AI grounded in your data — tested before launch, monitored after, and built inside your own cloud account.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#050509">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='32' y2='32' gradientUnits='userSpaceOnUse'%3E%3Cstop stop-color='%23a78bfa'/%3E%3Cstop offset='1' stop-color='%2322d3ee'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='8' fill='%23050509'/%3E%3Cpath d='M16 5v22M6 12h15' stroke='url(%23g)' stroke-width='2.4' stroke-linecap='round'/%3E%3Cpath d='M20 8l7 4-7 4z' fill='url(%23g)'/%3E%3Cpath d='M4 8.5h3.5l2 3.5-2 3.5H4l1.5-3.5z' fill='url(%23g)'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css?v=8">
+<script>document.documentElement.classList.add('js');</script>
+</head>
+<body data-page="ai">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header" id="siteHeader">
+  <div class="container nav">
+    <a class="brand" href="index.html" aria-label="Brightvane home">
+      <svg class="brand-mark" width="28" height="28" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+        <defs><linearGradient id="bvHead" x1="0" y1="0" x2="32" y2="32" gradientUnits="userSpaceOnUse"><stop stop-color="#a78bfa"/><stop offset="1" stop-color="#22d3ee"/></linearGradient></defs>
+        <path d="M16 4.5v23M6 12h15" stroke="url(#bvHead)" stroke-width="2.4" stroke-linecap="round"/>
+        <path d="M20 8l7.5 4-7.5 4z" fill="url(#bvHead)"/>
+        <path d="M3.5 8.5h3.8l2.2 3.5-2.2 3.5H3.5l1.6-3.5z" fill="url(#bvHead)"/>
+        <path d="M11 22h10" stroke="url(#bvHead)" stroke-width="1.8" stroke-linecap="round" opacity=".55"/>
+      </svg>
+      <span>Brightvane</span>
+    </a>
+
+    <nav class="nav-main" aria-label="Main">
+      <ul class="nav-list">
+        <li class="has-mega">
+          <button class="nav-link mega-trigger" type="button" aria-expanded="false" aria-controls="megaServices" data-nav="services" aria-current="page">
+            Services
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <div class="mega" id="megaServices">
+            <div class="mega-inner">
+              <div class="mega-grid">
+                <a class="mega-item" href="data-engineering.html">
+                  <span class="mega-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v6c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 11v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/></svg></span>
+                  <span class="mega-text"><span class="mega-title">Data Foundations</span><span class="mega-desc">One reliable home for all your data</span><span class="mega-chips">CDC · Warehouses · dbt · Data quality</span></span>
+                </a>
+                <a class="mega-item" href="migration.html">
+                  <span class="mega-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3L4 7l4 4"/><path d="M4 7h16"/><path d="M16 21l4-4-4-4"/><path d="M20 17H4"/></svg></span>
+                  <span class="mega-text"><span class="mega-title">Data Migration</span><span class="mega-desc">Move to a new platform, every table checked</span><span class="mega-chips">Databases · Warehouses · ETL · Cutover</span></span>
+                </a>
+                <a class="mega-item" href="analytics.html">
+                  <span class="mega-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span>
+                  <span class="mega-text"><span class="mega-title">Analytics &amp; BI</span><span class="mega-desc">Numbers everyone in the business agrees on</span><span class="mega-chips">Metrics layer · Dashboards · Self-serve</span></span>
+                </a>
+                <a class="mega-item" href="ai.html">
+                  <span class="mega-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.8 4.7 4.7 1.8-4.7 1.8L12 16l-1.8-4.7-4.7-1.8 4.7-1.8z"/><path d="M19 15l.8 2.2 2.2.8-2.2.8L19 21l-.8-2.2-2.2-.8 2.2-.8z"/></svg></span>
+                  <span class="mega-text"><span class="mega-title">Applied AI</span><span class="mega-desc">Assistants and agents that do real work</span><span class="mega-chips">RAG · Agents · Document AI · Forecasting</span></span>
+                </a>
+                <a class="mega-item" href="optimization.html">
+                  <span class="mega-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8"/><path d="M14 7h7v7"/></svg></span>
+                  <span class="mega-text"><span class="mega-title">Cost &amp; Performance</span><span class="mega-desc">Spend less on the stack you already have</span><span class="mega-chips">Snowflake · Redshift · dbt · AWS</span></span>
+                </a>
+                <a class="mega-item" href="services.html">
+                  <span class="mega-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></span>
+                  <span class="mega-text"><span class="mega-title">All services</span><span class="mega-desc">Compare them and pick a first step</span><span class="mega-chips">Fixed prices · Your cloud</span></span>
+                </a>
+              </div>
+              <a class="mega-feature" href="services.html#starting-point">
+                <span class="mono-label">Not sure where to start?</span>
+                <span class="mega-feature-title">Take the 2-minute readiness check</span>
+                <span class="mega-feature-desc">Six questions. An honest score and the first step we'd recommend.</span>
+                <span class="link-arrow">Start the check <span aria-hidden="true">→</span></span>
+              </a>
+            </div>
+          </div>
+        </li>
+        <li><a class="nav-link" href="solutions.html" data-nav="solutions">Solutions</a></li>
+        <li><a class="nav-link" href="how-we-work.html" data-nav="how">How we work</a></li>
+        <li><a class="nav-link" href="about.html" data-nav="about">About</a></li>
+      </ul>
+    </nav>
+
+    <div class="nav-cta">
+      <a class="btn btn-primary btn-sm" href="contact.html">Book a free call</a>
+      <button class="menu-toggle" id="menuToggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="drawer">
+        <span></span><span></span>
+      </button>
+    </div>
+  </div>
+
+  <div class="drawer" id="drawer">
+    <div class="container drawer-inner">
+      <p class="mono-label">Services</p>
+      <a href="data-engineering.html">Data Foundations</a>
+      <a href="migration.html">Data Migration</a>
+      <a href="analytics.html">Analytics &amp; BI</a>
+      <a href="ai.html">Applied AI</a>
+      <a href="optimization.html">Cost &amp; Performance</a>
+      <a href="services.html">All services</a>
+      <p class="mono-label">Company</p>
+      <a href="solutions.html">Example solutions</a>
+      <a href="how-we-work.html">How we work</a>
+      <a href="about.html">About</a>
+      <a class="btn btn-primary" href="contact.html">Book a free call</a>
+    </div>
+  </div>
+</header>
+<main id="main">
+
+<!-- ============ HERO ============ -->
+<section class="page-hero">
+  <div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
+  <div class="grid-bg" aria-hidden="true"></div>
+  <div class="container split">
+    <div>
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><span>/</span><a href="services.html">Services</a><span>/</span><span>Applied AI</span></nav>
+      <p class="eyebrow">Applied AI</p>
+      <h1 style="font-size:clamp(2.4rem,4vw,3.6rem);text-wrap:balance">AI that does real work, <em>grounded in your data.</em></h1>
+      <p class="lead">Assistants, agents and document AI that answer from your own documents and tables — tested against real questions before launch, and monitored after it.</p>
+      <div class="btn-row">
+        <a class="btn btn-primary btn-lg" href="contact.html">Book an AI use-case sprint <span class="arr" aria-hidden="true">→</span></a>
+        <a class="btn btn-secondary btn-lg" href="#demo">Try the demo</a>
+      </div>
+      <div class="hero-trust"><span>Tested before launch</span><span>Runs in your cloud</span><span>Every answer traceable</span></div>
+    </div>
+
+    <div class="ui" role="img" aria-label="Illustration of an answer trace: a sales question about renewal discounts, three retrieved policy passages with relevance scores, four passed safety checks, the cited answer, and its response time and cost">
+      <div class="ui-bar"><span class="ui-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="ui-title">trace · answer #20417</span><span class="badge-demo">Illustrative</span></div>
+      <div class="ui-body">
+        <div class="ui-section-label">Question · sales team</div>
+        <div class="chat"><div class="msg user">Can we give 20% off on a two-year renewal?</div></div>
+        <div class="ui-section-label">Retrieved · 3 passages</div>
+        <div class="ui-rows">
+          <div class="ui-row" style="grid-template-columns:1fr 92px 34px"><b>Pricing Policy v4 · §3.2</b><span class="ui-meter"><i style="width:94%"></i></span><span>0.94</span></div>
+          <div class="ui-row" style="grid-template-columns:1fr 92px 34px"><b>Approval Matrix · row 8</b><span class="ui-meter"><i style="width:89%"></i></span><span>0.89</span></div>
+          <div class="ui-row" style="grid-template-columns:1fr 92px 34px"><span>Renewals FAQ · Q6</span><span class="ui-meter"><i style="width:61%;opacity:.45"></i></span><span>0.61</span></div>
+        </div>
+        <div class="ui-section-label">Checks</div>
+        <div class="chips"><span class="ui-pill ok">✓ grounded</span><span class="ui-pill ok">✓ no personal data</span><span class="ui-pill ok">✓ access allowed</span><span class="ui-pill ok">✓ on topic</span></div>
+        <div class="ui-section-label">Answer</div>
+        <div class="chat">
+          <div class="msg bot">Not on your own. Two-year renewals can get up to <b>15% off</b> with a sales director's approval. Anything above 15% needs sign-off from the CFO.
+            <div class="srcs"><span class="src">↳ Pricing Policy v4 · §3.2</span><span class="src">↳ Approval Matrix · row 8</span></div>
+          </div>
+        </div>
+        <div class="ui-kpis" style="margin-top:14px">
+          <div class="ui-kpi"><span>Response</span><b>1.8 s</b></div>
+          <div class="ui-kpi"><span>Cost</span><b>$0.004</b></div>
+          <div class="ui-kpi"><span>Sources</span><b>2 cited</b></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ WHY PILOTS STALL ============ -->
+<section class="section" id="why">
+  <div class="container">
+    <div class="section-head reveal">
+      <p class="eyebrow">Why AI pilots stall</p>
+      <h2>Great demo. <em>Then nothing.</em></h2>
+      <p class="lead">It's rarely the model. AI pilots usually stall for one of three ordinary reasons — and each one is fixable before it costs you a launch.</p>
+    </div>
+    <div class="grid-3">
+      <article class="card lift reveal">
+        <div style="display:flex;justify-content:space-between;align-items:center">
+          <span class="card-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v6c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 11v6c0 1.7 3.6 3 8 3"/><path d="M16 16l5 5M21 16l-5 5"/></svg></span>
+          <span class="card-num">01 · DATA</span>
+        </div>
+        <h3>The data isn't ready</h3>
+        <p>Documents are scattered, out of date or contradict each other. Tables have no owner. The AI faithfully repeats the mess — confidently.</p>
+        <div style="margin-top:24px;padding-top:20px;border-top:1px solid var(--line)">
+          <span class="mono-label" style="color:var(--green)">How we fix it</span>
+          <p style="margin-top:8px;color:var(--text)">We clean up the sources first: one current version of each document, tested tables and a clear owner for each. Then we connect the AI.</p>
+        </div>
+      </article>
+      <article class="card lift reveal">
+        <div style="display:flex;justify-content:space-between;align-items:center">
+          <span class="card-icon cyan"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 14l4-4"/><path d="M3.3 19a10 10 0 1 1 17.4 0"/></svg></span>
+          <span class="card-num">02 · QUALITY</span>
+        </div>
+        <h3>Nobody measures quality</h3>
+        <p>The pilot is judged on a handful of impressive demos. Nobody knows how often it's wrong, so nobody dares to put it in front of customers.</p>
+        <div style="margin-top:24px;padding-top:20px;border-top:1px solid var(--line)">
+          <span class="mono-label" style="color:var(--green)">How we fix it</span>
+          <p style="margin-top:8px;color:var(--text)">Before we build, we write a test set of real questions with agreed answers. Accuracy, cost and speed are reported on every change.</p>
+        </div>
+      </article>
+      <article class="card lift reveal">
+        <div style="display:flex;justify-content:space-between;align-items:center">
+          <span class="card-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="7" r="4"/><path d="M3 21v-2a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v2"/><path d="M17 8l5 5M22 8l-5 5"/></svg></span>
+          <span class="card-num">03 · OWNERSHIP</span>
+        </div>
+        <h3>No owner after launch</h3>
+        <p>The builders move on. Documents change, prompts drift, costs creep up — and quality drops quietly until someone complains.</p>
+        <div style="margin-top:24px;padding-top:20px;border-top:1px solid var(--line)">
+          <span class="mono-label" style="color:var(--green)">How we fix it</span>
+          <p style="margin-top:8px;color:var(--text)">We set up monitoring, alerts and a named owner on your side — and can run it for you monthly while your team learns the ropes.</p>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ WHAT WE BUILD ============ -->
+<section class="section section-line" id="capabilities">
+  <div class="container">
+    <div class="section-head reveal">
+      <p class="eyebrow">What we build</p>
+      <h2>Five ways AI <em>earns its keep.</em></h2>
+      <p class="lead">Unglamorous, useful systems that save hours every week. Each one is grounded in your data and ships with its own test set.</p>
+    </div>
+    <div class="bento">
+      <!-- Knowledge assistants -->
+      <article class="card span-3 reveal">
+        <span class="card-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2z"/><path d="M22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7z"/></svg></span>
+        <h3>Knowledge assistants that cite their sources</h3>
+        <p>Answers from your policies, contracts, wikis and tickets, each linked to the exact paragraph it came from — built with retrieval-augmented generation (RAG), so people can check before they act.</p>
+        <div class="chips"><span class="chip">RAG</span><span class="chip">Bedrock Knowledge Bases</span><span class="chip">Slack · Teams · web</span></div>
+        <div class="visual">
+          <div class="ui" role="img" aria-label="Illustration of a knowledge assistant answering a question about contractor access, citing two policy documents">
+            <div class="ui-bar"><span class="ui-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="ui-title">#ask-it · assistant</span></div>
+            <div class="ui-body chat">
+              <div class="msg user">Do contractors get access to production data?</div>
+              <div class="msg bot">No. Contractors get <b>read-only access to masked data</b>, approved by the data owner, for up to 60 days.
+                <div class="srcs"><span class="src">↳ Access Policy v3 · §2.4</span><span class="src">↳ Contractor onboarding · p.7</span></div>
+              </div>
+              <div class="msg user">Who approves it?</div>
+              <div class="msg bot">The data owner for that system. For the billing database that's the finance systems lead.
+                <div class="srcs"><span class="src">↳ Data catalog · billing_db</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- Workflow agents -->
+      <article class="card span-3 reveal">
+        <span class="card-icon cyan"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/><path d="M10 6.5h4a3 3 0 0 1 3 3V14"/></svg></span>
+        <h3>Workflow agents with human approval</h3>
+        <p>Agents that carry out multi-step tasks — triage a ticket, prepare a refund, update the CRM — and stop for a person whenever a step is risky or expensive.</p>
+        <div class="chips"><span class="chip">Bedrock Agents</span><span class="chip">Step Functions</span><span class="chip">Tool calling</span><span class="chip">Audit log</span></div>
+        <div class="visual">
+          <div class="ui" role="img" aria-label="Illustration of a workflow agent handling a refund request: three completed steps and a refund above the limit waiting for human approval">
+            <div class="ui-bar"><span class="ui-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="ui-title">agent · refund request #4821</span><span class="ui-pill warn">needs approval</span></div>
+            <div class="ui-body">
+              <div class="ui-rows">
+                <div class="ui-row"><b>Read the customer email</b><span>intent: refund</span><span class="ui-pill ok">done</span></div>
+                <div class="ui-row"><b>Find the order</b><span>ORD-99312 · $1,240</span><span class="ui-pill ok">done</span></div>
+                <div class="ui-row"><b>Check refund policy</b><span>day 12 of 30</span><span class="ui-pill ok">done</span></div>
+                <div class="ui-row" style="border-color:rgba(251,191,36,.3);background:rgba(251,191,36,.05)"><b>Issue $1,240 refund</b><span>over $500 limit</span><span class="ui-pill warn">waiting</span></div>
+                <div class="ui-row" style="opacity:.6"><b>Email the customer</b><span>draft ready</span><span class="ui-pill">queued</span></div>
+              </div>
+              <div style="display:flex;align-items:center;gap:8px;margin-top:14px">
+                <span class="btn btn-primary" style="height:32px;padding:0 14px;font-size:.78rem">Approve</span>
+                <span class="btn btn-secondary" style="height:32px;padding:0 14px;font-size:.78rem">Edit</span>
+                <span class="btn btn-secondary" style="height:32px;padding:0 14px;font-size:.78rem">Reject</span>
+                <span style="margin-left:auto;font-family:var(--mono);font-size:.68rem;color:var(--text-3)">→ finance on-call</span>
+              </div>
+              <p style="margin-top:14px;padding-top:12px;border-top:1px solid var(--line);font-family:var(--mono);font-size:.66rem;color:var(--text-3)">every step logged · run time 14 s · cost $0.02</p>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- Document AI -->
+      <article class="card reveal">
+        <span class="card-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg></span>
+        <h3>Document AI</h3>
+        <p>Invoices, contracts and forms turned into clean, structured data — with a confidence score on every field and a person checking anything unclear.</p>
+        <div class="chips"><span class="chip">Textract</span><span class="chip">Bedrock</span><span class="chip">Review queue</span></div>
+        <div class="visual">
+          <div class="ui" role="img" aria-label="Illustration of contract fields extracted with confidence scores, with one field flagged for review">
+            <div class="ui-bar"><span class="ui-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="ui-title">msa_vela.pdf → fields</span></div>
+            <div class="ui-body">
+              <div class="ui-rows">
+                <div class="ui-row"><b>term</b><span>24 months</span><span class="ui-pill ok">99%</span></div>
+                <div class="ui-row"><b>renewal</b><span>automatic</span><span class="ui-pill ok">98%</span></div>
+                <div class="ui-row"><b>notice</b><span>60 days</span><span class="ui-pill ok">97%</span></div>
+                <div class="ui-row"><b>liability cap</b><span>1× fees?</span><span class="ui-pill warn">review</span></div>
+              </div>
+              <div style="display:flex;justify-content:space-between;margin-top:12px;font-family:var(--mono);font-size:.66rem;color:var(--text-3)"><span>8 of 9 auto-filled</span><span style="color:var(--amber)">1 → review queue</span></div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- Forecasting -->
+      <article class="card reveal">
+        <span class="card-icon cyan"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8"/><path d="M14 7h7v7"/></svg></span>
+        <h3>Forecasting &amp; machine learning</h3>
+        <p>Demand, churn and risk predictions you can act on — with an honest range, not just one number, and accuracy checked every week.</p>
+        <div class="chips"><span class="chip">SageMaker</span><span class="chip">MLflow</span><span class="chip">Python</span></div>
+        <div class="visual">
+          <div class="ui" role="img" aria-label="Illustration of a weekly demand forecast: actual orders rising, a dashed forecast line with a shaded likely range">
+            <div class="ui-body">
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;font-family:var(--mono);font-size:.64rem;color:var(--text-3)"><span style="text-transform:uppercase;letter-spacing:.08em">Weekly orders</span><span><span style="color:var(--violet-2)">●</span> actual &nbsp;<span style="color:var(--cyan)">●</span> forecast</span></div>
+              <svg viewBox="0 0 300 120" width="100%" style="margin-top:12px;margin-bottom:4px" aria-hidden="true">
+                <defs><linearGradient id="aiFcArea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8b5cf6" stop-opacity=".35"/><stop offset="1" stop-color="#8b5cf6" stop-opacity="0"/></linearGradient></defs>
+                <path d="M0 40H300M0 75H300" stroke="rgba(255,255,255,.06)"/>
+                <path d="M0,112 L0,82 L20,76 L40,79 L60,68 L80,72 L100,62 L120,65 L140,54 L160,58 L180,48 L180,112 Z" fill="url(#aiFcArea)"/>
+                <polygon points="180,48 200,38 220,39 240,28 260,29 280,18 300,18 300,50 280,46 260,53 240,48 220,55 200,50" fill="rgba(34,211,238,.13)"/>
+                <polyline points="0,82 20,76 40,79 60,68 80,72 100,62 120,65 140,54 160,58 180,48" fill="none" stroke="#a78bfa" stroke-width="2" stroke-linejoin="round"/>
+                <polyline points="180,48 200,44 220,47 240,38 260,41 280,32 300,34" fill="none" stroke="#22d3ee" stroke-width="2" stroke-dasharray="4 4" stroke-linejoin="round"/>
+                <path d="M180 6V112" stroke="rgba(255,255,255,.18)" stroke-dasharray="2 3"/>
+                <text x="185" y="12" fill="#8a8aa0" font-family="Geist Mono, monospace" font-size="9">today</text>
+                <path d="M0 112H300" stroke="rgba(255,255,255,.1)"/>
+              </svg>
+              <div class="ui-rows" style="margin-top:10px"><div class="ui-row"><b>Next 4 weeks</b><span></span><span>8.9k ± 6%</span></div><div class="ui-row"><b>Error, last 8 wks</b><span></span><span class="up">4.8%</span></div></div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- Ask your data -->
+      <article class="card reveal">
+        <span class="card-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 9h8M8 13h5"/></svg></span>
+        <h3>Ask your data</h3>
+        <p>Questions in plain English turned into tested SQL on your warehouse — with the query shown, so analysts can check it and reuse it.</p>
+        <div class="chips"><span class="chip">Text-to-SQL</span><span class="chip">dbt semantic layer</span></div>
+        <div class="visual">
+          <div class="ui" role="img" aria-label="Illustration of a plain-English question about late deliveries turned into SQL, with late-delivery rates by carrier">
+            <div class="ui-body">
+              <div class="chat"><div class="msg user">Late deliveries by carrier?</div></div>
+              <div class="code"><span class="k">select</span> carrier, <span class="k">avg</span>(is_late)
+<span class="k">from</span> fct_deliveries
+<span class="k">where</span> day &gt;= current_date - <span class="n">30</span>
+<span class="k">group by</span> carrier;</div>
+              <div class="mini-bars">
+                <div class="mini-bar"><span>Northway</span><span class="ui-meter"><i style="width:100%"></i></span><b>11.2%</b></div>
+                <div class="mini-bar"><span>Pellcar</span><span class="ui-meter"><i style="width:52%"></i></span><b>5.8%</b></div>
+                <div class="mini-bar"><span>Ruta</span><span class="ui-meter"><i style="width:30%"></i></span><b>3.4%</b></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+    </div>
+    <p class="subtle small" style="margin-top:20px">Screens are illustrative and use sample data.</p>
+  </div>
+</section>
+
+<!-- ============ LIVE DEMO ============ -->
+<section class="section section-line" id="demo">
+  <div class="aurora" aria-hidden="true"><i></i><i></i></div>
+  <div class="container split wide-right">
+    <div class="reveal">
+      <p class="eyebrow">Live demo</p>
+      <h2>Ask it something. <em>Check its working.</em></h2>
+      <p class="lead">This assistant runs on sample data for a fictional logistics company. Each answer shows the documents it read, the SQL it ran — and the one field it wasn't sure about.</p>
+      <ul class="check-list" style="margin-top:32px">
+        <li><strong>Cites its sources</strong> — contracts and policies, down to the clause.</li>
+        <li><strong>Shows its query</strong> — analysts can check and reuse the SQL.</li>
+        <li><strong>Knows its limits</strong> — unclear fields go to a person, not a guess.</li>
+      </ul>
+      <p class="subtle small" style="margin-top:28px">A scripted replay with fictional data. No live model runs here, and nothing you click is sent anywhere.</p>
+    </div>
+    <div class="ui demo reveal" data-demo>
+      <div class="ui-bar"><span class="ui-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="ui-title">brightvane · ops assistant</span><span class="badge-demo">Sample data</span></div>
+      <div class="ui-body chat demo-log" aria-live="polite">
+        <p class="demo-intro">Pick a question below. The assistant works on sample data for <b>Fernhill Logistics</b>, a fictional freight and warehousing company.</p>
+      </div>
+      <div class="demo-prompts" aria-label="Example questions"></div>
+      <script type="application/json" class="demo-data">
+      {"prompts":[
+        {"q":"What changed this week?",
+         "steps":["Comparing this week with last week","Checking 14 key metrics for unusual moves","Finding the likely causes"],
+         "answer":"Three things stand out. <b>On-time delivery fell to 91.2%</b> (from 95.8%) — almost all on the Atlanta–Charlotte lane after Tuesday's carrier change. <b>Warehouse picks rose 12%</b> ahead of the holiday peak. <b>Fuel cost per mile fell 3%.</b> The other 11 metrics are within their normal range.",
+         "bars":[{"label":"Picks","value":12,"display":"+12%"},{"label":"On-time","value":4.6,"display":"−4.6pt"},{"label":"Fuel/mile","value":3,"display":"−3%"}],
+         "sources":["weekly_metrics · 14 checks","fct_deliveries · refreshed 06:00","carrier change log · Dec 1"]},
+        {"q":"What's our liability for damaged freight?",
+         "steps":["Searching 1,240 contracts and policies","Checking which version applies","Reading the relevant clauses"],
+         "answer":"Under the standard <b>Master Services Agreement (v5)</b>, liability for damaged goods is capped at <b>$2.50 per kg</b>, up to <b>$25,000 per shipment</b> — unless the customer bought declared-value cover. Claims must be filed within <b>9 days</b> of delivery. Note: 3 older accounts are still on v4, which caps at $20,000.",
+         "sources":["Master Services Agreement v5 · §11.2","Claims Policy · §3.1","Contract register · 3 accounts on v4"]},
+        {"q":"Which accounts might leave us?",
+         "steps":["Understanding the question","Finding the right tables: mart_account_volume, fct_complaints","Running a tested query"],
+         "sql":"<span class=\"k\">select</span> account_name,\n  <span class=\"k\">round</span>(pallets_8w / <span class=\"k\">nullif</span>(pallets_prev_8w, <span class=\"n\">0</span>) - <span class=\"n\">1</span>, <span class=\"n\">2</span>) <span class=\"k\">as</span> change\n<span class=\"k\">from</span> mart_account_volume\n<span class=\"k\">where</span> pallets_8w &lt; <span class=\"n\">0.7</span> * pallets_prev_8w\n<span class=\"k\">order by</span> change;",
+         "answer":"<b>4 accounts</b> shipped at least 30% fewer pallets in the last 8 weeks than in the 8 before. The biggest drop is <b>Alder Co</b> (−46%), worth about <b>$310k a year</b>. Two of the four also logged late-delivery complaints this month — worth a call this week.",
+         "bars":[{"label":"Alder Co","value":46,"display":"−46%"},{"label":"Norland","value":38,"display":"−38%"},{"label":"Vela Labs","value":33,"display":"−33%"},{"label":"Corrin","value":31,"display":"−31%"}],
+         "sources":["mart_account_volume · tested","fct_complaints","dim_account"]},
+        {"q":"Read this bill of lading",
+         "steps":["Reading BOL-20931.pdf · 2 pages","Extracting 7 fields","Checking against booking B-77412"],
+         "sql":"{\n  \"shipper\": <span class=\"s\">\"Harbor Steelworks\"</span>,\n  \"consignee\": <span class=\"s\">\"Mendel Supply Co.\"</span>,\n  \"pallets\": <span class=\"n\">18</span>,\n  \"weight_kg\": <span class=\"n\">7420</span>,\n  \"pickup\": <span class=\"s\">\"2026-11-12 · Savannah, GA\"</span>,\n  \"seal_no\": <span class=\"k\">\"needs review\"</span>\n}",
+         "answer":"Found all 7 fields. <b>18 pallets, 7,420 kg</b> from Harbor Steelworks to Mendel Supply Co. — the weight matches the booking. <b>One field needs a person:</b> the seal number is smudged, so I've sent it to the review queue instead of guessing.",
+         "sources":["BOL-20931.pdf · p.1","bookings · B-77412","6 of 7 fields ≥ 97% confidence"]}
+      ]}
+      </script>
+    </div>
+  </div>
+</section>
+
+<!-- ============ MEASURED, NOT MAGIC ============ -->
+<section class="section section-line" id="measured">
+  <div class="container split">
+    <div class="reveal">
+      <p class="eyebrow">Measured, not magic</p>
+      <h2>Tested before launch. <em>Watched after.</em></h2>
+      <p class="lead">Every AI system we build ships with numbers you can check — not a demo that impressed someone once.</p>
+      <ul class="check-list" style="margin-top:32px">
+        <li><strong>A test set comes first</strong> — 50–100 real questions from your team, with agreed correct answers, written before we build.</li>
+        <li><strong>Three numbers, every change</strong> — accuracy, cost per task and response time, tracked from day one.</li>
+        <li><strong>Guardrails</strong> — it stays on topic, declines what it shouldn't answer and never shows data a user isn't allowed to see.</li>
+        <li><strong>A person approves costly steps</strong> — refunds, payments and customer emails wait for a human.</li>
+        <li><strong>Versioned prompts and models</strong> — every change is re-tested, and a regression blocks the release.</li>
+        <li><strong>Monitoring after launch</strong> — quality, cost and failures reviewed weekly, with alerts in Slack or Teams.</li>
+      </ul>
+    </div>
+
+    <div class="ui reveal" role="img" aria-label="Illustrative evaluation report comparing assistant version 1.4 with 1.3: accuracy 94.1%, cost per task $0.006, 95th percentile response time 2.4 seconds, pass rates for five test categories, and one regression that holds the release">
+      <div class="ui-bar"><span class="ui-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="ui-title">eval · support assistant v1.4</span><span class="badge-demo">Illustrative example</span></div>
+      <div class="ui-body">
+        <div class="ui-kpis">
+          <div class="ui-kpi"><span>Accuracy</span><b>94.1%</b><em class="up">▲ 1.8pt</em></div>
+          <div class="ui-kpi"><span>Cost / task</span><b>$0.006</b><em class="up">▼ 12%</em></div>
+          <div class="ui-kpi"><span>p95 response</span><b>2.4 s</b><em class="down">▲ 0.3 s</em></div>
+        </div>
+        <div class="ui-section-label">Test set · 80 real questions</div>
+        <div class="ui-rows">
+          <div class="ui-row" style="grid-template-columns:1fr 110px 44px 40px"><b>Policy lookups</b><span class="ui-meter"><i style="width:100%"></i></span><span>24/24</span><span class="up">100%</span></div>
+          <div class="ui-row" style="grid-template-columns:1fr 110px 44px 40px"><b>Account &amp; billing</b><span class="ui-meter"><i style="width:94%"></i></span><span>17/18</span><span class="up">94%</span></div>
+          <div class="ui-row" style="grid-template-columns:1fr 110px 44px 40px"><b>Order status (SQL)</b><span class="ui-meter"><i style="width:94%"></i></span><span>15/16</span><span class="up">94%</span></div>
+          <div class="ui-row" style="grid-template-columns:1fr 110px 44px 40px"><b>Multi-step questions</b><span class="ui-meter"><i style="width:83%;background:var(--amber)"></i></span><span>10/12</span><span style="color:var(--amber)">83%</span></div>
+          <div class="ui-row" style="grid-template-columns:1fr 110px 44px 40px"><b>Should decline / hand off</b><span class="ui-meter"><i style="width:100%"></i></span><span>10/10</span><span class="up">100%</span></div>
+        </div>
+        <div class="ui-section-label">Regressions vs v1.3</div>
+        <div class="ui-row" style="grid-template-columns:auto 1fr;border-color:rgba(251,191,36,.3);background:rgba(251,191,36,.06)"><span class="ui-pill warn">regression</span><span>“Refund after 60 days?” now answered from <b>outdated policy v3</b></span></div>
+        <div class="ui-row" style="margin-top:8px"><b>Release gate</b><span>accuracy ≥ 92% · zero regressions</span><span class="ui-pill bad">held for fix</span></div>
+        <p style="margin-top:14px;font-family:var(--mono);font-size:.66rem;color:var(--text-3)">prompt v14 · model version pinned · run Dec 2, 06:10</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SAFETY & PRIVACY ============ -->
+<section class="section section-line" id="safety">
+  <div class="container">
+    <div class="section-head center reveal">
+      <p class="eyebrow">Safety &amp; privacy</p>
+      <h2>Your data stays in <em>your account.</em></h2>
+      <p class="lead">AI should be safer than the spreadsheet it replaces. These are the defaults on every build — not optional extras.</p>
+    </div>
+
+    <div class="reveal">
+      <div class="arch">
+        <div class="arch-col">
+          <h4>Your data</h4>
+          <div class="arch-nodes">
+            <div class="arch-node"><i></i>Documents<small>S3 · SharePoint</small></div>
+            <div class="arch-node"><i></i>Warehouse tables<small>Redshift</small></div>
+            <div class="arch-node"><i></i>Tickets &amp; CRM<small>API</small></div>
+          </div>
+        </div>
+        <div class="arch-link" aria-hidden="true"></div>
+        <div class="arch-col">
+          <h4>Inside your AWS account</h4>
+          <div class="arch-core">
+            <div class="arch-nodes">
+              <div class="arch-node"><i></i>Retrieval index<small>Knowledge Bases</small></div>
+              <div class="arch-node"><i></i>Model<small>Amazon Bedrock</small></div>
+              <div class="arch-node"><i></i>Guardrails<small>PII · topics</small></div>
+              <div class="arch-node"><i></i>Logs &amp; evaluations<small>CloudWatch</small></div>
+            </div>
+          </div>
+        </div>
+        <div class="arch-link" aria-hidden="true"></div>
+        <div class="arch-col out">
+          <h4>Where people use it</h4>
+          <div class="arch-nodes">
+            <div class="arch-node"><i></i>Slack or Teams</div>
+            <div class="arch-node"><i></i>Internal web app</div>
+            <div class="arch-node"><i></i>Your product<small>API</small></div>
+          </div>
+        </div>
+      </div>
+      <p class="arch-caption">Typical architecture — tailored to each client.</p>
+    </div>
+
+    <div class="grid-3" style="margin-top:48px">
+      <article class="card reveal">
+        <span class="card-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.5 19H7a5 5 0 1 1 .9-9.9A6 6 0 0 1 19 11a4 4 0 0 1-1.5 8z"/></svg></span>
+        <h3>Runs in your cloud account</h3>
+        <p>We build inside your AWS account. Documents, search indexes and logs stay there — we don't keep copies.</p>
+      </article>
+      <article class="card reveal">
+        <span class="card-icon cyan"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg></span>
+        <h3>Amazon Bedrock, or your choice of provider</h3>
+        <p>AWS says Amazon Bedrock doesn't use your prompts or outputs to train models, or share them with model providers. Prefer another provider? We'll use that.</p>
+      </article>
+      <article class="card reveal">
+        <span class="card-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></span>
+        <h3>Least-privilege access</h3>
+        <p>The assistant can only read what the person asking is allowed to see. Access is set per role and reviewed regularly.</p>
+      </article>
+      <article class="card reveal">
+        <span class="card-icon cyan"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h16M4 15h16M10 3 8 21M16 3l-2 18"/></svg></span>
+        <h3>Personal data masked or hashed</h3>
+        <p>Names, emails and IDs are masked or hashed before they reach a model — unless the task genuinely needs them, and you agree.</p>
+      </article>
+      <article class="card reveal">
+        <span class="card-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11"/><path d="M4 6h.01M4 12h.01M4 18h.01"/></svg></span>
+        <h3>Every answer logged and traceable</h3>
+        <p>Each answer is stored with the question, the sources used, the model version and the cost — so any answer can be audited later.</p>
+      </article>
+      <article class="card reveal">
+        <span class="card-icon cyan"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4 3 8l4 4"/><path d="M3 8h14"/><path d="M17 20l4-4-4-4"/><path d="M21 16H7"/></svg></span>
+        <h3>Switch models later</h3>
+        <p>The model sits behind a thin layer of our code. Changing it means re-running the test set — a tested change, not a rebuild.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ WHEN AI ISN'T THE ANSWER ============ -->
+<section class="section section-line" id="not-ai">
+  <div class="container">
+    <div class="section-head reveal">
+      <p class="eyebrow">Honest advice</p>
+      <h2>When AI <em>isn't the answer.</em></h2>
+      <p class="lead">Plenty of problems don't need a model. If a simpler tool would do the job, we'll tell you — even if it means a smaller project for us.</p>
+    </div>
+    <div class="grid-2">
+      <div class="card reveal">
+        <span class="mono-label" style="color:var(--green)">Good fit for AI</span>
+        <h3 style="margin-top:12px">AI is worth it when…</h3>
+        <ul class="check-list" style="margin-top:22px">
+          <li>The work is reading, writing or sorting text at volume — tickets, documents, emails.</li>
+          <li>The answers already live in documents or data you have.</li>
+          <li>A person can check the output, or mistakes are cheap to undo.</li>
+          <li>The same task happens hundreds of times a month.</li>
+        </ul>
+      </div>
+      <div class="card reveal">
+        <span class="mono-label" style="color:var(--rose)">Skip it</span>
+        <h3 style="margin-top:12px">We'll suggest something simpler when…</h3>
+        <ul class="check-list x-list" style="margin-top:22px">
+          <li>A rule, a SQL query or a dashboard would do the job.</li>
+          <li>The data isn't ready yet — then we fix the data first.</li>
+          <li>There are too few cases to justify it. Twenty a month is a checklist, not a model.</li>
+          <li>Every answer must be perfect and no one can check it.</li>
+        </ul>
+      </div>
+    </div>
+    <p class="center muted reveal" style="margin-top:36px">Not sure which side you're on? <a class="link-arrow" href="contact.html" style="margin-left:6px">Ask us on a free call <span>→</span></a></p>
+  </div>
+</section>
+
+<!-- ============ ENGAGEMENT ============ -->
+<section class="section section-line" id="engagement">
+  <div class="container">
+    <div class="section-head reveal">
+      <p class="eyebrow">The engagement</p>
+      <h2>Prove it small. <em>Then scale it.</em></h2>
+      <p class="lead">Three fixed-scope steps, each with a clear decision at the end. You never commit to more than you can see.</p>
+    </div>
+    <div class="grid-3">
+      <div class="step reveal">
+        <div style="display:flex;justify-content:space-between;align-items:center"><span class="step-num">01</span><span class="when" style="margin-top:0">2 WEEKS</span></div>
+        <h3>AI Use-Case Sprint</h3>
+        <p>We pick one task, gather real examples, build a working prototype on your data and measure it honestly.</p>
+        <ul class="check-list" style="margin-top:20px;font-size:.93rem">
+          <li>Ranked list of AI use cases, with value and risk</li>
+          <li>Test set agreed with your team</li>
+          <li>Working prototype on your data</li>
+          <li>Accuracy, cost and speed numbers</li>
+          <li>Go / no-go and a fixed-price pilot plan</li>
+        </ul>
+      </div>
+      <div class="step reveal">
+        <div style="display:flex;justify-content:space-between;align-items:center"><span class="step-num">02</span><span class="when" style="margin-top:0">4–6 WEEKS</span></div>
+        <h3>Production AI Pilot</h3>
+        <p>We harden the winning use case and put it in front of real users — inside your cloud account.</p>
+        <ul class="check-list" style="margin-top:20px;font-size:.93rem">
+          <li>Production build in your AWS account</li>
+          <li>Guardrails, access controls and audit logs</li>
+          <li>Human approval steps where needed</li>
+          <li>Monitoring dashboard and alerts</li>
+          <li>Handover docs and team training</li>
+        </ul>
+      </div>
+      <div class="step reveal">
+        <div style="display:flex;justify-content:space-between;align-items:center"><span class="step-num">03</span><span class="when" style="margin-top:0">MONTHLY</span></div>
+        <h3>Run &amp; improve</h3>
+        <p>AI operations: we keep quality up and costs down as your data, users and the models themselves change.</p>
+        <ul class="check-list" style="margin-top:20px;font-size:.93rem">
+          <li>Weekly quality and cost review</li>
+          <li>Re-testing on every prompt or model change</li>
+          <li>New real questions added to the test set</li>
+          <li>Model upgrades when cheaper or better</li>
+          <li>A monthly report in plain English</li>
+        </ul>
+      </div>
+    </div>
+    <div class="promises reveal">
+      <div class="promise"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>Fixed price per step</div>
+      <div class="promise"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>Stop after any step</div>
+      <div class="promise"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>You own everything</div>
+      <div class="promise"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>Weekly demos</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FAQ ============ -->
+<section class="section section-line" id="faq">
+  <div class="container">
+    <div class="section-head center reveal">
+      <p class="eyebrow">FAQ</p>
+      <h2>Straight answers <em>about AI.</em></h2>
+    </div>
+    <div class="faq reveal">
+      <details><summary>Will it make things up?</summary><p>Any language model can, so we design against it. Answers must come from retrieved sources, the assistant says "I don't know" when the sources are missing, and the test set includes questions it should decline. We measure how often it gets things wrong before launch — and keep measuring after.</p></details>
+      <details><summary>Is our data safe? Will it be used to train someone else's model?</summary><p>Everything runs in your own cloud account, with access you control. AWS says Amazon Bedrock doesn't use your prompts or outputs to train models or share them with model providers. Personal data is masked or hashed before it reaches a model wherever possible, and every request is logged.</p></details>
+      <details><summary>What will it cost to run each month?</summary><p>It depends on how much it's used and which model it needs. We measure the cost per task during the sprint and pilot, then give you a monthly estimate based on real usage — before you roll it out. Smaller, cheaper models handle the simple steps; bigger ones are used only where they earn it. Our own work is a fixed price agreed before it starts.</p></details>
+      <details><summary>Which models do you use?</summary><p>Usually models available through Amazon Bedrock — such as Anthropic's Claude, Amazon Nova or Meta's Llama — or another provider if you already have one. The test set decides: the smallest, cheapest model that clears the quality bar wins. Because the model sits behind a thin layer, you can switch later.</p></details>
+      <details><summary>What if it doesn't work?</summary><p>Then you find out early and cheaply. The two-week sprint ends with a go / no-go decision based on measured results. If the numbers don't clear the bar we agreed up front, we'll say so — and recommend what would work instead, even if that isn't AI.</p></details>
+      <details><summary>Can it work with the tools we already use?</summary><p>Yes. Assistants usually live where people already work — Slack, Teams, your help desk or an internal web page — and agents act through the APIs of your CRM, billing or ticketing tools, with permissions limited to what each task needs.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CTA ============ -->
+<section class="section-sm">
+  <div class="container">
+    <div class="cta-band reveal">
+      <div class="grid-bg" aria-hidden="true"></div>
+      <p class="eyebrow">Start here</p>
+      <h2>Bring one task. <em>Leave with a plan.</em></h2>
+      <p class="lead">In a free 30-minute call we'll look at one task you'd like AI to handle, tell you honestly whether it's a good fit, and show what a two-week sprint would prove.</p>
+      <div class="btn-row">
+        <a class="btn btn-primary btn-lg" href="contact.html">Book a free call <span class="arr" aria-hidden="true">→</span></a>
+        <a class="btn btn-secondary btn-lg" href="solutions.html">See example solutions</a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a class="brand" href="index.html" aria-label="Brightvane home">
+          <svg class="brand-mark" width="28" height="28" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+            <defs><linearGradient id="bvFoot" x1="0" y1="0" x2="32" y2="32" gradientUnits="userSpaceOnUse"><stop stop-color="#a78bfa"/><stop offset="1" stop-color="#22d3ee"/></linearGradient></defs>
+            <path d="M16 4.5v23M6 12h15" stroke="url(#bvFoot)" stroke-width="2.4" stroke-linecap="round"/>
+            <path d="M20 8l7.5 4-7.5 4z" fill="url(#bvFoot)"/>
+            <path d="M3.5 8.5h3.8l2.2 3.5-2.2 3.5H3.5l1.6-3.5z" fill="url(#bvFoot)"/>
+            <path d="M11 22h10" stroke="url(#bvFoot)" stroke-width="1.8" stroke-linecap="round" opacity=".55"/>
+          </svg>
+          <span>Brightvane</span>
+        </a>
+        <p>Data engineering and applied AI for startups and growing businesses. Data first, AI that works.</p>
+        <a class="footer-email" href="mailto:brightvanelabs@gmail.com">brightvanelabs@gmail.com</a>
+      </div>
+      <div class="footer-cols">
+        <div>
+          <p class="mono-label">Services</p>
+          <a href="data-engineering.html">Data Foundations</a>
+          <a href="migration.html">Data Migration</a>
+          <a href="analytics.html">Analytics &amp; BI</a>
+          <a href="ai.html">Applied AI</a>
+          <a href="optimization.html">Cost &amp; Performance</a>
+        </div>
+        <div>
+          <p class="mono-label">Company</p>
+          <a href="solutions.html">Example solutions</a>
+          <a href="how-we-work.html">How we work</a>
+          <a href="about.html">About</a>
+          <a href="contact.html">Contact</a>
+        </div>
+        <div>
+          <p class="mono-label">Start here</p>
+          <a href="contact.html">Book a free call</a>
+          <a href="services.html#starting-point">Readiness check</a>
+          <a href="how-we-work.html#security">Security &amp; confidentiality</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span data-year>2026</span> Brightvane</span>
+      <span class="footer-hours">Working hours overlap with US mornings and UK afternoons</span>
+      <a href="privacy.html">Privacy</a>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/site.js?v=8" defer></script>
+</body>
+</html>
